@@ -1,6 +1,6 @@
 {
   "_comment": "Source of truth for /grants/. 'deadlines' holds officially announced ISO dates. Past dates stay; an entry with no date on or after today appears under 'Rolling, to be announced, or closed', marked closed with its last date. 'disciplines' lists discipline slugs (see DISC_GROUPS in grants.js), or the wildcards 'all', 'stem' (all sciences, engineering and medicine) or 'hss' (all humanities and social sciences).",
-  "lastUpdated": "2026-11-27",
+  "lastUpdated": "2026-12-02",
   "grants": [
     {
       "id": "nsf-grfp",
@@ -14271,9 +14271,10 @@
         "hss"
       ],
       "deadlines": [
-        "2027-02-26"
+        "2027-02-26",
+        "2027-04-30"
       ],
-      "deadlineNote": "Portal opens November 2026; applications and references due 26 February 2027, 17:00 GMT.",
+      "deadlineNote": "Portal opens November 2026; applications and references due 26 February 2027, 17:00 GMT. A separate postdoctoral track closes 30 April 2027.",
       "region": "Researchers from anywhere in the world; a named mentor at the University of Edinburgh is required",
       "amount": "Unfunded (office space and library access; no stipend or accommodation)",
       "duration": "2-6 months between 1 August 2027 and 31 July 2028",
@@ -19596,6 +19597,1332 @@
       "amount": "Fully funded; needs-based participation support, later project scholarships",
       "duration": "12-month foundation year within a multi-year fellowship",
       "description": "Hybrid fellowship for young eco-innovators with a planet-positive project or well-developed idea, combining venture coaching, mentoring and peer learning. Applicants must live in an eligible country for most of each fellowship year and work in English."
+    },
+    {
+      "id": "spar-spring-2027",
+      "name": "SPAR Spring 2027 (Supervised Program for Alignment Research)",
+      "funder": "SPAR (Kairos Project)",
+      "url": "https://sparai.org/",
+      "audience": [
+        "undergrads",
+        "students",
+        "postdocs",
+        "faculty"
+      ],
+      "ugType": "internship",
+      "disciplines": [
+        "computer-science",
+        "politics-law-policy"
+      ],
+      "deadlines": [
+        "2027-01-13"
+      ],
+      "deadlineNote": "Fellow applications open 16 December 2026 and close 13 January 2027 (end of day Anywhere on Earth); no extensions. Decisions 1 February; projects run 8 February to 10 May 2027. Experienced professionals can ask to be considered for the Senior Fellows track in the same application.",
+      "region": "Global (remote)",
+      "amount": "Unpaid; approved project expenses such as compute and API access are covered, and some host organisations offer stipends",
+      "duration": "3 months, 5-40 hours per week",
+      "description": "Remote, part-time research program in which fellows work on AI safety, AI policy and related projects under experienced mentors. There is no degree, country or residency requirement, though US sanctions rules may restrict some countries."
+    },
+    {
+      "id": "arena-10",
+      "name": "ARENA 10.0 (Alignment Research Engineer Accelerator)",
+      "funder": "ARENA",
+      "url": "https://www.arena.education/",
+      "audience": [
+        "undergrads",
+        "students",
+        "postdocs"
+      ],
+      "ugType": "school",
+      "disciplines": [
+        "computer-science"
+      ],
+      "deadlines": [],
+      "deadlineNote": "Applications for ARENA 10.0 are open; the official page gives no closing date. The cohort runs 1 March to 2 April 2027.",
+      "region": "Global (in person in London)",
+      "amount": "Travel to London, visa expenses, accommodation and programme-day meals covered",
+      "duration": "About 5 weeks",
+      "description": "In-person bootcamp at the London Initiative for Safe AI that trains ML engineers for technical AI safety work, covering interpretability, reinforcement learning, evaluations and related topics. Applicants should code well in Python and know linear algebra, calculus and probability. Selection is by form, coding test and interview."
+    },
+    {
+      "id": "anthropic-ai-for-science-program",
+      "name": "Anthropic AI for Science Program (API credits)",
+      "funder": "Anthropic",
+      "url": "https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program",
+      "audience": [
+        "students",
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "life-sciences",
+        "computer-science"
+      ],
+      "deadlines": [],
+      "deadlineNote": "Rolling; applications are reviewed on the first Monday of each month.",
+      "region": "Global",
+      "amount": "Up to USD 20,000 in Claude API credits",
+      "duration": "6 months",
+      "description": "Free API credits for researchers at academic and nonprofit institutions working on high-priority scientific projects, with a focus on biology and life sciences. Applications are judged on scientific merit, impact, feasibility and biosecurity screening. Credits cover standard models through the API only."
+    },
+    {
+      "id": "boulder-school-2027-ml-condensed-matter",
+      "name": "Boulder School 2027: Machine Learning and Condensed Matter",
+      "funder": "University of Colorado Boulder (NSF-supported)",
+      "url": "https://www.colorado.edu/conference/bss/2027/boulder-school-2027",
+      "audience": [
+        "students"
+      ],
+      "disciplines": [
+        "physics",
+        "computer-science"
+      ],
+      "deadlines": [
+        "2027-01-15"
+      ],
+      "region": "USA (Boulder)",
+      "amount": "Lecture programme; students at non-US universities must pay their own airfare under the NSF grant terms",
+      "duration": "5 to 30 July 2027 (attendance under 3 weeks not permitted)",
+      "description": "Four-week graduate school on machine learning foundations and their use in condensed matter physics, including superconductivity, magnetism, atomic systems and quantum simulators. Applicants name a recommender who uploads a letter."
+    },
+    {
+      "id": "lanl-quantum-computing-summer-school-2027",
+      "name": "Los Alamos Quantum Computing Summer School Fellowship 2027",
+      "funder": "Los Alamos National Laboratory",
+      "url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools/quantumschool",
+      "audience": [
+        "undergrads",
+        "students"
+      ],
+      "ugType": "school",
+      "disciplines": [
+        "physics",
+        "computer-science"
+      ],
+      "deadlines": [
+        "2027-01-17"
+      ],
+      "deadlineNote": "Deadline 11:59 pm EST. Citizenship and visa are not requirements; state citizenship on the resume.",
+      "region": "USA (Los Alamos)",
+      "amount": "USD 15,000-22,000 stipend depending on academic rank",
+      "duration": "10 weeks, 7 June to 13 August 2027",
+      "description": "Ten-week summer school and research fellowship on quantum computation theory and programming for upper-division undergraduates and early graduate students in any science discipline. Some quantum information research experience and Python skills are preferred."
+    },
+    {
+      "id": "sigchi-gary-marsden-travel-awards",
+      "name": "SIGCHI Gary Marsden Travel Awards",
+      "funder": "ACM SIGCHI",
+      "url": "https://sigchi.org/resources/gary-marsden-travel-awards/",
+      "audience": [
+        "undergrads",
+        "students",
+        "postdocs",
+        "faculty"
+      ],
+      "ugType": "school",
+      "disciplines": [
+        "computer-science"
+      ],
+      "deadlines": [
+        "2027-01-09",
+        "2027-02-09",
+        "2027-03-09",
+        "2027-05-09",
+        "2027-07-09",
+        "2027-09-09",
+        "2027-11-09"
+      ],
+      "deadlineNote": "Deadlines on the 9th of January, February, March, May, July, September and November at 11:59 pm AoE. Apply to a deadline more than one month before the conference. IUI 2027 states SIGCHI membership is required at the time of application.",
+      "region": "Global",
+      "amount": "Registration waived or refunded, plus partial travel reimbursement (amount set per award)",
+      "duration": "One-time travel award",
+      "description": "Travel support to attend ACM SIGCHI conferences (CHI, IUI, CSCW, UIST and others) for students, early-career researchers up to about five years after graduation, and people facing financial hardship or lacking institutional support. An accepted paper is not required."
+    },
+    {
+      "id": "sigir-student-travel-grants",
+      "name": "ACM SIGIR Student Travel Grants",
+      "funder": "ACM SIGIR",
+      "url": "https://sigir.org/general-information/travel-grants/",
+      "audience": [
+        "undergrads",
+        "students"
+      ],
+      "ugType": "school",
+      "disciplines": [
+        "computer-science"
+      ],
+      "deadlines": [],
+      "deadlineNote": "Each window opens after the conference's acceptance notifications and runs about two weeks; check the page for SIGIR, CIKM, CHIIR, ICTIR, JCDL and WSDM cycles.",
+      "region": "Global",
+      "amount": "USD 1,000 or USD 2,000 (reimbursement)",
+      "duration": "One-time travel award",
+      "description": "Travel grants for student SIGIR members presenting a full, short or demo paper, or taking part in a doctoral consortium, at SIGIR-sponsored conferences. Separate Donald B. Crouch grants support students at universities in developing countries attending SIGIR."
+    },
+    {
+      "id": "sigplan-reynolds-dissertation-award",
+      "name": "SIGPLAN John C. Reynolds Doctoral Dissertation Award",
+      "funder": "ACM SIGPLAN",
+      "url": "https://www.sigplan.org/Awards/Dissertation/",
+      "audience": [
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "computer-science"
+      ],
+      "deadlines": [
+        "2027-01-22"
+      ],
+      "deadlineNote": "Nominations received on or before 22 January are considered for that year's award; nominations are accepted at any time.",
+      "region": "Global",
+      "amount": "USD 1,000",
+      "description": "Annual award for an outstanding doctoral dissertation in programming languages, submitted in the year before the nomination deadline and available in English. The prize can be received at ICFP, SPLASH, POPL or PLDI."
+    },
+    {
+      "id": "sigplan-milner-young-researcher-award",
+      "name": "SIGPLAN Robin Milner Young Researcher Award",
+      "funder": "ACM SIGPLAN",
+      "url": "https://www.sigplan.org/Awards/Milner/",
+      "audience": [
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "computer-science"
+      ],
+      "deadlines": [
+        "2027-01-22"
+      ],
+      "deadlineNote": "Nominations received on or before 22 January are considered for that year's award; supporting letters are due 20 February.",
+      "region": "Global",
+      "amount": "USD 2,500",
+      "description": "Award for an outstanding programming languages researcher whose computing career (graduate school or full-time employment) began no more than 20 years before the nomination deadline, with adjustments for documented career interruptions."
+    },
+    {
+      "id": "icts-ai-astrophysics-cosmology-2027",
+      "name": "ICTS Program: Applications of AI in Astrophysics and Cosmology",
+      "funder": "International Centre for Theoretical Sciences (ICTS-TIFR)",
+      "url": "https://www.icts.res.in/program/AIAstro2027",
+      "audience": [
+        "undergrads",
+        "students",
+        "postdocs",
+        "faculty"
+      ],
+      "ugType": "school",
+      "disciplines": [
+        "physics",
+        "computer-science"
+      ],
+      "deadlines": [
+        "2027-01-15"
+      ],
+      "region": "India (Bengaluru)",
+      "amount": "On-campus accommodation for outstation participants",
+      "duration": "29 March to 9 April 2027",
+      "description": "Twelve-day workshop with tutorials on AI and machine learning methods for galaxy formation, dark energy, time-domain astronomy and cosmological simulations. Open to PhD students, postdocs and junior faculty in astrophysics, cosmology, data science or AI/ML; exceptional Master's and Bachelor's students are also considered."
+    },
+    {
+      "id": "indiaai-ncg-catch-2",
+      "name": "IndiaAI-NCG Cancer AI and Technology Challenge (CATCH 2.0)",
+      "funder": "IndiaAI Mission (MeitY) and National Cancer Grid",
+      "url": "https://aikosh.indiaai.gov.in/home/competitions",
+      "audience": [
+        "faculty"
+      ],
+      "disciplines": [
+        "computer-science",
+        "medicine-health"
+      ],
+      "deadlines": [
+        "2026-12-22"
+      ],
+      "deadlineNote": "Proposals close 22 December 2026, 11:59 pm IST. Eligibility is on the challenge's details page on AIKosh; the 2025 round funded joint proposals from Indian-registered technology organisations and clinical institutions.",
+      "region": "India",
+      "amount": "INR 12 crore total pool",
+      "description": "Second round of the IndiaAI and National Cancer Grid call for AI solutions in cancer screening, diagnosis and care, run on the IndiaAI AIKosh competitions portal."
+    },
+    {
+      "id": "hacksprint-3-kahe-2027",
+      "name": "HackSprint 3.0",
+      "funder": "Karpagam Academy of Higher Education, Coimbatore (Dept. of CSE and Metaverse Students Association)",
+      "url": "https://www.hacksprint.tech/",
+      "audience": [
+        "undergrads",
+        "students"
+      ],
+      "ugType": "competition",
+      "disciplines": [
+        "computer-science"
+      ],
+      "type": "hackathon",
+      "deadlines": [
+        "2026-12-28"
+      ],
+      "deadlineNote": "Registration and project idea submission via Devfolio, 8 November to 28 December 2026. Shortlist announced 4 January 2027; 36-hour on-site finale 5-6 February 2027.",
+      "region": "India (Coimbatore)",
+      "amount": "About INR 1 lakh in prizes; food and accommodation for shortlisted teams; finale participation fee to be announced",
+      "duration": "36 hours",
+      "description": "National 36-hour hackathon open to UG and PG students at any college in India, in any year and branch, in teams of 2 to 5. Registration and idea submission are free."
+    },
+    {
+      "id": "hackcelerate-27-srm-ramapuram",
+      "name": "Hackcelerate '27",
+      "funder": "Developer Students Club, SRM Institute of Science and Technology, Ramapuram",
+      "url": "https://www.hackcelerate.org/",
+      "audience": [
+        "undergrads",
+        "students"
+      ],
+      "ugType": "competition",
+      "disciplines": [
+        "computer-science"
+      ],
+      "type": "hackathon",
+      "deadlines": [
+        "2027-01-29"
+      ],
+      "deadlineNote": "Date shown is the hackathon start (29-30 January 2027). Registration via Devfolio was listed as opening soon, with idea screening date to be announced.",
+      "region": "India (Chennai)",
+      "amount": "Prize pool over INR 1,00,000; free entry",
+      "duration": "24 hours",
+      "description": "In-person 24-hour national hackathon for teams of 2 to 4. Undergraduates, postgraduates, PhD candidates and working professionals from any institution or state may take part."
+    },
+    {
+      "id": "innerve-11-ait-pune",
+      "name": "Innerve 11.0",
+      "funder": "Open Source Software Club, Army Institute of Technology, Pune",
+      "url": "https://innerve.tech/",
+      "audience": [
+        "undergrads"
+      ],
+      "ugType": "competition",
+      "disciplines": [
+        "computer-science"
+      ],
+      "type": "hackathon",
+      "deadlines": [
+        "2027-01-29"
+      ],
+      "deadlineNote": "Date shown is the hackathon start (29-30 January 2027). Registration opened 15 November 2026; no closing date is stated.",
+      "region": "India (Pune)",
+      "amount": "Listed prizes: INR 1.25 lakh (first), 75,000 (second), 50,000 (third), plus special awards",
+      "duration": "24 hours",
+      "description": "Offline 24-hour hackathon for undergraduate students at the Army Institute of Technology campus in Pune, with cash prizes, sponsor funding and internship opportunities."
+    },
+    {
+      "id": "health-hackathon-3-vit-bhopal",
+      "name": "Health Hackathon 3.0",
+      "funder": "VIT Bhopal University with Johns Hopkins Whiting School of Engineering",
+      "url": "https://health-hackathon.devfolio.co/",
+      "audience": [
+        "undergrads",
+        "students",
+        "postdocs"
+      ],
+      "ugType": "competition",
+      "disciplines": [
+        "computer-science",
+        "medicine-health",
+        "engineering"
+      ],
+      "type": "hackathon",
+      "deadlines": [
+        "2027-01-28"
+      ],
+      "deadlineNote": "Date shown is the hackathon start (pre-event workshop 27 January, hackathon 28-29 January 2027). Registration is open; no closing date is stated.",
+      "region": "India (Bhopal)",
+      "amount": "INR 2,00,000 total prize pool; free registration",
+      "duration": "2 days",
+      "description": "Healthcare technology hackathon at VIT Bhopal for students, innovators and researchers, individually or in teams of up to 6."
+    },
+    {
+      "id": "diversion-2k27-iem",
+      "name": "Diversion 2k27",
+      "funder": "IEM-ACM Student Chapter, Institute of Engineering and Management, Kolkata",
+      "url": "https://diversion2k27.devfolio.co/",
+      "audience": [
+        "undergrads",
+        "students"
+      ],
+      "ugType": "competition",
+      "disciplines": [
+        "computer-science"
+      ],
+      "type": "hackathon",
+      "deadlines": [
+        "2027-03-06"
+      ],
+      "deadlineNote": "Date shown is the hackathon start (6-7 March 2027). The Devfolio page shows an application countdown without a stated closing date.",
+      "region": "India (Kolkata, Bidhannagar)",
+      "amount": "USD 550 in listed prizes",
+      "duration": "2 days",
+      "description": "Student hackathon run by the IEM-ACM Student Chapter for teams of 1 to 4."
+    },
+    {
+      "id": "developerweek-2027-hackathon",
+      "name": "DeveloperWeek 2027 Hackathon",
+      "funder": "DevNetwork (DeveloperWeek)",
+      "url": "https://www.developerweek.com/NYC/hackathon/",
+      "audience": [
+        "undergrads",
+        "students",
+        "postdocs",
+        "faculty"
+      ],
+      "ugType": "competition",
+      "disciplines": [
+        "computer-science"
+      ],
+      "type": "hackathon",
+      "deadlines": [
+        "2027-02-11"
+      ],
+      "deadlineNote": "Online from 25 January to 11 February 2027, with an in-person portion at the Santa Clara Convention Center on 10-11 February. Pre-registration on Devpost is required.",
+      "region": "Global (online)",
+      "amount": "About USD 12,500 in prizes, including sponsor challenge cash prizes",
+      "duration": "About 2.5 weeks",
+      "description": "Hackathon run with the DeveloperWeek conference that invites the international developer community to take part online or in person, with sponsor challenges and conference passes for winners."
+    },
+    {
+      "id": "polonsky-academy-postdoc-2027",
+      "name": "Polonsky Academy Postdoctoral Fellowships 2027-28",
+      "funder": "Polonsky Academy for Advanced Study, Van Leer Jerusalem Institute",
+      "url": "https://www.vanleer.org.il/en/polonsky-academy/",
+      "audience": [
+        "postdocs"
+      ],
+      "disciplines": [
+        "hss"
+      ],
+      "deadlines": [
+        "2026-12-20"
+      ],
+      "deadlineNote": "Fellowships start 1 October 2027. PhD must be completed no more than five years before the start date; applicants may apply before finishing if the PhD is in hand by 1 October 2027. One extra year of eligibility for applicants with children under five.",
+      "region": "Open internationally; no connection to Israel or knowledge of Hebrew required",
+      "amount": "USD 40,000 per year plus USD 2,000 research allowance",
+      "duration": "Up to 4 years, renewed yearly on a progress report",
+      "description": "Residential postdoctoral fellowships in Jerusalem for early-career researchers in any field of the humanities and social sciences. Applicants submit a research plan, a summary of previous research, a single-authored writing sample, a CV and three referees, all in English."
+    },
+    {
+      "id": "bogliasco-fellowships",
+      "name": "Bogliasco Fellowships",
+      "funder": "The Bogliasco Foundation",
+      "url": "https://www.bfny.org/en/apply",
+      "audience": [
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "languages-literature",
+        "arts-design",
+        "history-archaeology",
+        "philosophy-religion",
+        "area-studies"
+      ],
+      "deadlines": [
+        "2027-03-11"
+      ],
+      "deadlineNote": "Spring 2028 residencies: early deadline 4 March 2027 (USD 30 fee), final deadline 11 March 2027 (USD 45 fee). The Fall 2027 round closed 1 December 2026. Two reference letters must reach the Foundation by the deadline.",
+      "region": "Open to all nationalities; not for students in a degree programme",
+      "amount": "Full room and board and a workspace; travel is at the fellow's cost (some Special Fellowships include travel stipends)",
+      "duration": "One residency in the Fall 2027 or Spring 2028 semester",
+      "description": "Residential fellowships at the Bogliasco Center near Genoa, Italy, for people developing new work in the arts and humanities, including writers, translators, artists, composers and scholars. Applicants submit a short CV, a one-page project description and three work samples from the last five years."
+    },
+    {
+      "id": "nyu-remarque-global-governance-history-fellowship-2027",
+      "name": "Histories and Futures of Global Governance Fellowship 2027-28",
+      "funder": "Remarque Institute, New York University",
+      "url": "https://as.nyu.edu/research-centers/remarque/fellowships/Fellowships-at-Remarque.html",
+      "audience": [
+        "postdocs"
+      ],
+      "disciplines": [
+        "history-archaeology",
+        "economics",
+        "politics-law-policy"
+      ],
+      "deadlines": [
+        "2027-01-04"
+      ],
+      "deadlineNote": "Interviews may take place over the winter break; offers are made by the end of February 2027.",
+      "region": "No nationality restriction stated; early-career researchers preferred",
+      "amount": "USD 4,500 per month plus a housing stipend",
+      "duration": "9 months (September 2027 to May 2028)",
+      "description": "Two residential fellowships at NYU for scholars with a PhD in history, or in a related field with a primarily historical orientation, working on challenges to and struggles over the governance of the global economy."
+    },
+    {
+      "id": "nyu-hauser-remarque-global-fellowship-2027",
+      "name": "Hauser/Remarque Global Fellowship 2027-28",
+      "funder": "Hauser Global Law School Program and Remarque Institute, New York University",
+      "url": "https://as.nyu.edu/research-centers/remarque/fellowships/Fellowships-at-Remarque.html",
+      "audience": [
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "politics-law-policy",
+        "history-archaeology"
+      ],
+      "deadlines": [
+        "2027-01-15"
+      ],
+      "deadlineNote": "All PhD requirements, including the defence, must be complete before the start date. Proof of English proficiency is required. Not renewable.",
+      "region": "Foreign nationals, and US or dual citizens working or studying outside the US",
+      "amount": "USD 70,000 for the academic year (taxable); no housing",
+      "duration": "1 September 2027 to 31 May 2028",
+      "description": "Residential fellowship at NYU for scholars in law or law-adjacent fields such as international law, European law and legal history. The project must involve Europe to some degree."
+    },
+    {
+      "id": "hias-hamburg-fellowships-2028",
+      "name": "HIAS Fellowships 2028-29",
+      "funder": "Hamburg Institute for Advanced Study (HIAS)",
+      "url": "https://hias-hamburg.de/en/fellowship/application/",
+      "audience": [
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "all"
+      ],
+      "deadlines": [
+        "2027-02-01"
+      ],
+      "deadlineNote": "Closes 1 February 2027, 23:59 CET, for the academic year 1 October 2028 to 30 June 2029. Each fellow works with a tandem partner at a Hamburg institution.",
+      "region": "All nationalities; applicants from the Hamburg metropolitan region are not eligible. Early-career researchers and people from underrepresented regions are particularly welcome.",
+      "amount": "Stipend, or partial reimbursement of the home institution's cost of a teaching replacement",
+      "duration": "At least 3 months between October 2028 and June 2029",
+      "description": "Residential fellowships in Hamburg for scholars with a doctorate, and for artists and cultural professionals, at any career stage. Projects are carried out at HIAS or a Hamburg partner institution."
+    },
+    {
+      "id": "zif-interdisciplinary-research-group-2028",
+      "name": "ZiF Research Group Fellowships: Practices of Interdisciplinary Research",
+      "funder": "Center for Interdisciplinary Research (ZiF), Bielefeld University",
+      "url": "https://www.uni-bielefeld.de/einrichtungen/zif/funding/special-call/",
+      "audience": [
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "all"
+      ],
+      "deadlines": [
+        "2027-02-09"
+      ],
+      "deadlineNote": "Special call marking ZiF's 60th anniversary in 2028. Applicants need a doctorate, a university or research-institute affiliation for the fellowship period, and confirmed leave from their home institution.",
+      "region": "Open internationally",
+      "amount": "Buy-out options, travel costs, accommodation on campus or in Bielefeld, support for accompanying family",
+      "duration": "6 months (October 2028 to March 2029)",
+      "description": "Residential fellowships in a ZiF research group that studies the practices, conditions and epistemic foundations of interdisciplinary research. Open to researchers from any discipline, including the humanities and social sciences."
+    },
+    {
+      "id": "madrid-ias-marcel-bataillon-2026",
+      "name": "Marcel Bataillon Programme 2026 (Madrid Institute for Advanced Study)",
+      "funder": "Madrid Institute for Advanced Study (MIAS), Universidad Autónoma de Madrid and Casa de Velázquez",
+      "url": "https://www.madrid-ias.eu/what-we-offer/call-for-applications/news/marcel-bataillon",
+      "audience": [
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "hss"
+      ],
+      "deadlines": [
+        "2026-12-07"
+      ],
+      "deadlineNote": "Closes 7 December 2026, 17:00 Madrid time. Applicants must not have lived or worked mainly in Spain for more than 12 of the 36 months before the call opened, and need good knowledge of two of English, French and Spanish.",
+      "region": "Open internationally",
+      "amount": "About EUR 33,000 gross for ten months, on a Spanish researcher contract; optional lodging at the Casa de Velázquez for EUR 500 per month",
+      "duration": "10 months from 1 October 2027",
+      "description": "Up to two ten-month research positions in Madrid for researchers with a PhD and outstanding careers in the arts and humanities or the social and legal sciences. The project summary is submitted in English plus Spanish or French."
+    },
+    {
+      "id": "madrid-ias-short-stays-2026",
+      "name": "MIAS Short-Term Research Stays 2026 (François Chevalier and Lucienne Domergue Programmes)",
+      "funder": "Madrid Institute for Advanced Study (MIAS), Universidad Autónoma de Madrid and Casa de Velázquez",
+      "url": "https://www.madrid-ias.eu/es/convocatoria/convocatorias/novedad/francois-chevalier-1-1-1",
+      "audience": [
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "hss"
+      ],
+      "deadlines": [
+        "2026-12-07"
+      ],
+      "deadlineNote": "Closes 7 December 2026, 17:00 Madrid time. Chevalier projects must fall within the institution's scientific scope: the Iberian Peninsula, Latin America, and the Maghreb in relation to the Iberian Peninsula. Applicants must not have lived in Spain for more than 12 of the 36 months before the deadline.",
+      "region": "Open internationally",
+      "amount": "EUR 1,000 per month, accommodation at the Casa de Velázquez, up to EUR 250 travel",
+      "duration": "3 months between October 2027 and July 2028",
+      "description": "Three-month residencies in Madrid for researchers and artists with a doctorate in the humanities, social sciences, law or arts. The call is in Spanish; projects are submitted in English plus Spanish or French."
+    },
+    {
+      "id": "uam-motyves-tomas-y-valiente-2026",
+      "name": "UAM MOTyVES Tomás y Valiente Fellowships 2026",
+      "funder": "Universidad Autónoma de Madrid and Madrid Institute for Advanced Study (MSCA COFUND, Choose Europe for Science)",
+      "url": "https://www.madrid-ias.eu/what-we-offer/call-for-applications/news/tomas-y-valiente-1-1-1",
+      "audience": [
+        "postdocs"
+      ],
+      "disciplines": [
+        "hss"
+      ],
+      "deadlines": [
+        "2026-12-07"
+      ],
+      "deadlineNote": "Closes 7 December 2026, 17:00 Madrid time. PhD obtained 3 to 10 years before 31 December 2026 (extensions for parental leave and similar). Applicants must not have lived or worked mainly in Spain for more than 12 of the previous 36 months, and need at least one year of research experience at an institution other than UAM in the last three years.",
+      "region": "Open internationally (MSCA mobility rule applies)",
+      "amount": "Annual gross salary of about EUR 60,900 plus a monthly mobility allowance of EUR 615",
+      "duration": "60-month contract",
+      "description": "Three five-year research contracts at UAM and MIAS for early and mid-career researchers in the humanities, social sciences and law, including economics, education, political science and philosophy. Applicants attach their proposal to one of the UAM departments listed in the call."
+    },
+    {
+      "id": "khk-raw-kassel-fellowships-2027",
+      "name": "RAW Center for Resources Across Worlds Fellowships 2027-28",
+      "funder": "Käte Hamburger Kolleg RAW, University of Kassel (funded by the German Federal Ministry of Research, Technology and Space)",
+      "url": "https://khk-splash.vercel.app/call.html",
+      "audience": [
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "hss"
+      ],
+      "deadlines": [
+        "2026-12-15"
+      ],
+      "deadlineNote": "Apply through the University of Kassel portal. The PhD must be completed by the time of application. The 2027-28 annual theme is Great Transformation (decarbonisation and the energy transition).",
+      "region": "Open internationally",
+      "amount": "Monthly fellowship, or cover for a substitute at the home institution",
+      "duration": "5 to 10 months (10 preferred) from 1 October 2027",
+      "description": "Residential fellowships in Kassel for postdoctoral and senior researchers in the humanities and social sciences working on raw materials, energy and the social and cultural changes tied to the move away from fossil fuels."
+    },
+    {
+      "id": "khk-evir-munster-fellowships-2027",
+      "name": "Käte Hamburger Kolleg EViR Fellowships in Law and History 2027-28",
+      "funder": "Käte Hamburger Kolleg \"Legal Unity and Pluralism\" (EViR), University of Münster",
+      "url": "https://www.uni-muenster.de/EViR/en/kolleg/ausschreibungen.html",
+      "audience": [
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "politics-law-policy",
+        "history-archaeology"
+      ],
+      "deadlines": [
+        "2027-01-17"
+      ],
+      "deadlineNote": "Submit one PDF to info.evir@uni-muenster.de. Start dates: September/October 2027 or March/April 2028 (six-month fellowships may also start September/October 2028). A self-funded visiting researcher programme (1 to 6 months) takes applications on a rolling basis.",
+      "region": "No nationality restriction stated; residence in Münster required",
+      "amount": "Individual stipend or teaching buy-out, plus one return economy trip to Münster",
+      "duration": "6 to 10 months",
+      "description": "Residential fellowships for legal scholars and historians with a completed doctorate whose work relates to the coexistence of legal unity and legal pluralism. Postdoctoral researchers are especially encouraged."
+    },
+    {
+      "id": "hmml-heckman-stipends",
+      "name": "Heckman Research Stipends",
+      "funder": "Hill Museum & Manuscript Library (HMML), Saint John's University, Minnesota",
+      "url": "https://hmml.org/research/heckman/",
+      "audience": [
+        "students",
+        "postdocs"
+      ],
+      "disciplines": [
+        "history-archaeology",
+        "philosophy-religion",
+        "languages-literature",
+        "area-studies"
+      ],
+      "deadlines": [
+        "2027-03-15"
+      ],
+      "deadlineNote": "Recurring deadlines: 15 March for residencies July to December, and 15 October for residencies January to June. HMML does not sponsor visas.",
+      "region": "International applicants accepted",
+      "amount": "Up to USD 2,500 for travel, housing and meals, and up to USD 250 for copies",
+      "duration": "Continuous residency; length proposed by the applicant",
+      "description": "Stipends for scholars who are not yet professionally established and whose research needs manuscripts in HMML's collections, including its digitised and microfilmed manuscripts from around the world."
+    },
+    {
+      "id": "spalding-trust-grants",
+      "name": "Spalding Trust Grants for the Study of Religions",
+      "funder": "The Spalding Memorial Educational Trust",
+      "url": "https://www.spaldingtrust.org.uk/",
+      "audience": [
+        "students",
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "philosophy-religion"
+      ],
+      "deadlines": [],
+      "deadlineNote": "Rolling. Trustees consider complete applications monthly; materials must arrive by the end of the previous month. Decisions usually take up to three months. No retrospective grants.",
+      "region": "No country restriction stated",
+      "amount": "Typically up to GBP 3,500 per grant; up to GBP 10,500 per applicant over 3 to 4 years for recurrent grants",
+      "description": "Grants to individuals and institutions for research, travel, publication or conferences that study a religious tradition other than the applicant's own, or study religions comparatively, with an interfaith dimension."
+    },
+    {
+      "id": "firebird-foundation-research-grants",
+      "name": "Firebird Foundation Research Grants (oral literature)",
+      "funder": "Firebird Foundation for Anthropological Research",
+      "url": "http://www.firebirdresearchgrants.org/",
+      "audience": [
+        "students",
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "sociology-anthropology",
+        "languages-literature"
+      ],
+      "deadlines": [
+        "2027-01-15"
+      ],
+      "deadlineNote": "January cycle open 1 to 15 January 2027. A June cycle also runs; its 2027 date is not yet posted. Decisions within three months of the deadline.",
+      "region": "Applications considered without regard to national origin or residence",
+      "amount": "Based on an itemised budget (no fixed maximum stated); indirect costs capped at 3%",
+      "duration": "Researchers live in the community for 9 to 12 months (Appell grants: 2 to 3 years)",
+      "description": "Grants for collecting and documenting oral literature and traditional ecological knowledge in endangered communities. Anthropologists, linguists, other scholars and community members may apply."
+    },
+    {
+      "id": "fel-endangered-languages-grants",
+      "name": "Foundation for Endangered Languages Grants",
+      "funder": "Foundation for Endangered Languages (FEL)",
+      "url": "https://www.ogmios.org/grants/",
+      "audience": [
+        "students",
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "languages-literature",
+        "sociology-anthropology"
+      ],
+      "deadlines": [
+        "2026-12-31"
+      ],
+      "deadlineNote": "2026-27 round closes 31 December 2026; results on 28 February 2027. Applicants must hold FEL membership valid until the end of 2027 or later.",
+      "region": "No country restriction stated; FEL membership required",
+      "amount": "Generally up to USD 1,000",
+      "description": "Small grants for projects that support, document or revitalise endangered languages, with priority for work that supports the language's use in its community."
+    },
+    {
+      "id": "smith-kettlewell-postdoc-2027",
+      "name": "Smith-Kettlewell Postdoctoral Fellowship",
+      "funder": "Smith-Kettlewell Eye Research Institute",
+      "url": "https://www.ski.org/postdoctoral-fellowships/",
+      "audience": [
+        "postdocs"
+      ],
+      "disciplines": [
+        "life-sciences",
+        "medicine-health",
+        "engineering"
+      ],
+      "deadlines": [
+        "2027-01-31"
+      ],
+      "deadlineNote": "Three openings, all due 31 January 2027. Contact a prospective mentor before applying.",
+      "region": "USA",
+      "amount": "Stipend on the NIH postdoctoral scale, plus supplies and travel budget, health insurance and housing assistance",
+      "duration": "Typically 2 years (12 months initially, second year subject to progress)",
+      "description": "Postdoctoral fellowships in San Francisco in vision science, brain and sensory neuroscience, eye movements, multisensory integration and balance, and assistive technology for blindness and low vision. Requires a PhD, OD or MD (candidates finishing the degree may apply). The institute-funded fellowship is open to all nationalities; a separate NEI training grant slot requires US citizenship or permanent residency."
+    },
+    {
+      "id": "fac-annual-grants-2027",
+      "name": "Foundation for Applied Conservation Annual Grants 2027",
+      "funder": "Foundation for Applied Conservation",
+      "url": "https://www.foundationforappliedconservation.org/grants",
+      "audience": [
+        "students",
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "earth-environment",
+        "life-sciences"
+      ],
+      "deadlines": [
+        "2027-01-08"
+      ],
+      "deadlineNote": "Call opens 10 December 2026 and closes 8 January 2027, 23:59 CST.",
+      "region": "Primate range countries",
+      "amount": "Up to USD 5,000 (projects of six months or less) or up to USD 10,000 (longer projects)",
+      "duration": "Up to about 1 year",
+      "description": "Grants for applied biodiversity research, public or environmental health work and community-based conservation by conservationists living in primate range countries, which include India. Projects must have a clear link to non-human primate conservation. Awards go to a named individual lead; graduate students, early-career professionals and NGOs are encouraged, and student leads need two support letters."
+    },
+    {
+      "id": "jsps-unu-postdoc-2027",
+      "name": "JSPS-UNU Postdoctoral Fellowship 2027",
+      "funder": "United Nations University Institute for the Advanced Study of Sustainability (UNU-IAS) and JSPS",
+      "url": "https://unu.edu/ias/postdoctoral-fellowships",
+      "audience": [
+        "postdocs"
+      ],
+      "disciplines": [
+        "earth-environment",
+        "politics-law-policy",
+        "economics"
+      ],
+      "deadlines": [
+        "2027-01-31"
+      ],
+      "deadlineNote": "Apply by 31 January 2027, 23:59 JST. Applicants arrange their own host in Japan.",
+      "region": "Japan",
+      "amount": "JPY 362,000 per month, JPY 200,000 settling-in allowance, return airfare and insurance",
+      "duration": "24 months, starting by 30 November 2027",
+      "description": "Two-year postdoctoral fellowship at UNU-IAS in Tokyo with a host researcher at a Japanese institution, on policy-relevant sustainability research in climate governance, biodiversity and society, water and resource management, or innovation and education. Open to citizens of countries with diplomatic relations with Japan who received a PhD on or after 2 April 2021, or will receive it by end of July 2027."
+    },
+    {
+      "id": "ista-phd-2027",
+      "name": "ISTA PhD Program 2027",
+      "funder": "Institute of Science and Technology Austria (ISTA)",
+      "url": "https://phd.ista.ac.at/phd-application-admission/",
+      "audience": [
+        "undergrads",
+        "students"
+      ],
+      "ugType": "scholarship",
+      "disciplines": [
+        "physics",
+        "chemistry",
+        "life-sciences",
+        "mathematics",
+        "computer-science",
+        "earth-environment"
+      ],
+      "deadlines": [
+        "2027-01-08"
+      ],
+      "deadlineNote": "Apply by 8 January 2027, 15:00 CET; reference letters by 12 January 2027. Programme starts 15 September 2027.",
+      "region": "Austria",
+      "amount": "Fully funded",
+      "duration": "Doctoral programme",
+      "description": "Interdisciplinary PhD programme in Klosterneuburg near Vienna covering biology, chemistry and materials, computer science, data science and scientific computing, mathematics, neuroscience, physics, astronomy and earth science. Applicants with a bachelor's or master's degree in a related field may apply; admission is once a year through the ISTA portal."
+    },
+    {
+      "id": "ips-conservation-grants",
+      "name": "IPS Conservation Grants",
+      "funder": "International Primatological Society",
+      "url": "https://internationalprimatologicalsociety.org/?p=101",
+      "audience": [
+        "students",
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "life-sciences",
+        "earth-environment"
+      ],
+      "deadlines": [
+        "2027-03-01"
+      ],
+      "deadlineNote": "Annual deadline 1 March. Range-state nationals may submit by 1 February for feedback and resubmit by 1 March.",
+      "region": "Global",
+      "amount": "Up to USD 1,500, plus an optional USD 500 Conservation through Community Involvement award",
+      "duration": "Project-based",
+      "description": "Small grants for primate conservation field programmes and applied research with conservation impact. Primatologists from primate range countries, including India, are encouraged to apply. Projects focused only on basic research or education are not considered."
+    },
+    {
+      "id": "asp-small-research-grant-2027",
+      "name": "ASP Small Research Grant",
+      "funder": "American Society of Primatologists",
+      "url": "https://www.asp.org/grants-and-awards/research-grants/",
+      "audience": [
+        "students",
+        "postdocs",
+        "faculty"
+      ],
+      "disciplines": [
+        "life-sciences"
+      ],
+      "deadlines": [
+        "2027-03-20"
+      ],
+      "deadlineNote": "Submissions open 19 January 2027 and close 20 March 2027; recommendation letters due one week later.",
+      "region": "Global",
+      "amount": "Up to USD 2,000",
+      "duration": "Project-based",
+      "description": "Small grants for primatological research, open to ASP members. Non-members must join first (membership needs two sponsors and can take two weeks); free membership is offered to people from habitat or developing countries who cannot pay dues, and ties go to applicants from developing or primate-range countries. Conservation-focused projects should apply to the separate ASP Conservation Small Grant."
+    },
+    {
+      "id": "epfl-master-excellence-fellowships",
+      "name": "EPFL Master Excellence Fellowships",
+      "funder": "EPFL (Ecole polytechnique federale de Lausanne)",
+      "url": "https://www.epfl.ch/education/master/master-excellence-fellowships/how-to-apply/",
+      "audience": [
+        "undergrads"
+      ],
+      "ugType": "scholarship",
+      "disciplines": [
+        "physics",
+        "chemistry",
+        "life-sciences",
+        "mathematics",
+        "computer-science",
+        "engineering"
+      ],
+      "deadlines": [
+        "2026-12-15"
+      ],
+      "deadlineNote": "External candidates must submit, pay for and validate the master's application by 15 December 2026 and tick the fellowship box; references due one week later.",
+      "region": "Switzerland",
+      "amount": "CHF 10,000 per semester",
+      "duration": "Up to 4 semesters (renewal after year one needs a 5.0 average and 50 credits)",
+      "description": "Merit fellowships for students entering an EPFL master's programme in science and engineering. Anyone applying to an EPFL master's is eligible except those who already hold or are enrolled in a master's. Selected candidates are notified in late March."
+    },
+    {
+      "id": "imprs-genome-science-2027",
+      "name": "IMPRS for Genome Science PhD Positions 2027",
+      "funder": "International Max Planck Research School for Genome Science, Gottingen",
+      "url": "https://www.uni-goettingen.de/de/back+to+application/575771.html",
+      "audience": [
+        "students"
+      ],
+      "disciplines": [
+        "life-sciences",
+        "mathematics",
+        "computer-science",
+        "physics"
+      ],
+      "deadlines": [
+        "2027-01-15"
+      ],
+      "deadlineNote": "Apply by 15 January 2027; referees by 18 January. Recruitment days in Gottingen 6 to 8 April 2027.",
+      "region": "Germany",
+      "amount": "Fully funded employment contract, about EUR 2,000-2,300 net per month",
+      "duration": "PhD, starting fall 2027",
+      "description": "PhD positions in genome science at the University of Gottingen and Max Planck institutes. Applicants need a master's in experimental life sciences, mathematics, computer science, statistics, physics or a related field, or must finish one before October 2027."
+    },
+    {
+      "id": "imprs-evolutionary-biology-2027",
+      "name": "IMPRS for Evolutionary Biology PhD Projects 2027",
+      "funder": "Max Planck Institute for Evolutionary Biology, Plon",
+      "url": "https://www.evolbio.mpg.de/3017297/application",
+      "audience": [
+        "students"
+      ],
+      "disciplines": [
+        "life-sciences"
+      ],
+      "deadlines": [
+        "2027-01-10"
+      ],
+      "deadlineNote": "Apply by email by 10 January 2027. Up to two of the six offered projects may be chosen.",
+      "region": "Germany",
+      "amount": "Not stated on the application page",
+      "duration": "PhD, starting 1 September 2027",
+      "description": "Six doctoral projects in evolutionary biology, genetics and related fields at the MPI for Evolutionary Biology and Kiel University. Requires an MSc or equivalent awarded before the programme starts and fluent English."
+    },
+    {
+      "id": "imprs-bac-2027",
+      "name": "IMPRS for Biology and Computation (IMPRS-BAC) 2027",
+      "funder": "Max Planck Institute for Molecular Genetics, Berlin",
+      "url": "https://www.molgen.mpg.de/IMPRS/application",
+      "audience": [
+        "students"
+      ],
+      "disciplines": [
+        "life-sciences",
+        "computer-science",
+        "mathematics"
+      ],
+      "deadlines": [
+        "2026-12-07"
+      ],
+      "deadlineNote": "Written applications due 7 December 2026, 23:59 CET; reference letters by 14 December 2026.",
+      "region": "Germany",
+      "amount": "Three years of funding, German language support, interview travel covered; no application fee",
+      "duration": "3 years, starting May to November 2027",
+      "description": "PhD programme combining molecular biology and computation, with degrees from Freie Universitat Berlin. Requires an above-average master's in molecular biology, biochemistry, mathematics, bioinformatics or a related field, awarded by autumn 2027."
+    },
+    {
+      "id": "goettingen-molecular-biology-msc-phd",
+      "name": "Molecular Biology MSc/PhD Program (IMPRS), Gottingen",
+      "funder": "University of Gottingen and International Max Planck Research School for Molecular Biology",
+      "url": "https://www.uni-goettingen.de/en/510491.html",
+      "audience": [
+        "undergrads",
+        "students"
+      ],
+      "ugType": "scholarship",
+      "disciplines": [
+        "life-sciences"
+      ],
+      "deadlines": [
+        "2027-01-15"
+      ],
+      "deadlineNote": "The application portal is open each year from 15 September to 15 January; studies start in October.",
+      "region": "Germany",
+      "amount": "EUR 992 per month stipend during the master's plus up to EUR 100 per month health insurance subsidy; PhD funded by the host lab",
+      "duration": "18-month MSc followed by a 3-year PhD, or fast track to PhD",
+      "description": "Intensive English-language master's and doctoral programme in molecular biosciences. Applicants need a bachelor's degree in molecular biosciences, cell biology, biochemistry, biophysics, biotechnology or a related field, with 120 ECTS completed at the time of application. German is not required."
+    },
+    {
+      "id": "imprs-microbial-life-marburg-2027",
+      "name": "IMPRS Principles of Microbial Life (IMPRS-uLife) 2027",
+      "funder": "Max Planck Institute for Terrestrial Microbiology and University of Marburg",
+      "url": "https://imprs-marburg.mpg.de/3496/Selection-and-admission",
+      "audience": [
+        "students"
+      ],
+      "disciplines": [
+        "life-sciences",
+        "physics",
+        "chemistry",
+        "earth-environment"
+      ],
+      "deadlines": [
+        "2027-01-31"
+      ],
+      "deadlineNote": "Applications open 1 December 2026 and close 31 January 2027, via the portal only. Online interviews in March, selection symposium in Marburg in April.",
+      "region": "Germany",
+      "amount": "Funded PhD positions; on-site interview travel covered",
+      "duration": "PhD, teaching programme starts October 2027",
+      "description": "Doctoral programme in microbiology in Marburg spanning life sciences, physics, biophysics and geochemistry. Applications are accepted once a year."
+    },
+    {
+      "id": "reading-international-phd-studentships-2027",
+      "name": "University of Reading International PhD Studentships 2027",
+      "funder": "University of Reading",
+      "url": "https://www.reading.ac.uk/doctoral-researcher-college/funding/phd-studentships/international-phd-studentships",
+      "audience": [
+        "students"
+      ],
+      "disciplines": [
+        "all"
+      ],
+      "deadlines": [
+        "2027-01-15"
+      ],
+      "deadlineNote": "Apply for a PhD place by 15 January 2027 (an offer is not needed by then) for October 2027 entry.",
+      "region": "UK",
+      "amount": "International tuition fees, GBP 1,000 per year training allowance, and for Reading-based study a stipend near the UKRI minimum (GBP 21,805 in 2026/27)",
+      "duration": "Up to 4 years full-time",
+      "description": "Fully funded PhD studentships for applicants who pay international fees, across science, life sciences, social sciences, arts and humanities and business. Distance learners get fees and the training allowance only. No support for immigration costs."
+    },
+    {
+      "id": "young-india-fellowship-2027",
+      "name": "Young India Fellowship 2027-28",
+      "funder": "Ashoka University",
+      "url": "https://www.ashoka.edu.in/yif-admissions",
+      "audience": [
+        "undergrads"
+      ],
+      "ugType": "scholarship",
+      "disciplines": [
+        "all"
+      ],
+      "deadlines": [
+        "2027-01-10",
+        "2027-03-21"
+      ],
+      "deadlineNote": "Round 1 closes 10 January 2027 and Round 2 closes 21 March 2027 (the priority deadline was 29 November 2026). Ashoka states the dates may change.",
+      "region": "India (Sonipat)",
+      "amount": "Every offer holder gets at least a 25% tuition waiver plus need-based aid; the Chancellor's Scholarship covers 100% of tuition and residence fees",
+      "duration": "One year, residential, July to July",
+      "description": "One-year residential postgraduate diploma in liberal studies at Ashoka University for about 100 Fellows. Applicants need an undergraduate degree; final-year undergraduates may apply."
+    },
+    {
+      "id": "master-mind-scholarships-flanders-2027",
+      "name": "Master Mind Scholarships 2027-28 (Flanders)",
+      "funder": "Flemish Government, via participating Flemish universities",
+      "url": "https://www.uantwerpen.be/en/study/scholarships/master-mind/",
+      "audience": [
+        "undergrads"
+      ],
+      "ugType": "scholarship",
+      "disciplines": [
+        "all"
+      ],
+      "deadlines": [
+        "2027-02-01"
+      ],
+      "deadlineNote": "The University of Antwerp deadline is 1 February 2027; other Flemish institutions set their own dates. The scheme is under review, with new conditions expected in December 2026.",
+      "region": "Belgium (Flanders)",
+      "amount": "One-time grant of EUR 5,375; non-EEA holders pay the EEA tuition rate",
+      "duration": "One master's programme",
+      "description": "Merit scholarships for international students starting a first master's at a Flemish institution. All nationalities except Russian citizens may apply, and the previous degree must come from an institution outside Flanders."
+    },
+    {
+      "id": "ens-psl-international-selection-2027",
+      "name": "ENS-PSL International Selection 2027",
+      "funder": "École normale supérieure (ENS-PSL), Paris",
+      "url": "https://www.ens.psl.eu/en/academics/admissions/international-selection",
+      "audience": [
+        "undergrads"
+      ],
+      "ugType": "scholarship",
+      "disciplines": [
+        "all"
+      ],
+      "deadlines": [
+        "2026-12-15"
+      ],
+      "deadlineNote": "Online application 16 October to 15 December 2026, 14:00 Paris time.",
+      "region": "France (Paris)",
+      "amount": "EUR 1,000 grant for 3 years, paid monthly (as worded on the page)",
+      "duration": "3 years",
+      "description": "Admission of foreign students to a three-year course at ENS leading to a master's degree and the ENS diploma, in the sciences or the arts and humanities. Science applicants need at least one year of undergraduate study at a foreign university; arts and humanities applicants must be in their third year of study."
+    },
+    {
+      "id": "aalto-excellence-scholarship-2027",
+      "name": "Aalto University Excellence Scholarship 2027",
+      "funder": "Aalto University",
+      "url": "https://www.aalto.fi/en/admission-services/apply-to-masters-programmes",
+      "audience": [
+        "undergrads"
+      ],
+      "ugType": "scholarship",
+      "disciplines": [
+        "engineering",
+        "computer-science",
+        "economics",
+        "arts-design"
+      ],
+      "deadlines": [
+        "2027-01-05"
+      ],
+      "deadlineNote": "Master's application form open 7 December 2026 to 5 January 2027, 23:59 UTC+2; documents due 12 January 2027. The scholarship is requested on the application form.",
+      "region": "Finland (Espoo)",
+      "amount": "Tuition fee waiver (fees EUR 15,000 to 20,000 per year); living costs not covered",
+      "duration": "Normative length of the master's programme",
+      "description": "A limited number of tuition fee waivers for fee-paying master's applicants from outside the EU/EEA and Switzerland, awarded to top-ranked admitted applicants."
+    },
+    {
+      "id": "kth-scholarship-2027",
+      "name": "KTH Scholarship 2027",
+      "funder": "KTH Royal Institute of Technology",
+      "url": "https://www.kth.se/en/studies/master/kth-scholarship-1.72827",
+      "audience": [
+        "undergrads"
+      ],
+      "ugType": "scholarship",
+      "disciplines": [
+        "stem"
+      ],
+      "deadlines": [
+        "2027-01-15"
+      ],
+      "deadlineNote": "Scholarship application 1 December 2026 to 15 January 2027; master's documents due 1 February on universityadmissions.se; results 1 April 2027.",
+      "region": "Sweden (Stockholm)",
+      "amount": "Full tuition fee for two years; living costs not covered",
+      "duration": "2 years",
+      "description": "Tuition scholarship for fee-paying students admitted to a two-year KTH master's programme listed as their first priority. The second year depends on satisfactory first-year results."
+    },
+    {
+      "id": "kth-india-scholarship-2027",
+      "name": "KTH India Scholarship 2027",
+      "funder": "KTH Royal Institute of Technology",
+      "url": "https://www.kth.se/en/studies/master/admissions/scholarships/kth-india-scholarship-1.422144",
+      "audience": [
+        "undergrads"
+      ],
+      "ugType": "scholarship",
+      "disciplines": [
+        "stem"
+      ],
+      "deadlines": [
+        "2027-01-15"
+      ],
+      "deadlineNote": "Scholarship application 1 December 2026 to 15 January 2027; documents due 1 February 2027; results 1 April 2027. One award in 2027.",
+      "region": "Sweden (Stockholm)",
+      "amount": "Full tuition for two years plus a monthly living allowance for the 10-month academic year",
+      "duration": "2 years",
+      "description": "One scholarship for an Indian citizen who completed, or is completing, an undergraduate degree in India and has applied to a KTH master's programme as first priority."
+    },
+    {
+      "id": "uva-amsterdam-merit-scholarship-science-2027",
+      "name": "Amsterdam Merit Scholarship (Faculty of Science) 2027",
+      "funder": "University of Amsterdam",
+      "url": "https://www.uva.nl/en/education/master-s/scholarships--tuition/scholarships-and-loans/faculty-scholarships-science/science.html",
+      "audience": [
+        "undergrads"
+      ],
+      "ugType": "scholarship",
+      "disciplines": [
+        "stem"
+      ],
+      "deadlines": [
+        "2027-01-15"
+      ],
+      "deadlineNote": "Application deadline 15 January for the September 2027 start; requires a complete application to a UvA MSc programme. Other faculties set their own deadlines.",
+      "region": "Netherlands (Amsterdam)",
+      "amount": "EUR 26,125 (one award for the September 2027 start), paid monthly; tuition not waived",
+      "duration": "1 year",
+      "description": "Merit scholarship for non-EU/EEA students applying for the first time to a UvA Faculty of Science master's programme. Applicants should be in the top 10% of their graduating class and have finished their previous programme no more than three years earlier."
+    },
+    {
+      "id": "helsinki-scholarship-programme-2027",
+      "name": "University of Helsinki Scholarship Programme 2027",
+      "funder": "University of Helsinki",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-bachelors-and-masters-programmes/apply-international-masters-programmes/how-apply",
+      "audience": [
+        "undergrads"
+      ],
+      "ugType": "scholarship",
+      "disciplines": [
+        "all"
+      ],
+      "deadlines": [
+        "2027-01-19"
+      ],
+      "deadlineNote": "Master's application period 5 to 19 January 2027, 23:59 UTC+2; attachments due 26 January 2027. The scholarship is requested on the same form.",
+      "region": "Finland (Helsinki)",
+      "amount": "Not stated",
+      "duration": "Not stated",
+      "description": "Fee-paying applicants to the University of Helsinki's international master's programmes can apply for a scholarship on their admission form. A EUR 100 application fee applies to non-EU/EEA applicants."
+    },
+    {
+      "id": "uppsala-global-scholarship-2027",
+      "name": "Uppsala University Global Scholarship 2027",
+      "funder": "Uppsala University",
+      "url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+      "audience": [
+        "undergrads"
+      ],
+      "ugType": "scholarship",
+      "disciplines": [
+        "all"
+      ],
+      "deadlines": [
+        "2027-02-01"
+      ],
+      "deadlineNote": "Scholarship application open 16 January to 1 February 2027 for the autumn 2027 start. Apply to the programme as first priority before the University Admissions deadline first.",
+      "region": "Sweden (Uppsala)",
+      "amount": "Full tuition fee; living costs not covered",
+      "duration": "Length of the master's programme",
+      "description": "Tuition scholarship for citizens of countries outside the EU/EEA and Switzerland applying to an Uppsala master's programme as their first priority."
+    },
+    {
+      "id": "technion-summer-research-program-2027",
+      "name": "Technion Summer Research Program in Science and Engineering 2027",
+      "funder": "Technion, Israel Institute of Technology",
+      "url": "https://int.technion.ac.il/programs/summer-research-program-in-science-and-engineering/",
+      "audience": [
+        "undergrads"
+      ],
+      "ugType": "internship",
+      "disciplines": [
+        "stem"
+      ],
+      "deadlines": [
+        "2027-02-22"
+      ],
+      "deadlineNote": "Application deadline 22 February 2027; decisions by end of April 2027.",
+      "region": "Israel (Haifa)",
+      "amount": "Scholarship covering on-campus housing and health insurance; airfare and most meals not covered",
+      "duration": "1 month (29 June to 29 July 2027)",
+      "description": "Lab research projects at the Technion for undergraduates who have completed at least two years of study with a GPA of 80% (3.0/4.0) or above and are interested in graduate study."
+    },
+    {
+      "id": "academia-sinica-tiip-2027",
+      "name": "Taiwan International Internship Program (TIIP) 2027",
+      "funder": "Academia Sinica",
+      "url": "https://tigp.sinica.edu.tw/pages/3127",
+      "audience": [
+        "undergrads",
+        "students"
+      ],
+      "ugType": "internship",
+      "disciplines": [
+        "stem"
+      ],
+      "deadlines": [
+        "2027-01-15"
+      ],
+      "deadlineNote": "Applications open 15 December to 15 January (the official page gives no year; the 2027 host mentor list is posted on the TIIP site).",
+      "region": "Taiwan (Taipei)",
+      "amount": "NTD 30,000 per month (before tax) plus half the cheapest round-trip airfare",
+      "duration": "2 months (cohorts starting 1 May, 1 June or 1 July)",
+      "description": "Two-month research internships with Academia Sinica host mentors for final-year undergraduates, master's students and recent graduates. PhD students and past participants are not eligible."
+    },
+    {
+      "id": "nuremberg-moot-court-2027",
+      "name": "Nuremberg Moot Court 2027",
+      "funder": "Nuremberg Moot Court (International Nuremberg Principles Academy and partners)",
+      "url": "https://www.nuremberg-moot.de/",
+      "audience": [
+        "undergrads",
+        "students"
+      ],
+      "ugType": "competition",
+      "disciplines": [
+        "politics-law-policy"
+      ],
+      "deadlines": [
+        "2027-01-18"
+      ],
+      "deadlineNote": "Team registration 3 December 2026 to 18 January 2027 (23:59 CET); written memoranda due 2 April 2027.",
+      "region": "Germany (Nuremberg)",
+      "amount": "No fees; teams pay own travel; travel, accommodation and per diem funded for three teams from conflict or post-conflict countries",
+      "duration": "Oral rounds 28 to 31 July 2027",
+      "description": "International criminal law moot for teams of 3 to 5 undergraduate or graduate law students, one team per university, with no nationality restriction. Teams are selected on a motivation letter and geographic balance; places in the oral rounds depend on the written memoranda."
+    },
+    {
+      "id": "vidhi-legal-policy-internships",
+      "name": "Vidhi Centre for Legal Policy Internships",
+      "funder": "Vidhi Centre for Legal Policy",
+      "url": "https://vidhilegalpolicy.in/careers/internships-vidhi-bengaluru/",
+      "audience": [
+        "undergrads",
+        "students"
+      ],
+      "ugType": "internship",
+      "disciplines": [
+        "politics-law-policy"
+      ],
+      "deadlines": [],
+      "deadlineNote": "Rolling throughout the year; apply at least two months before the intended start date.",
+      "region": "India (Bengaluru; also Delhi, Mumbai, Chennai, Kolkata)",
+      "amount": "Not stated",
+      "duration": "Four weeks, full-time, in person",
+      "description": "In-person legal and public policy research internships at Vidhi's offices. The Bengaluru page names undergraduate students in recognised law programmes or allied humanities or public policy courses; other offices name graduate and postgraduate students."
+    },
+    {
+      "id": "cpr-india-internship",
+      "name": "Centre for Policy Research Internship",
+      "funder": "Centre for Policy Research (CPR)",
+      "url": "https://cprindia.org/intern-with-us/",
+      "audience": [
+        "undergrads",
+        "students"
+      ],
+      "ugType": "internship",
+      "disciplines": [
+        "politics-law-policy",
+        "economics",
+        "sociology-anthropology"
+      ],
+      "deadlines": [],
+      "deadlineNote": "Rolling applications through the official form; shortlisted candidates are contacted within 10 to 15 days.",
+      "region": "India (Delhi)",
+      "amount": "Not stated",
+      "duration": "Minimum one month, full-time, in person; extendable by mutual agreement",
+      "description": "Full-time, in-person internship at CPR in New Delhi, open to candidates from all disciplines, with preference for recent graduates and master's students."
+    },
+    {
+      "id": "vidyadhan-mathura-women-stem-2026",
+      "name": "Vidyadhan Mathura Scholarship for Women in STEM",
+      "funder": "Sarojini Damodaran Foundation (Vidyadhan)",
+      "url": "https://www.vidyadhan.org/apply",
+      "audience": [
+        "undergrads"
+      ],
+      "ugType": "scholarship",
+      "disciplines": [
+        "stem"
+      ],
+      "deadlines": [
+        "2026-12-20"
+      ],
+      "deadlineNote": "Applications close 20 December 2026; test and interviews 25 to 30 December 2026.",
+      "region": "India (Mathura, Uttar Pradesh)",
+      "amount": "Rs 15,000 to Rs 75,000 per year depending on course",
+      "duration": "Duration of the degree, subject to academic performance",
+      "description": "Scholarship for women from Mathura district in the first year (2026-27) of a STEM degree such as MBBS, engineering or BSc. Applicants need at least 70% in Class 12 (60% for students with disabilities) and annual family income below Rs 3 lakh."
     }
   ]
 }
