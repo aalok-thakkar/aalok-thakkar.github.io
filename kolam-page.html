@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Aalok Thakkar</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&display=swap">
+  <style>
+    :root {
+      --paper: #EFE0CC;
+      --charcoal: #383634;
+      --cobalt: #335C9B;
+      --vermilion: #D75A3D;
+      --teal: #0BA08D;
+      --tan: #CBAE7C;
+      --muted: #6f655a;
+      --rule: #d9c7ad;
+      --tab: #D75A3D;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--charcoal); font: 300 17px/1.6 "Work Sans", system-ui, sans-serif; }
+    a { color: var(--cobalt); text-decoration: none;
+        background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+        transition: color 150ms, background-size 150ms; }
+    a:hover, a:focus-visible { color: var(--vermilion); background-size: 100% 2px; }
+
+    .top { max-width: 1320px; margin: 0 auto; padding: 28px 16px 0; }
+    .name { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin: 0 0 18px; }
+    .name h1 { margin: 0; font-size: clamp(26px, 4vw, 40px); font-weight: 500; }
+    .name span { font-size: 18px; color: var(--muted); }
+
+    /* the kolam: one loop per tab */
+    #kolam-b { display: block; width: 100%; height: auto; touch-action: manipulation; }
+    #kolam-b .loop {
+      fill: none; stroke-linecap: round; stroke-linejoin: round; cursor: pointer;
+      opacity: 0.32; transition: opacity 200ms;
+    }
+    #kolam-b .loop.hover { opacity: 0.75; }
+    #kolam-b .loop.selected { opacity: 1; }
+    #kolam-b .pulli { fill: var(--charcoal); pointer-events: none; }
+    #loop-label {
+      position: fixed; z-index: 2; pointer-events: none;
+      padding: 2px 10px; font-size: 14px; font-weight: 500;
+      background: var(--tab-colour); color: var(--paper);
+    }
+
+    /* tab bar */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; border-bottom: 3px solid var(--tab); }
+    .tabs button {
+      display: flex; align-items: center; gap: 8px;
+      font: 500 15px "Work Sans", sans-serif; letter-spacing: 0.04em; color: var(--charcoal);
+      background: none; border: 0; padding: 8px 14px; cursor: pointer;
+    }
+    .tabs button::before { content: ""; width: 12px; height: 12px; background: var(--tab-colour); transition: transform 200ms; }
+    .tabs button.hover::before, .tabs button:focus-visible::before { transform: rotate(45deg); }
+    .tabs button.selected { background: var(--tab-colour); color: var(--paper); }
+    .tabs button.selected::before { background: var(--paper); }
+
+    /* panel */
+    #panel { max-width: 960px; margin: 0 auto; padding: 36px 24px 24px; min-height: 50vh; }
+    #panel.loading::before { content: "Loading\2026"; color: var(--muted); }
+    #panel img { max-width: 100%; height: auto; }
+    #panel h2, #panel h3 { font-weight: 600; line-height: 1.3; }
+    #panel h2 { font-size: 22px; }
+    #panel h3 { font-size: 18px; }
+    #panel .tooltiptext { display: none; }
+    #panel .research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 40px; }
+    #panel .section-title { text-align: left !important; color: var(--tab); }
+    #panel .pub { margin: 0 0 18px; }
+    #panel details summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+    #panel pre { white-space: pre-wrap; font-size: 13px; background: rgba(56, 54, 52, 0.06); padding: 8px; }
+
+    .main { display: grid; grid-template-columns: 240px 1fr; gap: 44px; }
+    .portrait img { display: block; width: 100%; height: auto; border-bottom: 10px solid var(--teal); }
+    .portrait p { margin: 12px 0 0; text-align: center; font-size: 15px; }
+    .grants-card { margin-top: 28px; padding: 14px 16px 4px; border: 2px solid var(--charcoal); border-top: 10px solid var(--cobalt); }
+    .grants-card h4 { margin: 0 0 6px; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .grants-card p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; text-align: left; }
+    #grants-date { color: var(--muted); }
+    .intro { font-size: 21px; line-height: 1.55; margin: 0 0 32px; }
+    .main h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 15px !important;
+               letter-spacing: 0.14em; text-transform: uppercase; }
+    .main h2::before { content: ""; width: 14px; height: 14px; background: var(--vermilion); }
+    .main h3 { margin: 24px 0 8px; padding-bottom: 4px; font-size: 13px !important; font-weight: 500 !important;
+               letter-spacing: 0.12em; color: var(--muted); border-bottom: 1px solid var(--rule); }
+    .news-item { display: grid; grid-template-columns: 44px 1fr; gap: 8px; margin: 0 0 12px; font-size: 16px; }
+    .news-month { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+    code { font-size: 0.9em; background: rgba(56, 54, 52, 0.08); padding: 0 4px; }
+
+    footer { max-width: 960px; margin: 32px auto 0; padding: 20px 24px 32px; border-top: 1px solid var(--rule); }
+    footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
+    footer li { display: flex; align-items: center; gap: 7px; font-size: 15px; }
+    footer li::before { content: ""; width: 10px; height: 10px; background: var(--c); }
+
+    @media (max-width: 720px) {
+      .main { grid-template-columns: 1fr; gap: 24px; }
+      .portrait { max-width: 220px; margin: 0 auto; }
+      .tabs button { padding: 6px 10px; font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #kolam-b .loop { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="name">
+      <h1>Aalok Thakkar</h1>
+      <span>આલોક ઠક્કર</span>
+    </div>
+    <svg id="kolam-b" role="img" aria-label="A kolam with one loop for each tab of the page. Clicking a loop opens its tab."></svg>
+    <nav class="tabs" role="tablist" aria-label="Sections"></nav>
+  </div>
+  <div id="loop-label" hidden></div>
+
+  <section id="panel" role="tabpanel"></section>
+
+  <template id="home-template">
+    <div class="main">
+      <aside class="portrait">
+        <img src="/webpage_files/colour-image.png" alt="Aalok Thakkar">
+        <p>aalok @ altcarbon.com</p>
+        <div class="grants-card">
+          <h4>Grants and opportunities</h4>
+          <p>A public list of grants, fellowships and awards for graduate students, postdocs and faculty, with a separate list of internships, scholarships and schools for undergraduates. Updated every two weeks.</p>
+          <p><a href="https://aalok-thakkar.github.io/grants/index.html">Browse the grants</a> <span id="grants-date"></span></p>
+        </div>
+      </aside>
+
+      <div>
+        <p class="intro">
+          I work with <a href="https://altcarbon.com" target="_blank">Alt Carbon</a> on computational methods for the earth sciences.
+          I am also a visitor at the <a href="https://www.iisc.ac.in/" target="_blank">Indian Institute of Science</a>, and an Assistant Professor at <a href="https://www.ashoka.edu.in/profile/aalok-thakkar/" target="_blank">Ashoka University</a>, currently on sabbatical.
+        </p>
+
+        <h2>News</h2>
+
+        <h3>2027</h3>
+
+        <p class="news-item"><span class="news-month">Jan</span> <span>I will present our paper &ldquo;Bhartrhari&rsquo;s Limitation Theorem&rdquo;, joint work with Rhea, at <a href="https://conf.researchr.org/home/icla-2027" target="_blank">ICLA 2027</a>, IISc Bangalore, January 6 to 8.</span></p>
+
+        <p class="news-item"><span class="news-month">Jan</span> <span>I will co-teach MA 208: Proofs and Programs with <a href="https://math.iisc.ac.in/~gadgil/" target="_blank">Siddhartha Gadgil</a> at <a href="https://www.iisc.ac.in/" target="_blank">IISc</a>.</span></p>
+
+        <p class="news-item"><span class="news-month">Jan</span> <span>I will spend Spring 2027 on sabbatical from Ashoka University to work with <a href="https://altcarbon.com" target="_blank">Alt Carbon</a> on computational methods for the earth sciences.</span></p>
+
+        <h3>2026</h3>
+
+        <p class="news-item"><span class="news-month">Dec</span> <span>Smayan Agarwal will present our paper &ldquo;Localising Stochasticity in Weighted Automata&rdquo; at <a href="https://www.fsttcs.org.in/2026/" target="_blank">FSTTCS 2026</a>. At the co-located <a href="https://fmindia.cmi.ac.in/rhpl2026" target="_blank">RHPL</a>, <a href="https://krea.edu.in/about/faculty/sias/prathamesh-t-v-h/" target="_blank">TVH Prathamesh</a> will present our work &ldquo;Frameworks and Tactics for Undecidability in Lean 4&rdquo;, and Akhilesh Balaji will present a poster, &ldquo;DiagonaLean: Formalising Undecidability in Lean 4&rdquo;.</span></p>
+
+        <p class="news-item"><span class="news-month">Dec</span> <span>I will attend <a href="https://iciss.in/" target="_blank">ICISS 2026</a> at <a href="https://www.cmi.ac.in/" target="_blank">CMI</a> on December 16 and present two papers, &ldquo;The Trust a Protocol Needs&rdquo; and &ldquo;Defining Purpose Limited Secrets&rdquo;, joint work with <a href="https://bhumikamittal.in" target="_blank">Bhumika Mittal</a>.</span></p>
+
+        <p class="news-item"><span class="news-month">Dec</span> <span><a href="https://www.fsttcs.org.in/2026/" target="_blank">FSTTCS 2026</a> will be held at IIT Delhi from December 16 to 18.</span></p>
+
+        <p class="news-item"><span class="news-month">Dec</span> <span>We will host the <a href="https://sat-smt.in" target="_blank">Indian SAT-SMT School 2026</a> as a pre-<a href="https://www.fsttcs.org.in/2026/" target="_blank">FSTTCS 2026</a> workshop on December 14 and 15.</span></p>
+
+        <p class="news-item"><span class="news-month">Dec</span> <span>We will host a workshop on <a href="https://aalok-thakkar.github.io/velcro/index.html" target="_blank">Verification, Logic, and Cryptography (VeLCro)</a> at <a href="https://www.cmi.ac.in/" target="_blank">CMI</a> on December 11.</span></p>
+
+        <p class="news-item"><span class="news-month">Dec</span> <span>I have been selected for the <a href="https://www.insaindia.res.in/" target="_blank">INSA Visiting Scientist Programme</a> 2026&ndash;27. I will be at <a href="https://www.cmi.ac.in/" target="_blank">CMI</a> from December 2026 to January 2027, working with <a href="https://www.cmi.ac.in/~aiswarya/" target="_blank">Aiswarya</a> on the synthesis of string transducers.</span></p>
+
+        <p class="news-item"><span class="news-month">Dec</span> <span><a href="https://padmanabha-anantha.github.io/website/" target="_blank">Anantha Padmanabha</a> and I will teach the Logic Module at the ACM India Winter School 2026, &ldquo;Joy of Problem Solving&rdquo;, at <a href="https://www.iitm.ac.in/" target="_blank">IIT Madras</a> from December 7 to 18. My lectures will focus on compactness. The <a href="https://aalok-thakkar.github.io/logic-notes.pdf" target="_blank">lecture notes</a> are available.</span></p>
+
+        <p class="news-item"><span class="news-month">Dec</span> <span><a href="https://krea.edu.in/about/faculty/sias/prathamesh-t-v-h/" target="_blank">TVH Prathamesh</a> and I will teach &ldquo;<a href="https://aalok-thakkar.github.io/rocq-roll.html">Rocq &amp; Roll</a>&rdquo;, an introduction to interactive theorem proving, at the <a href="https://fplaunchpad.org/winter-school-2026/" target="_blank">FP Launchpad PL Winter School 2026</a>, IIT Madras, December 7 to 11. The <a href="https://aalok-thakkar.github.io/rocq-roll.pdf" target="_blank">lecture notes</a> are available.</span></p>
+
+        <p class="news-item"><span class="news-month">Dec</span> <span><a href="https://isigcse.acm.org/compute/2026/" target="_blank">ACM COMPUTE 2026</a> will be held at Amrita Vishwa Vidyapeetham, Coimbatore, from December 3 to 5.</span></p>
+
+        <p class="news-item"><span class="news-month">Dec</span> <span>My LaTeX packages <a href="https://ctan.org/pkg/kolam-tikz" target="_blank">kolam-tikz</a>, for drawing kolams, and <a href="https://ctan.org/pkg/margazhi" target="_blank">margazhi</a>, for the Margazhi font, are now on CTAN and in TeX Live.</span></p>
+
+        <p class="news-item"><span class="news-month">Dec</span> <span>I will attend <a href="https://conf.researchr.org/track/aplas-atva-2026/atva-2026" target="_blank">ATVA 2026</a>, December 1 to 4, to present our paper <a href="https://arxiv.org/abs/2609.20037" target="_blank">&ldquo;How Often Does Your Program Fail?&rdquo;</a> (Distinguished Paper), joint work with Arnab Ray.</span></p>
+
+        <p class="news-item"><span class="news-month">Nov</span> <span>My OCaml bindings for the <a href="https://highs.dev" target="_blank">HiGHS</a> solver are now on opam. Install them with <code>opam install highs</code>; the <a href="https://aalok-thakkar.github.io/ocaml-highs/" target="_blank">documentation</a> and <a href="https://github.com/aalok-thakkar/ocaml-highs" target="_blank">source</a> are online.</span></p>
+
+        <p class="news-item"><span class="news-month">Nov</span> <span>I have designed <a href="https://aalok-thakkar.github.io/margazhi/" target="_blank">Margazhi</a>, a kolam-themed font for uppercase letters.</span></p>
+
+        <p class="news-item"><span class="news-month">Nov</span> <span>My OCaml bindings for the <a href="https://www.hexaly.com/" target="_blank">Hexaly</a> optimizer are now on opam. Install them with <code>opam install hexaly</code>; the <a href="https://aalok-thakkar.github.io/ocaml-hexaly/" target="_blank">documentation</a> and <a href="https://github.com/aalok-thakkar/ocaml-hexaly" target="_blank">source</a> are online.</span></p>
+
+        <p class="news-item"><span class="news-month">Nov</span> <span>Our article &ldquo;<a href="https://indianexpress.com/article/explained/explained-ai/ai-mathematical-proofs-lean-proof-assistant-10979584/" target="_blank">How does AI prove theorems?</a>&rdquo;, with Subhashis Banerjee, on how AI systems use Lean and reinforcement learning to find and check proofs, was published in <em>The Indian Express</em>.</span></p>
+      </div>
+    </div>
+
+  </template>
+
+  <footer>
+      <ul>
+        <li style="--c: var(--vermilion)"><a href="https://aalok-thakkar.github.io/research/index.html">research</a></li>
+        <li style="--c: var(--cobalt)"><a href="https://aalok-thakkar.github.io/publications/index.html">publications</a></li>
+        <li style="--c: var(--teal)"><a href="https://aalok-thakkar.github.io/software/index.html">software</a></li>
+        <li style="--c: var(--tan)"><a href="https://aalok-thakkar.github.io/teaching/index.html">teaching</a></li>
+        <li style="--c: var(--charcoal)"><a href="https://aalok-thakkar.github.io/talks/index.html">talks</a></li>
+        <li style="--c: var(--vermilion)"><a href="https://aalok-thakkar.github.io/grants/index.html">grants</a></li>
+        <li style="--c: var(--cobalt)"><a href="https://aalok-thakkar.github.io/contact/index.html">contact and bio</a></li>
+      </ul>
+  </footer>
+
+<script>
+// Kolam geometry shared by the homepage designs: pulli on a grid, gates,
+// strand pieces and loops. Follows kolam-tikz's exact turn: ports on the
+// diagonals of a circle of radius sqrt(2)/4 around each pulli, a closed side
+// is a quarter arc, an open gate is two tracks crossing at the midpoint of
+// the edge. Coordinates are in pulli spacings, y pointing down.
+
+"use strict";
+
+const COLOURS = {
+  cream: "#EFE0CC", tan: "#CBAE7C", teal: "#0BA08D",
+  charcoal: "#383634", cobalt: "#335C9B", vermilion: "#D75A3D",
+};
+const RADIUS = Math.SQRT2 / 4;
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+const CORNER = { NE: [0.25, -0.25], NW: [-0.25, -0.25], SE: [0.25, 0.25], SW: [-0.25, 0.25] };
+const SIDES = ["N", "E", "S", "W"];
+const STEP = { N: [0, -1], E: [1, 0], S: [0, 1], W: [-1, 0] };
+const OPPOSITE = { N: "S", E: "W", S: "N", W: "E" };
+const MIDPOINT = { N: [0, -0.5], E: [0.5, 0], S: [0, 0.5], W: [-0.5, 0] };
+// A closed side, drawn clockwise from the first corner to the second.
+const SIDE_ARC = { N: ["NW", "NE"], E: ["NE", "SE"], S: ["SE", "SW"], W: ["SW", "NW"] };
+// An open gate on the E or S side: each track runs from a corner of this
+// tile to a corner of the neighbour.
+const GATE_TRACKS = { E: [["NE", "SW"], ["SE", "NW"]], S: [["SE", "NW"], ["SW", "NE"]] };
+
+// ----- the kolam as a graph on ports ----------------------------------------
+
+function tileKey(c, r) {
+  return c + "," + r;
+}
+
+function portKey(c, r, corner) {
+  return c + "," + r + "," + corner;
+}
+
+function gateKey(c, r, side) {
+  if (side === "N") return c + "," + (r - 1) + ",S";
+  if (side === "W") return (c - 1) + "," + r + ",E";
+  return c + "," + r + "," + side;
+}
+
+// A shape is the set of pulli: a cols x rows box and the cells of it that
+// hold a pulli.
+function rectangleShape(cols, rows) {
+  const cells = new Set();
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells.add(tileKey(c, r));
+  return { cols, rows, cells };
+}
+
+// The cells within `thickness` of the edge of the box: a frame.
+function frameShape(cols, rows, thickness) {
+  const cells = new Set();
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const edge = Math.min(c, r, cols - 1 - c, rows - 1 - r);
+      if (edge < thickness) cells.add(tileKey(c, r));
+    }
+  }
+  return { cols, rows, cells };
+}
+
+function inShape(shape, c, r) {
+  return shape.cells.has(tileKey(c, r));
+}
+
+function hasNeighbour(shape, c, r, side) {
+  return inShape(shape, c, r) && inShape(shape, c + STEP[side][0], r + STEP[side][1]);
+}
+
+function isOpen(shape, open, c, r, side) {
+  return hasNeighbour(shape, c, r, side) && open.has(gateKey(c, r, side));
+}
+
+function allGates(shape) {
+  const gates = [];
+  for (let r = 0; r < shape.rows; r++) {
+    for (let c = 0; c < shape.cols; c++) {
+      if (hasNeighbour(shape, c, r, "E")) gates.push(gateKey(c, r, "E"));
+      if (hasNeighbour(shape, c, r, "S")) gates.push(gateKey(c, r, "S"));
+    }
+  }
+  return gates;
+}
+
+// Every piece of strand: closed sides (arcs) and tracks of open gates.
+// Each port meets exactly two pieces, so the pieces form closed loops.
+function buildPieces(shape, open) {
+  const pieces = [];
+  for (let r = 0; r < shape.rows; r++) {
+    for (let c = 0; c < shape.cols; c++) {
+      if (!inShape(shape, c, r)) continue;
+      for (const side of SIDES) {
+        if (!isOpen(shape, open, c, r, side)) {
+          const [a, b] = SIDE_ARC[side];
+          pieces.push({ kind: "arc", c, r, side, ends: [portKey(c, r, a), portKey(c, r, b)] });
+        } else if (side === "E" || side === "S") {
+          const c2 = c + STEP[side][0];
+          const r2 = r + STEP[side][1];
+          GATE_TRACKS[side].forEach(function addTrack([a, b], index) {
+            pieces.push({
+              kind: "track", gate: gateKey(c, r, side), index,
+              halves: [{ c, r, corner: a, side }, { c: c2, r: r2, corner: b, side: OPPOSITE[side] }],
+              ends: [portKey(c, r, a), portKey(c2, r2, b)],
+            });
+          });
+        }
+      }
+    }
+  }
+  return pieces;
+}
+
+function incidence(pieces) {
+  const byPort = new Map();
+  pieces.forEach(function addEnds(piece, i) {
+    for (const port of piece.ends) {
+      if (!byPort.has(port)) byPort.set(port, []);
+      byPort.get(port).push(i);
+    }
+  });
+  return byPort;
+}
+
+// The loops, each a list of steps {piece, from}: the piece is walked from
+// the port `from` to its other end.
+function traceLoops(pieces) {
+  const byPort = incidence(pieces);
+  const seen = new Array(pieces.length).fill(false);
+  const loops = [];
+  for (let start = 0; start < pieces.length; start++) {
+    if (!seen[start]) loops.push(traceLoop(pieces, byPort, seen, start));
+  }
+  return loops;
+}
+
+function traceLoop(pieces, byPort, seen, start) {
+  const loop = [];
+  let piece = start;
+  let from = pieces[start].ends[0];
+  while (!seen[piece]) {
+    seen[piece] = true;
+    loop.push({ piece, from });
+    const ends = pieces[piece].ends;
+    const to = ends[0] === from ? ends[1] : ends[0];
+    const [p, q] = byPort.get(to);
+    piece = p === piece ? q : p;
+    from = to;
+  }
+  return loop;
+}
+
+function loopCount(shape, open) {
+  return traceLoops(buildPieces(shape, open)).length;
+}
+
+// ----- svg helpers ------------------------------------------------------------
+
+function svgElement(name, attributes) {
+  const element = document.createElementNS(SVG_NS, name);
+  for (const key of Object.keys(attributes)) element.setAttribute(key, attributes[key]);
+  return element;
+}
+
+function number(x) {
+  return String(Math.round(x * 10000) / 10000);
+}
+
+function arcPath(side) {
+  const [a, b] = SIDE_ARC[side];
+  const p = CORNER[a];
+  const q = CORNER[b];
+  return "M" + number(p[0]) + " " + number(p[1]) + " A" + number(RADIUS) + " " + number(RADIUS) +
+    " 0 0 1 " + number(q[0]) + " " + number(q[1]);
+}
+
+function svgPoint(svg, event) {
+  const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  return [point.x, point.y];
+}
+
+</script>
+<script>
+// Design B: a kolam whose loops are the tabs of the page. The kolam is
+// generated with one closed loop per tab; the loops are matched to the tabs
+// from left to right. Hovering a loop or a tab lights the loop up; clicking
+// draws the loop in its colour and shows that tab's content below. Content
+// for tabs other than News is read from the live pages. Needs kolam-core.js.
+
+"use strict";
+
+const SITE = "/";
+const TABS = [
+  { id: "home", label: "Home", colour: "#D75A3D", page: null },
+  { id: "research", label: "Research", colour: "#335C9B", page: "research/index.html" },
+  { id: "publications", label: "Publications", colour: "#0BA08D", page: "publications/index.html" },
+  { id: "teaching", label: "Teaching", colour: "#E0A526", page: "teaching/index.html" },
+  { id: "talks", label: "Talks", colour: "#383634", page: "talks/index.html" },
+  { id: "contact", label: "Contact", colour: "#B08A55", page: "contact/index.html" },
+];
+const LOOP_WIDTH = 0.3;
+const DRAW_MS = 1400;
+
+let kolamB = null;
+let resizeTimerB = null;
+const pageCache = new Map();
+
+// ----- generating a kolam with one loop per tab ------------------------------
+
+function loopsAreBalanced(loops, total) {
+  const sizes = loops.map(function size(loop) { return loop.length; });
+  return Math.min(...sizes) >= 8 && Math.max(...sizes) <= 0.4 * total;
+}
+
+// Random gates until the kolam has exactly `count` loops, none tiny and none
+// taking most of the strand; falls back to any kolam with `count` loops.
+function kolamWithLoops(shape, count) {
+  const gates = allGates(shape);
+  let fallback = null;
+  for (let attempt = 0; attempt < 4000; attempt++) {
+    const share = 0.45 + 0.3 * Math.random();
+    const open = new Set(gates.filter(function coin() { return Math.random() < share; }));
+    const pieces = buildPieces(shape, open);
+    const loops = traceLoops(pieces);
+    if (loops.length !== count) continue;
+    if (loopsAreBalanced(loops, pieces.length)) return { open, pieces, loops };
+    if (!fallback) fallback = { open, pieces, loops };
+  }
+  return fallback;
+}
+
+// ----- loop geometry -------------------------------------------------------------
+
+function portPoint(port) {
+  const [c, r, corner] = port.split(",");
+  return [Number(c) + 0.5 + CORNER[corner][0], Number(r) + 0.5 + CORNER[corner][1]];
+}
+
+// One closed svg path for a loop: arcs for closed sides, lines for tracks.
+function loopPath(pieces, loop) {
+  const start = portPoint(loop[0].from);
+  let d = "M" + number(start[0]) + " " + number(start[1]);
+  for (const step of loop) {
+    const piece = pieces[step.piece];
+    const forward = step.from === piece.ends[0];
+    const end = portPoint(forward ? piece.ends[1] : piece.ends[0]);
+    if (piece.kind === "arc") {
+      d += " A" + number(RADIUS) + " " + number(RADIUS) + " 0 0 " + (forward ? 1 : 0) + " ";
+    } else {
+      d += " L";
+    }
+    d += number(end[0]) + " " + number(end[1]);
+  }
+  return d + " Z";
+}
+
+function loopMeanX(loop) {
+  const xs = loop.map(function x(step) { return portPoint(step.from)[0]; });
+  return xs.reduce(function add(a, b) { return a + b; }, 0) / xs.length;
+}
+
+// ----- drawing --------------------------------------------------------------------
+
+function drawKolamB(svg, cols, rows) {
+  const kolam = kolamWithLoops(rectangleShape(cols, rows), TABS.length);
+  svg.replaceChildren();
+  svg.setAttribute("viewBox", "-0.1 -0.1 " + number(cols + 0.2) + " " + number(rows + 0.2));
+  const order = kolam.loops.slice().sort(function byX(a, b) { return loopMeanX(a) - loopMeanX(b); });
+  const paths = new Map();
+  order.forEach(function drawLoop(loop, i) {
+    const tab = TABS[i];
+    const path = svgElement("path", {
+      class: "loop", d: loopPath(kolam.pieces, loop), "stroke-width": LOOP_WIDTH,
+      "data-tab": tab.id, stroke: tab.colour,
+    });
+    svg.appendChild(path);
+    paths.set(tab.id, path);
+  });
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      svg.appendChild(svgElement("circle", { class: "pulli", cx: c + 0.5, cy: r + 0.5, r: 0.06 }));
+    }
+  }
+  return { svg, cols, rows, paths, selected: null };
+}
+
+function raise(k, path) {
+  const firstDot = k.svg.querySelector(".pulli");
+  k.svg.insertBefore(path, firstDot);
+}
+
+function setHover(id) {
+  if (!kolamB) return;
+  for (const [tab, path] of kolamB.paths) path.classList.toggle("hover", tab === id);
+  for (const button of document.querySelectorAll(".tabs button")) {
+    button.classList.toggle("hover", button.dataset.tab === id);
+  }
+  if (id && id !== kolamB.selected) raise(kolamB, kolamB.paths.get(id));
+  if (kolamB.selected) raise(kolamB, kolamB.paths.get(kolamB.selected));
+}
+
+// The selected loop draws itself along its length.
+function drawLoopIn(path) {
+  const length = path.getTotalLength();
+  path.style.transition = "none";
+  path.style.strokeDasharray = length + " " + length;
+  path.style.strokeDashoffset = length;
+  path.getBoundingClientRect();
+  path.style.transition = "stroke-dashoffset " + DRAW_MS + "ms cubic-bezier(0.32, 0.72, 0, 1)";
+  path.style.strokeDashoffset = 0;
+}
+
+function showSelection(id, animate) {
+  if (!kolamB) return;
+  kolamB.selected = id;
+  kolamB.svg.classList.add("has-selection");
+  for (const [tab, path] of kolamB.paths) {
+    path.classList.toggle("selected", tab === id);
+    if (tab !== id) {
+      path.style.strokeDasharray = "";
+      path.style.strokeDashoffset = "";
+    }
+  }
+  const path = kolamB.paths.get(id);
+  raise(kolamB, path);
+  if (animate) drawLoopIn(path);
+}
+
+// ----- tabs and their content ---------------------------------------------------
+
+function tabById(id) {
+  return TABS.find(function same(tab) { return tab.id === id; }) || TABS[0];
+}
+
+function absoluteLinks(root, base) {
+  for (const element of root.querySelectorAll("[href]")) {
+    element.setAttribute("href", new URL(element.getAttribute("href"), base).href);
+  }
+  for (const element of root.querySelectorAll("[src]")) {
+    element.setAttribute("src", new URL(element.getAttribute("src"), base).href);
+  }
+}
+
+// The body of a site page: its #content without the title, the artwork and
+// scripts, with links made absolute.
+function pageBody(html, url) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const content = doc.querySelector("#content") || doc.body;
+  for (const element of content.querySelectorAll("h1, script, #footer, figcaption")) element.remove();
+  for (const image of content.querySelectorAll("img.section-artwork")) {
+    const parent = image.parentElement;
+    if (parent && parent !== content && parent.tagName === "DIV") parent.remove();
+    else image.remove();
+  }
+  absoluteLinks(content, url);
+  const fragment = document.createDocumentFragment();
+  for (const child of Array.from(content.childNodes)) fragment.appendChild(document.adoptNode(child));
+  return fragment;
+}
+
+async function loadPage(tab) {
+  if (pageCache.has(tab.id)) return pageCache.get(tab.id).cloneNode(true);
+  const url = new URL(SITE + tab.page, location.href).href;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(response.status + " " + url);
+  const body = pageBody(await response.text(), url);
+  pageCache.set(tab.id, body.cloneNode(true));
+  return body;
+}
+
+// The grants list's last update, read from the grants page's data file.
+async function fillGrantsDate(root) {
+  const slot = root.querySelector("#grants-date");
+  if (!slot) return;
+  try {
+    const response = await fetch(SITE + "grants/grants.json");
+    const data = await response.json();
+    const date = new Date(data.lastUpdated + "T00:00:00");
+    slot.textContent = "Updated " + date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + ".";
+  } catch (error) {
+    slot.textContent = "";
+  }
+}
+
+function failedNotice(tab) {
+  const p = document.createElement("p");
+  const a = document.createElement("a");
+  a.href = SITE + tab.page;
+  a.textContent = tab.label + " page";
+  p.append("This tab could not be loaded here. Open the ", a, ".");
+  return p;
+}
+
+async function showTab(id, animate) {
+  const tab = tabById(id);
+  for (const button of document.querySelectorAll(".tabs button")) {
+    const on = button.dataset.tab === tab.id;
+    button.classList.toggle("selected", on);
+    button.setAttribute("aria-selected", on ? "true" : "false");
+  }
+  document.documentElement.style.setProperty("--tab", tab.colour);
+  showSelection(tab.id, animate);
+  const panel = document.getElementById("panel");
+  panel.setAttribute("aria-label", tab.label);
+  if (!tab.page) {
+    panel.replaceChildren(document.getElementById("home-template").content.cloneNode(true));
+    fillGrantsDate(panel);
+    return;
+  }
+  panel.replaceChildren();
+  panel.classList.add("loading");
+  try {
+    const body = await loadPage(tab);
+    if (tabById(location.hash.slice(1)).id === tab.id) panel.replaceChildren(body);
+  } catch (error) {
+    panel.replaceChildren(failedNotice(tab));
+  }
+  panel.classList.remove("loading");
+}
+
+// ----- events ----------------------------------------------------------------------
+
+function onLoopOver(event) {
+  const id = event.target.dataset && event.target.dataset.tab;
+  setHover(id || null);
+  const label = document.getElementById("loop-label");
+  if (!id) {
+    label.hidden = true;
+    return;
+  }
+  label.textContent = tabById(id).label;
+  label.style.setProperty("--tab-colour", tabById(id).colour);
+  label.hidden = false;
+}
+
+function onLoopMove(event) {
+  const label = document.getElementById("loop-label");
+  label.style.left = event.clientX + 14 + "px";
+  label.style.top = event.clientY + 14 + "px";
+}
+
+function onLoopLeave() {
+  setHover(null);
+  document.getElementById("loop-label").hidden = true;
+}
+
+function onLoopClick(event) {
+  const id = event.target.dataset && event.target.dataset.tab;
+  if (id) location.hash = id;
+}
+
+function onTabOver(event) {
+  setHover(event.currentTarget.dataset.tab);
+}
+
+function onTabOut() {
+  setHover(null);
+}
+
+function onTabClick(event) {
+  location.hash = event.currentTarget.dataset.tab;
+}
+
+function onHashChange() {
+  showTab(location.hash.slice(1), true);
+}
+
+// ----- setup ------------------------------------------------------------------------
+
+function columnsForB(width) {
+  return Math.max(6, Math.min(22, Math.floor(width / 62)));
+}
+
+function setupB() {
+  const svg = document.getElementById("kolam-b");
+  const width = svg.parentElement.clientWidth;
+  const cols = columnsForB(width);
+  const rows = width < 560 ? 5 : 4;
+  if (kolamB && kolamB.cols === cols && kolamB.rows === rows) return;
+  kolamB = drawKolamB(svg, cols, rows);
+  showSelection(tabById(location.hash.slice(1)).id, true);
+}
+
+function onResizeB() {
+  clearTimeout(resizeTimerB);
+  resizeTimerB = setTimeout(setupB, 200);
+}
+
+function buildTabBar() {
+  const bar = document.querySelector(".tabs");
+  for (const tab of TABS) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.role = "tab";
+    button.dataset.tab = tab.id;
+    button.style.setProperty("--tab-colour", tab.colour);
+    button.textContent = tab.label;
+    button.addEventListener("mouseenter", onTabOver);
+    button.addEventListener("mouseleave", onTabOut);
+    button.addEventListener("focus", onTabOver);
+    button.addEventListener("blur", onTabOut);
+    button.addEventListener("click", onTabClick);
+    bar.appendChild(button);
+  }
+}
+
+function initB() {
+  buildTabBar();
+  const svg = document.getElementById("kolam-b");
+  svg.addEventListener("mouseover", onLoopOver);
+  svg.addEventListener("mousemove", onLoopMove);
+  svg.addEventListener("mouseleave", onLoopLeave);
+  svg.addEventListener("click", onLoopClick);
+  window.addEventListener("resize", onResizeB);
+  window.addEventListener("hashchange", onHashChange);
+  setupB();
+  showTab(location.hash.slice(1), false);
+}
+
+document.addEventListener("DOMContentLoaded", initB);
+
+</script>
+</body>
+</html>
