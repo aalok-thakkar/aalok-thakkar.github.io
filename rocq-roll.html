@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aalok Thakkar: Rocq &amp; Roll</title>
+    <link rel="icon" href="data:,">
+
+    <link
+      rel="stylesheet"
+      href="/webpage_files/style.css"
+      type="text/css"
+      media="screen"
+    />
+  </head>
+
+  <body>
+    <div id="content" class="single-wide">
+      <h1>Rocq &amp; Roll</h1>
+
+      <div style="text-align: center">
+        <img
+          src="/webpage_files/artwork/bhimbetka.jpg"
+          alt="Cave painting, Bhimbetka rock shelters"
+          class="section-artwork"
+          style="object-fit: cover;"
+        />
+        <figcaption>
+          <font size="-1">Cave painting, Bhimbetka rock shelters, Madhya Pradesh</font>
+        </figcaption>
+      </div>
+
+      <div class="research-cell" style="text-align:center; margin: var(--sp-6) auto; max-width: 720px;">
+        <h3 class="section-title" style="margin-bottom:0.3em;"><a href="/rocq-roll.pdf" target="_blank">Lecture notes</a></h3>
+        <p style="margin:0;">41 pages, PDF. Begins with a pre-reading chapter for before the first lecture.</p>
+      </div>
+
+      <div>
+        <p>
+          An introduction to interactive theorem proving in Rocq, taught by Aalok Thakkar and
+          <a href="https://krea.edu.in/about/faculty/sias/prathamesh-t-v-h/" target="_blank">TVH Prathamesh</a>
+          at the <a href="https://fplaunchpad.org/winter-school-2026/" target="_blank">FP Launchpad PL Winter School 2026</a>,
+          IIT Madras, 7&ndash;11 December 2026.
+        </p>
+
+        <p>
+          The course starts with definitions, functions and proofs, moves to inductive types and proofs by
+          induction, and ends with a formalisation of the simply typed lambda calculus and a proof of its
+          type safety. Proofs are written in the SSReflect proof language.
+        </p>
+
+        <p>
+          <strong>Before the first lecture:</strong> bring a laptop with Rocq 9.0 and the stdpp library installed.
+          Familiarity with propositional and first-order logic is recommended.
+        </p>
+
+        <h3>Schedule and Lectures</h3>
+        <p>
+          The following is a <em>tentative</em> schedule, following the
+          <a href="https://fplaunchpad.org/winter-school-2026/" target="_blank">school timetable</a>.
+          All lectures are in CS15, Department of CSE, IIT Madras, and last 80 minutes, including questions. Times are IST.
+        </p>
+
+        <table class="cage">
+          <tr>
+            <th style="width:40px">Lecture</th>
+            <th style="width:96px;white-space:nowrap;">Time</th>
+            <th>Topic</th>
+            <th style="width:150px">Files</th>
+          </tr>
+
+          <tr>
+            <th colspan="4" style="text-align:center;">Monday, 7 December</th>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td style="white-space:nowrap;">09:00&ndash;10:20</td>
+            <td>Introduction to Rocq: definitions, functions and proofs</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td style="white-space:nowrap;">14:00&ndash;15:20</td>
+            <td>Inductive types, recursive functions and proofs by induction</td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <th colspan="4" style="text-align:center;">Tuesday, 8 December</th>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td style="white-space:nowrap;">15:40&ndash;17:00</td>
+            <td>The simply typed lambda calculus in Rocq</td>
+            <td></td>
+          </tr>
+
+          <tr>
+            <th colspan="4" style="text-align:center;">Wednesday, 9 December</th>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td style="white-space:nowrap;">09:00&ndash;10:20</td>
+            <td>Progress, preservation and type safety</td>
+            <td></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script>
+    fetch("/webpage_files/footer.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('footer').innerHTML = data;
+      });
+    </script>
+  </body>
+</html>
