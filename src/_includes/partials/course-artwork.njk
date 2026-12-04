@@ -1,0 +1,4 @@
+<figure class="artwork">
+  <img src="{{ artwork.src }}" alt="{{ artwork.alt }}"{% if artwork.width %} width="{{ artwork.width }}"{% endif %} class="center">
+  <figcaption><span>{{ artwork.caption | markdownInline | safe }}</span></figcaption>
+</figure>

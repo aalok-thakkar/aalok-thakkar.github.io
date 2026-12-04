@@ -48,3 +48,10 @@
 .main-title-native { font-size: 0.5em; font-weight: normal; letter-spacing: 0.05em; display: inline-block; margin-top: -0.7em; }
 .home-email { text-align: center; }
 .home-intro { font-size: 1.3em; margin-bottom: 1em; }
+
+/* Course pages */
+.page-heading { text-align: center; padding-bottom: 1lh; }
+.back-link { text-align: center; }
+.schedule-intro { padding-bottom: 1lh; }
+.cage .col-date { width: 60px; }
+.overline { text-decoration: overline; }

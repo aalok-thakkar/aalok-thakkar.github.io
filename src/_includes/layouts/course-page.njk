@@ -1,0 +1,10 @@
+{# Course subpage: a centred heading, the page content, and a link back to
+   the course home. #}
+{% extends "layouts/course.njk" %}
+{% block course %}
+        <div class="page-heading"><h3>{{ heading }}</h3></div>
+        {% block body %}{{ content | safe }}{% endblock %}
+{% endblock %}
+{% block after %}
+      <p class="back-link">back to <a href="./index.html">course</a></p>
+{% endblock %}

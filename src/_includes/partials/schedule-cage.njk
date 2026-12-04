@@ -1,0 +1,23 @@
+{# Schedule table: schedule.columns (header labels), schedule.groups[] with
+   label and rows (lists of Markdown cells, one per column except the group
+   column). The group label fills schedule.groupColumn, spanning its rows. #}
+<table class="cage">
+  <tbody>
+  <tr>
+    {% for column in schedule.columns %}
+    <th scope="col">{{ column }}</th>
+    {% endfor %}
+  </tr>
+  {% for group in schedule.groups %}
+  {% for row in group.rows %}
+  {% set firstRow = loop.first %}
+  <tr>
+    {% for cell in row %}
+    {% if firstRow and loop.index0 == schedule.groupColumn %}<td rowspan="{{ group.rows | length }}">{{ group.label }}</td>{% endif %}
+    <td>{{ cell | markdownInline | safe }}</td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+  {% endfor %}
+  </tbody>
+</table>

@@ -1,0 +1,7 @@
+{# Lectures page: intro, then the schedule table, then any page content. #}
+{% extends "layouts/course-page.njk" %}
+{% block body %}
+        <p class="schedule-intro">{{ intro | markdownInline | safe }}</p>
+        {% include "partials/schedule-cage.njk" %}
+        {{ content | safe }}
+{% endblock %}
