@@ -1,5 +1,6 @@
 ---
 layout: layouts/home.njk
+accent: charcoal
 description: "Aalok Thakkar works with Alt Carbon on computational methods for the earth sciences, is a visitor at IISc, and is an Assistant Professor at Ashoka University."
 title: Aalok Thakkar
 nativeName: આલોક ઠક્કર

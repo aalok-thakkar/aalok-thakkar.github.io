@@ -29,8 +29,8 @@ The canonical URL of a page drops a trailing `index.html` (`https://aalok-thakka
 
 There are two designs. Both extend `base.njk`, which writes the document, the head (`partials/head.njk`), the footer and page scripts.
 
-- **Classic** (`classic.njk`, stylesheet `/assets/css/classic.css`): off-white page, Clark headings, a `::`-separated text footer. Used by the home page (`home.njk`), course pages (`course.njk` and its children), and single pages through `page.njk`: the 404 page (`not-found.njk`) and Rocq & Roll (`short-course.njk`).
-- **Kolam** (`kolam.njk`, stylesheet `/assets/css/kolam.css`): paper background, a kolam frame drawn around the title, a footer of coloured squares. Used by the section pages: research, publications, software, talks, teaching, grants, contact. Each sets `accent` in its front matter; `base.njk` writes it as `<body data-accent="...">`, and `kolam-elements.css` maps it to the section colour (`--page`).
+- **Classic** (`classic.njk`, stylesheet `/assets/css/classic.css`): off-white page, Clark headings, a `::`-separated text footer. Used by course pages (`course.njk` and its children), and single pages through `page.njk`: the 404 page (`not-found.njk`) and Rocq & Roll (`short-course.njk`).
+- **Kolam** (`kolam.njk`, stylesheet `/assets/css/kolam.css`): paper background, a kolam frame drawn around the title, a footer of coloured squares. Used by the home page (`home.njk`, which replaces the title with the name and Gujarati name in `{% block title %}`) and the section pages: research, publications, software, talks, teaching, grants, contact. Each sets `accent` in its front matter; `base.njk` writes it as `<body data-accent="...">`, and `kolam-elements.css` maps it to the section colour (`--page`).
 
 Course layouts: `course.njk` (title, optional artwork, page body), `course-home.njk` (logistics and links tables), `course-page.njk` (heading above the artwork and a back link) and `course-lectures.njk` (schedule table from `partials/schedule-cage.njk`).
 
