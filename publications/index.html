@@ -9,11 +9,11 @@
 <title>Aalok Thakkar: Publications</title>
 		<link rel="icon" href="data:,">
 
-		<link rel="stylesheet" href="/webpage_files/style.css" type="text/css" media="screen">
+		<link rel="stylesheet" href="/webpage_files/kolam.css" type="text/css" media="screen">
 
 	</head>
 
-	<body>
+	<body style="--page: var(--teal)">
 
 		<div id="content" class="single">
 
@@ -22,16 +22,6 @@
 			</h1>
 
 
-			<div style="text-align: center">
-				<img
-				  src="/webpage_files/artwork/Hebbar.png"
-				  alt="K.K. Hebbar, Civilization (1963)"
-				  class="section-artwork"
-				/>
-				<figcaption>
-				  <font size="-1"> K.K. Hebbar, Civilization (1963)</font>
-				</figcaption>
-			  </div>
 
 				<div class="entry">
 
@@ -368,8 +358,10 @@
 
         <div id="footer"></div>
 
+        <script src="/webpage_files/kolam-frame.js"></script>
+
         <script>
-        fetch("/webpage_files/footer.html")
+        fetch("/webpage_files/footer-kolam.html")
           .then(response => response.text())
           .then(data => {
             document.getElementById('footer').innerHTML = data;

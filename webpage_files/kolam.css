@@ -1,0 +1,129 @@
+/* Kolam design for the inner pages, drafted from kolam-page.html.
+   Loads the classic stylesheet and overrides it. When approved, this
+   gets folded into style.css. A page sets its section colour with
+   <body style="--page: var(--teal)">. */
+
+@import url('./style.css');
+
+:root {
+  --paper: #EFE0CC; --charcoal: #383634; --cobalt: #335C9B; --vermilion: #D75A3D;
+  --teal: #0BA08D; --tan: #CBAE7C; --saffron: #E0A526; --brown: #B08A55;
+  --muted: #6f655a; --rule: #d9c7ad;
+  --page: var(--vermilion);
+
+  --font-display: 'Work Sans', system-ui, sans-serif;
+  --bg: var(--paper);
+  --bg-elev: var(--paper);
+  --text: var(--charcoal);
+  --text-muted: var(--muted);
+  --border: var(--rule);
+  --accent: var(--cobalt);
+  --accent-hover: var(--vermilion);
+  --accent-soft: rgba(56, 54, 52, 0.12);
+  --radius-sm: 0;
+  --radius: 0;
+}
+
+/* The kolam page has one palette; keep it in dark mode too. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--paper); --bg-elev: var(--paper); --text: var(--charcoal);
+    --text-muted: var(--muted); --border: var(--rule);
+    --accent: var(--cobalt); --accent-hover: var(--vermilion);
+  }
+}
+
+/* Links: underline that thickens on hover, as on the home page. */
+a {
+  color: var(--cobalt);
+  border-bottom: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: color 150ms, background-size 150ms;
+}
+a:hover, a:focus-visible { color: var(--vermilion); background-size: 100% 2px; }
+
+/* Title: the classic centred "Aalok Thakkar: Section", in the kolam colours. */
+h1 { font-weight: 400; letter-spacing: -0.015em; }
+h1 strong { font-weight: 600; }
+h1 + div > :first-child, h1 + h3,
+#content:not(.single):not(.single-wide) > div > :first-child { margin-top: 0; }
+
+/* Spacing comes from the headings, not the grid's row gap. On phones the
+   two columns of the contact page stack and need a gap between them. */
+#content { row-gap: 0; }
+@media (max-width: 768px) {
+  #content:not(.single):not(.single-wide) { row-gap: var(--sp-6); }
+  #content:not(.single):not(.single-wide) > h1.kolam-title { margin-bottom: var(--sp-2); }
+}
+
+/* The kolam frame drawn around the title by kolam-frame.js. */
+h1.kolam-title {
+  justify-self: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin: 0 auto var(--sp-8);
+}
+h1.kolam-title svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+h1.kolam-title .strand { fill: none; stroke: var(--page); stroke-linecap: round; stroke-linejoin: round;
+                         opacity: 0.75; transition: opacity 200ms, stroke-width 200ms; pointer-events: none; }
+h1.kolam-title .strand.ridden { opacity: 1; stroke-width: 0.17; }
+h1.kolam-title .pulli { fill: var(--muted); opacity: 0.45; pointer-events: none; }
+h1.kolam-title .ball { fill: var(--muted); opacity: 0.85; pointer-events: none; }
+h1.kolam-title .marker { stroke: var(--charcoal); stroke-linecap: round; opacity: 0; pointer-events: none; transition: opacity 120ms; }
+h1.kolam-title .kolam-text { position: relative; display: block; width: max-content; }
+
+/* Section headings: small capitals with a square in the section colour. */
+h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: var(--sp-12) 0 var(--sp-4);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+h3::before { content: ""; flex: none; width: 14px; height: 14px; background: var(--page); }
+h3 { padding-bottom: var(--sp-2); }
+
+/* Boxes: charcoal border on paper, square corners. */
+.research-cell {
+  border: 1.5px solid var(--charcoal);
+  background: var(--paper);
+  transition: transform 200ms;
+}
+.research-cell:hover { transform: translateY(-3px); }
+.research-cell h3.section-title {
+  display: block;
+  margin: 0 0 var(--sp-2);
+  font-size: 1.05em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  padding-bottom: 0;
+}
+.research-cell h3.section-title::before { content: none; }
+.research-cell p { margin-bottom: 0; }
+
+/* Artwork and tables. */
+.section-artwork { border: 1.5px solid var(--charcoal); }
+figcaption { font-style: normal; color: var(--muted); }
+th, td { border-color: var(--rule); }
+th { background: rgba(203, 174, 124, 0.25); font-weight: 500; }
+
+/* News, as on the home page. */
+.news-year { color: var(--muted); border-bottom-color: var(--rule); }
+.news-month { font-variant: normal; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; }
+code { font-size: 0.9em; background: rgba(56, 54, 52, 0.08); padding: 0 4px; }
+
+/* Footer: links with coloured squares. */
+#footer { max-width: 960px; border-top-color: var(--rule); color: var(--charcoal); }
+#footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
+#footer li { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 15px; }
+#footer li::before { content: ""; width: 10px; height: 10px; background: var(--c); }
+#footer a { color: var(--cobalt); padding: 0; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+#footer a:hover { color: var(--vermilion); background-size: 100% 2px; }
+

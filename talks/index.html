@@ -9,13 +9,13 @@
 
     <link
       rel="stylesheet"
-      href="/webpage_files/style.css"
+      href="/webpage_files/kolam.css"
       type="text/css"
       media="screen"
     />
   </head>
 
-  <body>
+  <body style="--page: var(--tan)">
     <div id="content" class="single">
       <h1>Aalok Thakkar: <strong>Talks</strong></h1>
 
@@ -147,8 +147,9 @@
     </div>
 
     <div id="footer"></div>
+    <script src="/webpage_files/kolam-frame.js"></script>
     <script>
-      fetch("/webpage_files/footer.html")
+      fetch("/webpage_files/footer-kolam.html")
         .then(response => response.text())
         .then(data => {
           document.getElementById('footer').innerHTML = data;

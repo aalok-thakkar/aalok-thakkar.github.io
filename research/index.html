@@ -9,28 +9,18 @@
 
     <link
       rel="stylesheet"
-      href="/webpage_files/style.css"
+      href="/webpage_files/kolam.css"
       type="text/css"
       media="screen"
     />
   </head>
 
-  <body>
+  <body style="--page: var(--cobalt)">
     <div id="content" class="single-wide">
       <h1>
         Aalok Thakkar: <strong>Research</strong>
       </h1>
 
-      <div style="text-align: center">
-        <img
-          src="/webpage_files/artwork/bendre.jpg"
-          alt="N.S. Bendre, Cosmos in the Making (1963)"
-          class="section-artwork"
-        />
-        <figcaption>
-          <font size="-1">N.S. Bendre, <em>Cosmos in the Making</em> (1963)</font>
-        </figcaption>
-      </div>
 
       <div>
         <p>
@@ -105,8 +95,10 @@
 
     <div id="footer"></div>
 
+    <script src="/webpage_files/kolam-frame.js"></script>
+
     <script>
-    fetch("/webpage_files/footer.html")
+    fetch("/webpage_files/footer-kolam.html")
       .then(response => response.text())
       .then(data => {
         document.getElementById('footer').innerHTML = data;
