@@ -1,0 +1,28 @@
+# Research page. Text is Markdown; [[term]] is a glossary tooltip.
+intro: My research focuses on [[logic in computer science]] and its applications to [[programming languages]] and [[automata theory]]. I also work on pedagogy and on interdisciplinary questions in [[computational sustainability]].
+areas:
+  - title: Formal Methods and Logic
+    lead: 'The following three tracks are active areas of research:'
+    items:
+      - 'Program synthesis. How do we construct a program from a specification? My doctoral work synthesised relational queries from input-output examples ([PLDI 2021](https://doi.org/10.1145/3453483.3454098), [VLDB 2023](https://doi.org/10.14778/3626292.3626306), [OOPSLA 2023](https://doi.org/10.1145/3622847)). I now study what to synthesise when the specifications cannot all be met: a program that satisfies a maximal subset of them. [This survey](https://www.microsoft.com/en-us/research/wp-content/uploads/2017/10/program_synthesis_now.pdf) is a good introduction to the area.'
+      - Reliability estimation. Given a program and its operational input distribution, how often does a condition of interest hold? We combine symbolic and statistical methods to answer this with a certified error bound ([ATVA 2026](https://arxiv.org/abs/2609.20037), Distinguished Paper, with Arnab Ray).
+      - DiagonaLean. With [TVH Prathamesh](https://krea.edu.in/about/faculty/sias/prathamesh-t-v-h/) and Akhilesh Balaji, we are building frameworks and tactics for formalising undecidability results in Lean 4 ([RHPL 2026](https://fmindia.cmi.ac.in/rhpl2026)).
+    after:
+      - In general, I am interested in programming languages, logic, and formal methods.
+      - These projects are supported by ANRF through the Prime Minister Early Career Research Grant, and by an Ashoka VSAC Young Faculty Grant.
+  - title: Pedagogy
+    lead: 'I design curricula and tools for teaching computer science when AI tools can write most introductory code:'
+    items:
+      - Correctness first. Students write specifications and proofs alongside code, so that working code is not taken as a proxy for understanding ([BOOP, COMPUTE 2025](https://arxiv.org/abs/2507.22085); [ITiCSE 2026](https://doi.org/10.1145/3803400.3809367)).
+      - Socratic tutors. LLM tutors that withhold direct solutions and track student misconceptions across a dialogue ([COMPUTE 2025](https://arxiv.org/abs/2512.03501); [ITiCSE 2026](https://doi.org/10.1145/3803400.3809368)).
+      - Accessibility. Making computer science courses accessible to students with visual impairments ([COMPUTE 2025](https://arxiv.org/abs/2508.05056)).
+      - Circle of Joy. Using AI to assist English language learning, with Devapriya Roy and Annie Baxi, supported by an Ashoka VSAC Transdisciplinary Research Grant.
+      - Ancient algorithms. Teaching algorithms in their historical and cultural context, with attention to classical Indian contributions ([COMPUTE 2025](https://arxiv.org/abs/2512.03507)).
+    after:
+      - Apart from Circle of Joy, these projects are supported by the [Mphasis Foundation](https://www.mphasis.com/home.html) through the [Mphasis AI & Applied Tech Lab at Ashoka](https://mphasislab.ashoka.edu.in/).
+  - title: Computational Sustainability
+    lead: 'I work on projects that bring together computation and the environment:'
+    items:
+      - Darjeeling Revival Project. We develop statistical models to estimate carbon captured by enhanced rock weathering in northern Bengal, supported by [Alt Carbon](https://altcarbon.com) through the Darjeeling Revival Fellowship.
+      - Animal acoustics. With [Meghna Agarwala](https://www.ashoka.edu.in/profile/meghna-agarwala-3/) and Nandini Chatterjee Singh, we detect elephant vocalisations in field recordings, supported by an Ashoka VSAC Transdisciplinary Research Grant.
+      - OpenGIS India. With [Meghna Agarwala](https://www.ashoka.edu.in/profile/meghna-agarwala-3/), we use GIS and remote sensing to study forest dynamics, land use, forest fires, floods and river dynamics, and human-animal conflict across India.

@@ -36,3 +36,6 @@
 .schedule-days .col-files { width: 150px; }
 .schedule-days .day { text-align: center; }
 .schedule-days .time { white-space: nowrap; }
+
+/* Research */
+.area-title { text-align: center; }

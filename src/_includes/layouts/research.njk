@@ -1,0 +1,24 @@
+{# Research page: the intro and areas in research.yaml. #}
+{% extends "layouts/kolam.njk" %}
+{% block main %}
+      <div>
+        <p>{{ research.intro | markdownInline | safe }}</p>
+
+        <div class="research-grid">
+          {% for area in research.areas %}
+          <div class="research-cell">
+          <h3 class="section-title area-title">{{ area.title }}</h3>
+          <p>{{ area.lead | markdownInline | safe }}</p>
+            <ol>
+              {% for item in area.items %}
+              <li>{{ item | markdownInline | safe }}</li>
+              {% endfor %}
+            </ol>
+          {% for paragraph in area.after %}
+          <p>{{ paragraph | markdownInline | safe }}</p>
+          {% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+{% endblock %}
