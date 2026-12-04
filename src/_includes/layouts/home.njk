@@ -1,15 +1,46 @@
-{# Home page: name, photo and email on the left; intro and news on the right. #}
-{% extends "layouts/kolam.njk" %}
-{% block title %}{{ site.author }} <span class="main-title-native" lang="gu">({{ nativeName }})</span>{% endblock %}
-{% block main %}
-      <div class="left">
-        {% set size = photo.src | imageDimensions(page.inputPath) %}
-        <img src="{{ photo.src }}" alt="{{ photo.alt }}" width="{{ size.width }}" height="{{ size.height }}">
-        <p class="home-email">{{ site.email | replace("@", " @ ") }}</p>
-      </div>
+{# Home page: boxes on a pulli grid (name, intro, contact, grants, links to
+   research, publications and teaching, and the news on wide screens) with a
+   kolam drawn between them by /assets/js/home/board.js. The script sizes and
+   places the boxes and moves the news into its box when the layout has one. #}
+{% extends "layouts/base.njk" %}
+{% set stylesheet = "/assets/css/home.css" %}
+{% block page %}
+  <main id="content">
+    <div class="hero">
+      <div class="field">
+        <svg id="kolam-c" aria-hidden="true"></svg>
 
-      <div class="right entry">
-        <div class="home-intro">{{ intro | markdownInline | safe }}</div>
-        {% include "partials/news-list.njk" %}
+        <div class="box rect name" data-box="name" data-colour="charcoal">
+          <div class="face"><h1>{{ site.author }}</h1><span lang="gu">{{ nativeName }}</span></div>
+        </div>
+        <div class="box rect intro" data-box="intro" data-colour="charcoal">
+          <div class="face"><p>{{ intro | markdownInline | safe }}</p></div>
+        </div>
+        <div class="box square link research" data-box="research" data-colour="cobalt">
+          <div class="face"><a href="/research/index.html">Research</a></div>
+        </div>
+        <div class="box diamond link" data-box="publications" data-colour="teal">
+          <div class="face"><a href="/publications/index.html">Publications</a></div>
+        </div>
+        <div class="box circle link" data-box="teaching" data-colour="saffron">
+          <div class="face"><a href="/teaching/index.html">Teaching</a></div>
+        </div>
+        <div class="box rect news" data-box="news" data-colour="charcoal">
+          <div class="face"></div>
+        </div>
+        <div class="box rect grants" data-box="grants" data-colour="brown">
+          <div class="face"><strong>Grants and opportunities</strong><span>{{ grantsNote }} <a href="/grants/index.html">Browse</a></span><span id="grants-date">Updated {{ grants.lastUpdated | fullDate }}</span></div>
+        </div>
+        <div class="box rect contact" data-box="contact" data-colour="charcoal">
+          <div class="face"><span><strong><a href="/contact/index.html">Get in touch</a></strong> &nbsp;{{ site.email | replace("@", " @ ") }}</span></div>
+        </div>
       </div>
+    </div>
+
+    <div class="below" id="news-below"><div id="news">
+      {% include "partials/news-list.njk" %}
+    </div></div>
+  </main>
 {% endblock %}
+{% block footer %}{% include "partials/footer-kolam.njk" %}{% endblock %}
+{% block scripts %}<script type="module" src="/assets/js/home/board.js"></script>{% endblock %}

@@ -8,3 +8,12 @@
 - url: /contact/index.html
   kind: text
   reason: The link "here" in the bio became "on the research page", for descriptive link text (Lighthouse link-text audit).
+- url: /index.html
+  kind: text
+  reason: The home page became the kolam board design of the kolam-page draft (December 2026).
+- url: /index.html
+  kind: links
+  reason: The home page became the kolam board design of the kolam-page draft (December 2026).
+- url: /index.html
+  kind: images
+  reason: The home page became the kolam board design of the kolam-page draft (December 2026); it has no photo.

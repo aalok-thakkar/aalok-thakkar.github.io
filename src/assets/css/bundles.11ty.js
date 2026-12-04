@@ -21,11 +21,16 @@ const CLASSIC = [
   ["pages", "grants.css"],
   ["pages", "pages.css"],
 ];
-const KOLAM = [...CLASSIC, ["theme-elements", "kolam-elements.css"], ["theme", "kolam-theme.css"]];
+const KOLAM = [...CLASSIC, ["theme-elements", "palette.css"], ["theme-elements", "kolam-elements.css"], ["theme", "kolam-theme.css"]];
+// The home page: the kolam board, on its own stylesheet.
+const HOME = [["tokens", "palette.css"], ["pages", "home.css"]];
+// The home page uses Work Sans at 600 as well.
+const HOME_FONT = "@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&display=swap');";
 
 const BUNDLES = [
   { output: "/assets/css/classic.css", parts: CLASSIC },
   { output: "/assets/css/kolam.css", parts: KOLAM },
+  { output: "/assets/css/home.css", parts: HOME, font: HOME_FONT },
 ];
 
 function layerBlock([layer, file]) {
@@ -33,8 +38,8 @@ function layerBlock([layer, file]) {
   return `@layer ${layer} {\n${css}\n}`;
 }
 
-function buildBundle(parts) {
-  const source = [LAYER_ORDER, FONT_IMPORT, ...parts.map(layerBlock)].join("\n");
+function buildBundle(parts, font) {
+  const source = [LAYER_ORDER, font || FONT_IMPORT, ...parts.map(layerBlock)].join("\n");
   const { code } = transform({ filename: "bundle.css", code: Buffer.from(source), minify: true });
   return code.toString();
 }
@@ -47,5 +52,5 @@ export const data = {
 };
 
 export function render(data) {
-  return buildBundle(data.bundle.parts);
+  return buildBundle(data.bundle.parts, data.bundle.font);
 }

@@ -184,3 +184,19 @@ export function svgElement(name, attributes) {
 export function number(x) {
   return String(Math.round(x * 10000) / 10000);
 }
+
+// Draws a strand in: its dash offset runs from its length to zero.
+export function drawIn(path, delay) {
+  const length = path.getTotalLength();
+  path.style.strokeDasharray = length + " " + length;
+  path.style.strokeDashoffset = length;
+  path.getBoundingClientRect();
+  path.style.transition = "stroke-dashoffset 1600ms cubic-bezier(0.32, 0.72, 0, 1) " + delay + "ms";
+  path.style.strokeDashoffset = 0;
+}
+
+// A mouse event's position in the SVG's own coordinates.
+export function svgPoint(svg, event) {
+  const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  return [point.x, point.y];
+}

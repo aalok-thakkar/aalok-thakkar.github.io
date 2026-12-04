@@ -6,7 +6,7 @@
 {% else %}<h3 class="news-year">{{ group.year }}</h3>
 {% endif %}
 {% for item in group.items %}
-<p class="news-item"><span class="news-month">{{ item.month }}</span> {{ item.text | markdownInline | safe }}</p>
+<p class="news-item"><span class="news-month">{{ item.month }}</span> <span>{{ item.text | markdownInline | safe }}</span></p>
 {% endfor %}
 {% if group.archived %}</details>{% endif %}
 {% endfor %}

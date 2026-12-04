@@ -2,7 +2,7 @@
 // colour (--page). Clicking between two pulli opens or closes a gate there,
 // and a ball rides the strand. The pulli spacing matches the home page.
 
-import { frameShape, buildPieces, incidence, traceLoops, loopPath, svgElement } from "./geometry.js";
+import { frameShape, buildPieces, incidence, traceLoops, loopPath, svgElement, drawIn, svgPoint } from "./geometry.js";
 import { seedFrom, frameGates, gateNear, showGateMarker } from "./gates.js";
 import { BALL_SPEED, BALL_DELAY_MS, startingBall, createBallDots, advanceBall, relinkBall, showBall } from "./ball.js";
 
@@ -28,20 +28,6 @@ function frameUnit() {
   else if (width >= 980) across = 40;
   else if (width >= 600) across = 24;
   return (width - 24) / across;
-}
-
-function drawIn(path, delay) {
-  const length = path.getTotalLength();
-  path.style.strokeDasharray = length + " " + length;
-  path.style.strokeDashoffset = length;
-  path.getBoundingClientRect();
-  path.style.transition = "stroke-dashoffset 1600ms cubic-bezier(0.32, 0.72, 0, 1) " + delay + "ms";
-  path.style.strokeDashoffset = 0;
-}
-
-function svgPoint(svg, event) {
-  const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
-  return [point.x, point.y];
 }
 
 function drawLoops(b, animate) {

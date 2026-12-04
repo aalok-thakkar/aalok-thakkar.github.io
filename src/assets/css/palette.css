@@ -1,0 +1,16 @@
+/* The kolam palette, shared by the kolam pages and the home page. */
+:root {
+  --paper: #EFE0CC; --charcoal: #383634; --cobalt: #335C9B; --vermilion: #D75A3D;
+  --teal: #0BA08D; --tan: #CBAE7C; --saffron: #E0A526; --brown: #B08A55;
+  --muted: #6d6358; --rule: #d9c7ad;
+}
+
+/* Section colour from data-accent: on <body> it sets --page (title frame,
+   heading squares); on a footer item it sets --c (its square). */
+[data-accent="charcoal"] { --page: var(--charcoal); --c: var(--charcoal); }
+[data-accent="cobalt"] { --page: var(--cobalt); --c: var(--cobalt); }
+[data-accent="vermilion"] { --page: var(--vermilion); --c: var(--vermilion); }
+[data-accent="teal"] { --page: var(--teal); --c: var(--teal); }
+[data-accent="tan"] { --page: var(--tan); --c: var(--tan); }
+[data-accent="saffron"] { --page: var(--saffron); --c: var(--saffron); }
+[data-accent="brown"] { --page: var(--brown); --c: var(--brown); }

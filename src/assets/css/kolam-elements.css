@@ -1,11 +1,9 @@
-/* Kolam theme, element level: palette, links, headings, table cells.
+/* Kolam theme, element level: links, headings, table cells (the palette is in
+   palette.css).
    Sits below the components layer, so component rules (e.g. .pub-links a,
    .cal-title) still win over these, as they did before layers. */
 
 :root {
-  --paper: #EFE0CC; --charcoal: #383634; --cobalt: #335C9B; --vermilion: #D75A3D;
-  --teal: #0BA08D; --tan: #CBAE7C; --saffron: #E0A526; --brown: #B08A55;
-  --muted: #6d6358; --rule: #d9c7ad;
   --page: var(--vermilion);
 
   --font-display: 'Work Sans', system-ui, sans-serif;
@@ -62,12 +60,3 @@ th, td { border-color: var(--rule); }
 th { background: rgba(203, 174, 124, 0.25); font-weight: 500; }
 code { font-size: 0.9em; background: rgba(56, 54, 52, 0.08); padding: 0 4px; }
 
-/* Section colour from data-accent: on <body> it sets --page (title frame,
-   heading squares); on a footer item it sets --c (its square). */
-[data-accent="charcoal"] { --page: var(--charcoal); --c: var(--charcoal); }
-[data-accent="cobalt"] { --page: var(--cobalt); --c: var(--cobalt); }
-[data-accent="vermilion"] { --page: var(--vermilion); --c: var(--vermilion); }
-[data-accent="teal"] { --page: var(--teal); --c: var(--teal); }
-[data-accent="tan"] { --page: var(--tan); --c: var(--tan); }
-[data-accent="saffron"] { --page: var(--saffron); --c: var(--saffron); }
-[data-accent="brown"] { --page: var(--brown); --c: var(--brown); }

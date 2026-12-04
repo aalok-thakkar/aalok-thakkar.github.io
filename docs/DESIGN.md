@@ -27,10 +27,12 @@ The canonical URL of a page drops a trailing `index.html` (`https://aalok-thakka
 
 ## Layouts
 
-There are two designs. Both extend `base.njk`, which writes the document, the head (`partials/head.njk`), the footer and page scripts.
+There are three designs. All extend `base.njk`, which writes the document, the head (`partials/head.njk`), the footer and page scripts.
 
 - **Classic** (`classic.njk`, stylesheet `/assets/css/classic.css`): off-white page, Clark headings, a `::`-separated text footer. Used by course pages (`course.njk` and its children), and single pages through `page.njk`: the 404 page (`not-found.njk`) and Rocq & Roll (`short-course.njk`).
-- **Kolam** (`kolam.njk`, stylesheet `/assets/css/kolam.css`): paper background, a kolam frame drawn around the title, a footer of coloured squares. Used by the home page (`home.njk`, which replaces the title with the name and Gujarati name in `{% block title %}`) and the section pages: research, publications, software, talks, teaching, grants, contact. Each sets `accent` in its front matter; `base.njk` writes it as `<body data-accent="...">`, and `kolam-elements.css` maps it to the section colour (`--page`).
+- **Kolam** (`kolam.njk`, stylesheet `/assets/css/kolam.css`): paper background, a kolam frame drawn around the title, a footer of coloured squares. Used by the section pages: research, publications, software, talks, teaching, grants, contact. A page can replace the title in `{% block title %}`. Each sets `accent` in its front matter; `base.njk` writes it as `<body data-accent="...">`, and `kolam-elements.css` maps it to the section colour (`--page`).
+
+- **Home** (`home.njk`, stylesheet `/assets/css/home.css`): boxes (name, intro, contact, grants, and links to research, publications and teaching) on a pulli grid, with a kolam drawn between them by `assets/js/home/board.js`. The script picks one of four layouts by width (`FULL_LAYOUT` from 1280 px, `WIDE_LAYOUT`, `MEDIUM_LAYOUT`, `NARROW_LAYOUT` below 600 px), places the boxes, and moves the news into the news box in the full layout; otherwise the news sits below the board. Box colours come from `data-colour`. The kolam footer is shared with the section pages.
 
 Course layouts: `course.njk` (title, optional artwork, page body), `course-home.njk` (logistics and links tables), `course-page.njk` (heading above the artwork and a back link) and `course-lectures.njk` (schedule table from `partials/schedule-cage.njk`).
 
@@ -42,13 +44,13 @@ Content on every page sits in `<main id="content">`. Headings run h1 (page title
 
 ## CSS
 
-`src/assets/css/bundles.11ty.js` builds two stylesheets, wrapping each source file in a cascade layer and minifying with lightningcss. Layers, from weakest to strongest:
+`src/assets/css/bundles.11ty.js` builds three stylesheets (classic, kolam, and home, which is `palette.css` and `home.css` only), wrapping each source file in a cascade layer and minifying with lightningcss. Layers, from weakest to strongest:
 
 | Layer | Files |
 |---|---|
 | `tokens` | `tokens.css`: Clark font face, colours (light and dark), spacing, widths, reduced motion |
 | `base` | `base.css`: reset, page grid, typography, links, images |
-| `theme-elements` | `kolam-elements.css`: kolam palette, element styles, `data-accent` colours (kolam only) |
+| `theme-elements` | `palette.css`: kolam palette and `data-accent` colours; `kolam-elements.css`: element styles (kolam only) |
 | `components` | `components.css`, `publications.css`: shared components and the phone layout |
 | `pages` | `grants.css`, `pages.css`: single pages |
 | `theme` | `kolam-theme.css`: kolam overrides of components, the title frame (kolam only) |
@@ -57,11 +59,13 @@ A later layer wins over an earlier one whatever the selector, so a kolam overrid
 
 ## Scripts
 
-- `assets/js/kolam/`: the kolam frame around section titles. `geometry.js` (grid, loops, SVG), `gates.js` (gate positions, seeded random), `ball.js` (the moving dot), `frame.js` (setup and events). Clicking between two dots opens or closes a gate. The drawing is decorative and `aria-hidden`; it stays still under reduced motion.
+- `assets/js/kolam/`: the kolam frame around section titles, and the geometry, gates and ball the home board shares. `geometry.js` (grid, loops, SVG, drawing in), `gates.js` (gate positions, seeded random), `ball.js` (the moving dot), `frame.js` (setup and events). Clicking between two dots opens or closes a gate. The drawing is decorative and `aria-hidden`; it stays still under reduced motion.
 - `assets/js/grants/`: the grants page. `main.js` loads `/grants/grants.json` and wires the rest: `taxonomy.js` (audiences and disciplines), `state.js` (shared page state), `filters.js`, `dates.js`, `calendar.js`, `lists.js`, `controls.js` (view switch, tabs, filters and the URL hash that records them), `html.js` (escaping).
 - `assets/js/quote-404.js`: rotates the couplets from `quotes404.yaml`, which the 404 layout embeds as JSON.
 
-Pages work without JavaScript apart from the grants lists and the kolam frame; the footer is plain HTML.
+- `assets/js/home/board.js`: the home page board (layouts, boxes, colours of loops by box, hover, news placement).
+
+Pages work without JavaScript apart from the grants lists, the kolam frame and the home board (without it the boxes are not placed); the footer is plain HTML.
 
 ## Templates and Markdown
 

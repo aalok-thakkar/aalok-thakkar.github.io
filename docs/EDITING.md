@@ -33,7 +33,7 @@ npm run build && npm run check
 | To change | Edit |
 |---|---|
 | News on the home page | `src/_data/news.yaml` |
-| Home page intro, photo, Gujarati name | front matter of `src/index.md` |
+| Home page intro, Gujarati name, grants line | front matter of `src/index.md` |
 | Research page | `src/_data/research.yaml` |
 | Publications | `src/_data/publications.yaml`; coauthor home pages in `src/_data/people.yaml` |
 | Software | `src/_data/software.yaml` |
