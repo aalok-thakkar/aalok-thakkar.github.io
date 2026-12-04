@@ -20,10 +20,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          # The static-final tag is the baseline for the content comparison.
-          fetch-depth: 0
-          fetch-tags: true
 
       - uses: actions/setup-node@v4
         with:
@@ -40,11 +36,8 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Check URLs, private files and HTML
+      - name: Check content, URLs, private files and HTML
         run: npm run check
-
-      - name: Compare content with the static site
-        run: npm run baseline && npm run parity
 
       - name: Check internal links
         uses: lycheeverse/lychee-action@v2
