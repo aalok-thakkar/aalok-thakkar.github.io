@@ -1,14 +1,14 @@
 {# Teaching page: this term's courses and every course, from courses.yaml. #}
 {% extends "layouts/kolam.njk" %}
 {% block main %}
-      <h3 class="list-heading">{{ courses.current.term }}</h3>
+      <h2 class="list-heading">{{ courses.current.term }}</h2>
       <ul class="compact tight-list">
         {% for item in courses.current.items %}
         <li>{{ item | markdownInline | safe }}</li>
         {% endfor %}
       </ul>
 
-      <h3 class="list-heading">All Courses</h3>
+      <h2 class="list-heading">All Courses</h2>
       <ul class="compact tight-list">
         {% for course in courses.all %}
         <li>

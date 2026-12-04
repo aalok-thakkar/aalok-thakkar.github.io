@@ -4,8 +4,7 @@
 //   tokens < base < theme-elements < components < pages < theme < print
 // theme-elements holds the kolam element styles (links, headings), so
 // component rules still beat them; theme holds kolam component overrides.
-// Output is minified with lightningcss. The bundles are also written to the
-// old /webpage_files/ paths that hand-written pages still load.
+// Output is minified with lightningcss.
 
 import { readFileSync } from "node:fs";
 import { transform } from "lightningcss";
@@ -27,8 +26,6 @@ const KOLAM = [...CLASSIC, ["theme-elements", "kolam-elements.css"], ["theme", "
 const BUNDLES = [
   { output: "/assets/css/classic.css", parts: CLASSIC },
   { output: "/assets/css/kolam.css", parts: KOLAM },
-  { output: "/webpage_files/style.css", parts: CLASSIC },
-  { output: "/webpage_files/kolam.css", parts: KOLAM },
 ];
 
 function layerBlock([layer, file]) {

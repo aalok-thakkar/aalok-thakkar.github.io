@@ -3,7 +3,7 @@
 {% block main %}
       <div>
         {% for group in software %}
-        <h3>{{ group.title }}</h3>
+        <h2>{{ group.title }}</h2>
         {% set items = group.items %}
         {% include "partials/card-grid.njk" %}
         {% endfor %}

@@ -1,7 +1,7 @@
 {# Course subpage: a centred heading above the artwork, the page content,
    and a link back to the course home. #}
 {% extends "layouts/course.njk" %}
-{% block artwork %}<div class="page-heading"><h3>{{ heading }}</h3></div>
+{% block artwork %}<div class="page-heading"><h2>{{ heading }}</h2></div>
         {{ super() }}{% endblock %}
 {% block course %}
         {% block body %}{{ content | safe }}{% endblock %}

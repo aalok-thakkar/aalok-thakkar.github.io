@@ -8,7 +8,6 @@
 /contact/headshot.jpg
 /contact/headshot.png
 /contact/index.html
-/grants/grants.js
 /grants/grants.json
 /grants/index.html
 /index.html
@@ -102,7 +101,4 @@
 /webpage_files/colour-image.png
 /webpage_files/fonts/Clack-Regular_otf.woff2
 /webpage_files/image-full.png
-/webpage_files/kolam-frame.js
-/webpage_files/kolam.css
 /webpage_files/main_image.jpeg
-/webpage_files/style.css

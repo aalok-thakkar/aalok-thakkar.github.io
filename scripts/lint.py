@@ -177,7 +177,7 @@ def check_tags(path: Path, content: str, lines: list[str]) -> list[Issue]:
             1,
         )
         issues.append(Issue(path, lineno, "hand-rolled-footer",
-                            "footer references ../../section.html — use /webpage_files/footer.html"))
+                            "footer references ../../section.html; use the footer partial"))
 
     # Reference to deleted infosec directory.
     if re.search(r'/teaching/spring2026/infosec/', content):

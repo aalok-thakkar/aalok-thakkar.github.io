@@ -10,7 +10,7 @@
     "build": "eleventy",
     "serve": "eleventy --serve --port 8765",
     "lint:js": "eslint .",
-    "check": "npm run lint:js && node scripts/check-urls.mjs && node scripts/validate-html.mjs && python3 scripts/lint.py _site",
+    "check": "npm run lint:js && node scripts/check-content.mjs && node scripts/check-urls.mjs && node scripts/validate-html.mjs && python3 scripts/lint.py _site",
     "parity": "node scripts/parity.mjs tmp/baseline _site",
     "parity:style": "node scripts/style-parity.mjs tmp/baseline _site",
     "baseline": "rm -rf tmp/baseline && mkdir -p tmp/baseline && git archive static-final | tar -x -C tmp/baseline"

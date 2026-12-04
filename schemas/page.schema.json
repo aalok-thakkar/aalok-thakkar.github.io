@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "page.schema.json",
+  "type": "object",
+  "required": [
+    "layout"
+  ],
+  "properties": {
+    "layout": {
+      "type": "string",
+      "pattern": "^layouts/[a-z0-9-]+\\.njk$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": true
+}

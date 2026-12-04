@@ -29,7 +29,7 @@
 .artwork { text-align: center; margin: 0; }
 .artwork figcaption span { font-size: small; }
 .notes-box { text-align: center; margin: var(--sp-6) auto; max-width: 720px; }
-.notes-box h3 { margin-bottom: 0.3em; }
+.notes-box h2 { margin-bottom: 0.3em; }
 .notes-box p { margin: 0; }
 .schedule-days .col-n { width: 40px; }
 .schedule-days .col-time { width: 96px; white-space: nowrap; }

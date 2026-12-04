@@ -48,7 +48,7 @@ function grantCard(grant, withDeadline, section) {
   return `
       <article id="g-${section}-${grant.id}${withDeadline ? "-" + ymd(withDeadline) : ""}" class="grant-card">
         <div class="grant-row">
-          <h4 class="grant-name"><a href="${safeURL(grant.url)}" target="_blank" rel="noopener">${escapeHTML(grant.name)}</a></h4>
+          <h3 class="grant-name"><a href="${safeURL(grant.url)}" target="_blank" rel="noopener">${escapeHTML(grant.name)}</a></h3>
           ${deadlineHTML(withDeadline)}
         </div>
         <p class="grant-meta">${metaParts.join(" &middot; ")}</p>

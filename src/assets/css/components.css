@@ -20,7 +20,7 @@
   padding: var(--sp-6);
   border-radius: var(--radius-sm);
 }
-.research-cell h3 { margin-top: 0; }
+.research-cell h2 { margin-top: 0; }
 .research-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* ===== Tables (course calendars, lecture lists) ===== */

@@ -31,6 +31,6 @@ The course starts with definitions, functions and proofs, moves to inductive typ
 
 **Before the first lecture:** bring a laptop with Rocq 9.0 and the stdpp library installed. Familiarity with propositional and first-order logic is recommended.
 
-### Schedule and Lectures
+## Schedule and Lectures
 
 The following is a *tentative* schedule, following the [school timetable](https://fplaunchpad.org/winter-school-2026/). All lectures are in CS15, Department of CSE, IIT Madras, and last 80 minutes, including questions. Times are IST.

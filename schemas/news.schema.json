@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "news.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "date": {
+        "type": "string",
+        "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1
+      },
+      "archived": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "date",
+      "text"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,7 +1,7 @@
 /* Kolam theme, component level: spacing, the kolam title frame, boxes,
    news, footer. Sits above components and pages, so these overrides win. */
 
-h1 + div > :first-child, h1 + h3,
+h1 + div > :first-child, h1 + h2,
 #content:not(.single):not(.single-wide) > div > :first-child { margin-top: 0; }
 
 /* Spacing comes from the headings, not the grid's row gap. On phones the
@@ -12,7 +12,7 @@ h1 + div > :first-child, h1 + h3,
   #content:not(.single):not(.single-wide) > h1.kolam-title { margin-bottom: var(--sp-2); }
 }
 
-/* The kolam frame drawn around the title by kolam-frame.js. */
+/* The kolam frame drawn around the title by /assets/js/kolam/frame.js. */
 h1.kolam-title {
   justify-self: center;
   position: relative;
@@ -38,7 +38,7 @@ h1.kolam-title .kolam-text { position: relative; display: block; width: max-cont
   transition: transform 200ms;
 }
 .research-cell:hover { transform: translateY(-3px); }
-.research-cell h3.section-title {
+.research-cell h2.section-title {
   display: block;
   margin: 0 0 var(--sp-2);
   font-size: 1.05em;
@@ -47,7 +47,7 @@ h1.kolam-title .kolam-text { position: relative; display: block; width: max-cont
   text-transform: none;
   padding-bottom: 0;
 }
-.research-cell h3.section-title::before { content: none; }
+.research-cell h2.section-title::before { content: none; }
 .research-cell p { margin-bottom: 0; }
 
 /* Artwork and tables. */

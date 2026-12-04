@@ -3,7 +3,7 @@
 {% block main %}
       {% for section in publications %}
       <div class="entry">
-        <h3>{{ section.title }}</h3>
+        <h2>{{ section.title }}</h2>
         {% for entry in section.entries %}
         {% include "partials/pub-entry.njk" %}
         {% endfor %}

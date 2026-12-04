@@ -7,7 +7,7 @@
         <div class="research-grid">
           {% for area in research.areas %}
           <div class="research-cell">
-          <h3 class="section-title area-title">{{ area.title }}</h3>
+          <h2 class="section-title area-title">{{ area.title }}</h2>
           <p>{{ area.lead | markdownInline | safe }}</p>
             <ol>
               {% for item in area.items %}
