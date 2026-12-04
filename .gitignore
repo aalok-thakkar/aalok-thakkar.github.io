@@ -16,3 +16,8 @@ webpage_files/cv/*.out
 
 # Personal archive (not for public display)
 NEWS-ARCHIVE.md
+
+# Build and local working files
+node_modules/
+tasks/
+tmp/
