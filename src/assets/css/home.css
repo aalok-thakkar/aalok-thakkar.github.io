@@ -27,8 +27,10 @@ a:hover, a:focus-visible { color: var(--vermilion); background-size: 100% 2px; }
 /* Box colours, from data-colour on each box. */
 .box[data-colour="charcoal"] { --colour: var(--charcoal); }
 .box[data-colour="cobalt"] { --colour: var(--cobalt); }
-.box[data-colour="teal"] { --colour: var(--teal); }
-.box[data-colour="saffron"] { --colour: var(--saffron); }
+/* The diamond is filled a darker teal than its loops so its light text keeps
+   a 4.5:1 contrast; the circle's text is charcoal for the same reason. */
+.box[data-colour="teal"] { --colour: var(--teal); --face: #087063; }
+.box[data-colour="saffron"] { --colour: var(--saffron); --on-colour: var(--charcoal); }
 .box[data-colour="brown"] { --colour: var(--brown); }
 .face { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
         text-align: center; background: var(--paper); transition: transform 200ms; }
@@ -37,7 +39,7 @@ a:hover, a:focus-visible { color: var(--vermilion); background-size: 100% 2px; }
 .name h1 { margin: 0; font-size: min(calc(var(--u) * 0.68), 7cqw); font-weight: 500; line-height: 1.15; }
 .name span { font-size: calc(var(--u) * 0.29); color: var(--muted); }
 .intro .face { font-size: calc(var(--u) * 0.28); line-height: 1.5; }
-.link .face { background: var(--colour); color: var(--paper); }
+.link .face { background: var(--face, var(--colour)); color: var(--on-colour, var(--paper)); }
 .link a { color: inherit; background: none; font-size: calc(var(--u) * 0.2); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .link a::after { content: ""; position: absolute; inset: 0; }
 .diamond { pointer-events: none; }
