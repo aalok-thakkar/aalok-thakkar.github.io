@@ -59,3 +59,6 @@
 .cage .col-when { width: 72px; white-space: nowrap; }
 .cage .col-reading { width: 150px; }
 .cage .group-heading { text-align: center; }
+.spaced-list li { margin-bottom: 0.9em; }
+.single-wide .entry > blockquote { margin: 0 0 1em 2em; }
+.single-wide .entry > blockquote cite { font-style: normal; }
