@@ -1,38 +1,10 @@
-<!doctype html>
-<html lang="en">
-  <head>
-
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Aalok Thakkar: Grants and Opportunities</title>
-    <link rel="icon" href="data:,">
-
-    <link
-      rel="stylesheet"
-      href="/webpage_files/kolam.css"
-      type="text/css"
-      media="screen"
-    />
-  </head>
-
-  <body style="--page: var(--brown)">
-    <div id="content" class="single-wide grants-page">
-      <h1>
-        Aalok Thakkar: <strong>Grants and Opportunities</strong>
-      </h1>
-
-      <p class="grants-intro">
-        A public-service repository of grants, fellowships, and awards in the
-        sciences, humanities, and social sciences, for graduate students, postdocs, and faculty,
-        with a separate view of internships, scholarships, competitions, and schools for undergraduates.
-        Updated every two weeks.
-        To submit a grant, please email
-        <a href="mailto:thakkar.grants@gmail.com">thakkar.grants@gmail.com</a>.
-        To report an expired or incorrect entry, write to
-        <a href="mailto:aalok@altcarbon.com">aalok@altcarbon.com</a>.
-      </p>
+{# Grants page: intro, the filter controls, calendar and lists that
+   /assets/js/grants/main.js fills from grants.json, then the closing notes. #}
+{% extends "layouts/kolam.njk" %}
+{% block main %}
+      <p class="grants-intro">{{ intro | markdownInline | safe }}</p>
       <p class="grants-meta">
-        Last updated: <span id="grants-updated">&hellip;</span>
+        Last updated: <span id="grants-updated">{{ grants.lastUpdated | longDate }}</span>
         &middot;
         <span id="grants-count">&hellip;</span> research grants and
         <span id="ug-count">&hellip;</span> undergraduate opportunities.
@@ -79,29 +51,9 @@
         <div id="rolling-list" class="grant-list"></div>
       </section>
 
-      <aside class="grants-cta" role="note">
-        <strong>Missing a grant?</strong> To submit a grant, fellowship,
-        or award, please email <a href="mailto:thakkar.grants@gmail.com">thakkar.grants@gmail.com</a>.
-        To report an expired or incorrect entry, write to
-        <a href="mailto:aalok@altcarbon.com">aalok@altcarbon.com</a>.
-      </aside>
+      <aside class="grants-cta" role="note">{{ cta | markdownInline | safe }}</aside>
 
-      <p class="grants-footnote">
-        This page is community-maintained. Inclusion is not an endorsement; check
-        each funder&rsquo;s site for the current deadline and eligibility before
-        applying.
-      </p>
-    </div>
-
-    <div id="footer"></div>
-    <script src="/webpage_files/kolam-frame.js"></script>
-    <script>
-      fetch("/webpage_files/footer-kolam.html")
-        .then(response => response.text())
-        .then(data => {
-          document.getElementById('footer').innerHTML = data;
-        });
-    </script>
-    <script src="./grants.js?v=16"></script>
-  </body>
-</html>
+      <p class="grants-footnote">{{ footnote | markdownInline | safe }}</p>
+{% endblock %}
+{% block scripts %}{{ super() }}
+<script type="module" src="/assets/js/grants/main.js"></script>{% endblock %}

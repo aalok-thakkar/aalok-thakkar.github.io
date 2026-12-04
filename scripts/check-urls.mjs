@@ -5,7 +5,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const PRIVATE_FILE = /\.(md|tex|aux|log)$|(^|\/)(tasks|node_modules)\//;
+const PRIVATE_FILE = /\.(md|tex|aux|log)$|(^|\/)(tasks|node_modules|_data|_includes)\//;
 
 function missingUrls(siteDir) {
   const urls = readFileSync("tests/urls.txt", "utf8").split("\n").filter(Boolean);

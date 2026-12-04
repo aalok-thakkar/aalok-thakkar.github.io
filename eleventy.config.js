@@ -4,7 +4,7 @@
 
 import { load as loadYaml, JSON_SCHEMA } from "js-yaml";
 import { createMarkdown, expandTerms, loadGlossary } from "./lib/markdown.js";
-import { coauthors, markdown, markdownInline } from "./lib/filters.js";
+import { coauthors, longDate, markdown, markdownInline } from "./lib/filters.js";
 
 // Files copied to the site unchanged, at the same path. Hand-written .html
 // pages are copied as-is until they are converted to templates.
@@ -32,9 +32,12 @@ function expandGlossaryTerms(data, content) {
 }
 
 export default function configure(eleventyConfig) {
-  eleventyConfig.addPassthroughCopy(`src/**/*.{${PASSTHROUGH_EXTENSIONS.join(",")}}`);
+  // src/_data and src/_includes are build inputs, not site files.
+  const extensions = PASSTHROUGH_EXTENSIONS.join(",");
+  eleventyConfig.addPassthroughCopy(`src/*.{${extensions}}`);
+  eleventyConfig.addPassthroughCopy(`src/!(_data|_includes)/**/*.{${extensions}}`);
   // Browser scripts; *.11ty.js files are build templates, not site files.
-  eleventyConfig.addPassthroughCopy("src/**/!(*.11ty).js");
+  eleventyConfig.addPassthroughCopy("src/!(_data|_includes)/**/!(*.11ty).js");
   eleventyConfig.setServerPassthroughCopyBehavior("passthrough");
 
   eleventyConfig.addDataExtension("yaml", parseYaml);
@@ -45,6 +48,7 @@ export default function configure(eleventyConfig) {
   eleventyConfig.addFilter("markdown", markdown);
   eleventyConfig.addFilter("markdownInline", markdownInline);
   eleventyConfig.addFilter("coauthors", coauthors);
+  eleventyConfig.addFilter("longDate", longDate);
 }
 
 export const config = {

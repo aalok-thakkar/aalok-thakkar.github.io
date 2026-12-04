@@ -1,0 +1,4 @@
+# Accepted content differences from the static-final site, with reasons.
+- url: /grants/index.html
+  kind: text
+  reason: The "Last updated" date is rendered at build time; the old page showed an ellipsis until the script filled it in.
