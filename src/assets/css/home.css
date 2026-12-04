@@ -45,7 +45,7 @@ a:hover, a:focus-visible { color: var(--vermilion); background-size: 100% 2px; }
 .diamond { pointer-events: none; }
 .diamond .face { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); pointer-events: auto; }
 .diamond a { font-size: calc(var(--u) * 0.17); letter-spacing: 0.05em; }
-.circle .face { border-radius: 50%; margin: 7%; }
+.circle .face { border-radius: 50%; margin: 3%; }
 .grants .face, .contact .face { font-size: calc(var(--u) * 0.24); line-height: 1.4; }
 .grants strong, .contact strong { font-weight: 600; }
 #grants-date { font-size: calc(var(--u) * 0.2); color: var(--muted); }

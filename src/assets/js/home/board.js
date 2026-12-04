@@ -51,10 +51,11 @@ const NARROW_LAYOUT = {
 };
 // Boxes drawn as a diamond or a circle: the kolam also runs through the
 // corners of their rectangle that the shape leaves free. The circle's radius
-// is CIRCLE_SCALE of half its box (see .circle .face in the page).
+// is CIRCLE_SCALE of half its box; the .circle .face margin in home.css must
+// be (1 - CIRCLE_SCALE) / 2 of the box to match.
 const DIAMONDS = ["publications"];
 const CIRCLES = ["teaching"];
-const CIRCLE_SCALE = 0.86;
+const CIRCLE_SCALE = 0.94;
 // How far the strand reaches from its pulli, with the stroke.
 const STRAND_REACH = 0.3;
 
