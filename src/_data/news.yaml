@@ -1,0 +1,38 @@
+# News on the home page, newest first. date is YYYY-MM; text is Markdown.
+# archived: true on any item of a year folds that year into a collapsed block.
+- date: 2027-01
+  text: I will present our paper “Bhartrhari’s Limitation Theorem”, joint work with Rhea, at [ICLA 2027](https://conf.researchr.org/home/icla-2027), IISc Bangalore, January 6 to 8.
+- date: 2027-01
+  text: 'I will co-teach MA 208: Proofs and Programs with [Siddhartha Gadgil](https://math.iisc.ac.in/~gadgil/) at [IISc](https://www.iisc.ac.in/).'
+- date: 2027-01
+  text: I will spend Spring 2027 on sabbatical from Ashoka University to work with [Alt Carbon](https://altcarbon.com) on computational methods for the earth sciences.
+- date: 2026-12
+  text: 'Smayan Agarwal will present our paper “Localising Stochasticity in Weighted Automata” at [FSTTCS 2026](https://www.fsttcs.org.in/2026/). At the co-located [RHPL](https://fmindia.cmi.ac.in/rhpl2026), [TVH Prathamesh](https://krea.edu.in/about/faculty/sias/prathamesh-t-v-h/) will present our work “Frameworks and Tactics for Undecidability in Lean 4”, and Akhilesh Balaji will present a poster, “DiagonaLean: Formalising Undecidability in Lean 4”.'
+- date: 2026-12
+  text: I will attend [ICISS 2026](https://iciss.in/) at [CMI](https://www.cmi.ac.in/) on December 16 and present two papers, “The Trust a Protocol Needs” and “Defining Purpose Limited Secrets”, joint work with [Bhumika Mittal](https://bhumikamittal.in).
+- date: 2026-12
+  text: '[FSTTCS 2026](https://www.fsttcs.org.in/2026/) will be held at IIT Delhi from December 16 to 18.'
+- date: 2026-12
+  text: We will host the [Indian SAT-SMT School 2026](https://sat-smt.in) as a pre-[FSTTCS 2026](https://www.fsttcs.org.in/2026/) workshop on December 14 and 15.
+- date: 2026-12
+  text: We will host a workshop on [Verification, Logic, and Cryptography (VeLCro)](https://aalok-thakkar.github.io/velcro/index.html) at [CMI](https://www.cmi.ac.in/) on December 11.
+- date: 2026-12
+  text: I have been selected for the [INSA Visiting Scientist Programme](https://www.insaindia.res.in/) 2026–27. I will be at [CMI](https://www.cmi.ac.in/) from December 2026 to January 2027, working with [Aiswarya](https://www.cmi.ac.in/~aiswarya/) on the synthesis of string transducers.
+- date: 2026-12
+  text: '[Anantha Padmanabha](https://padmanabha-anantha.github.io/website/) and I will teach the Logic Module at the ACM India Winter School 2026, “Joy of Problem Solving”, at [IIT Madras](https://www.iitm.ac.in/) from December 7 to 18. My lectures will focus on compactness. The [lecture notes](/logic-notes.pdf) are available.'
+- date: 2026-12
+  text: '[TVH Prathamesh](https://krea.edu.in/about/faculty/sias/prathamesh-t-v-h/) and I will teach “[Rocq & Roll](/rocq-roll.html)”, an introduction to interactive theorem proving, at the [FP Launchpad PL Winter School 2026](https://fplaunchpad.org/winter-school-2026/), IIT Madras, December 7 to 11. The [lecture notes](/rocq-roll.pdf) are available.'
+- date: 2026-12
+  text: '[ACM COMPUTE 2026](https://isigcse.acm.org/compute/2026/) will be held at Amrita Vishwa Vidyapeetham, Coimbatore, from December 3 to 5.'
+- date: 2026-12
+  text: My LaTeX packages [kolam-tikz](https://ctan.org/pkg/kolam-tikz), for drawing kolams, and [margazhi](https://ctan.org/pkg/margazhi), for the Margazhi font, are now on CTAN and in TeX Live.
+- date: 2026-12
+  text: I will attend [ATVA 2026](https://conf.researchr.org/track/aplas-atva-2026/atva-2026), December 1 to 4, to present our paper [“How Often Does Your Program Fail?”](https://arxiv.org/abs/2609.20037) (Distinguished Paper), joint work with Arnab Ray.
+- date: 2026-11
+  text: My OCaml bindings for the [HiGHS](https://highs.dev) solver are now on opam. Install them with `opam install highs`; the [documentation](https://aalok-thakkar.github.io/ocaml-highs/) and [source](https://github.com/aalok-thakkar/ocaml-highs) are online.
+- date: 2026-11
+  text: I have designed [Margazhi](https://aalok-thakkar.github.io/margazhi/), a kolam-themed font for uppercase letters.
+- date: 2026-11
+  text: My OCaml bindings for the [Hexaly](https://www.hexaly.com/) optimizer are now on opam. Install them with `opam install hexaly`; the [documentation](https://aalok-thakkar.github.io/ocaml-hexaly/) and [source](https://github.com/aalok-thakkar/ocaml-hexaly) are online.
+- date: 2026-11
+  text: Our article “[How does AI prove theorems?](https://indianexpress.com/article/explained/explained-ai/ai-mathematical-proofs-lean-proof-assistant-10979584/)”, with Subhashis Banerjee, on how AI systems use Lean and reinforcement learning to find and check proofs, was published in *The Indian Express*.

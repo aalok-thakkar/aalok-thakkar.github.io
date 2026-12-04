@@ -1,0 +1,20 @@
+# Site-wide facts used in page heads and metadata.
+url: https://aalok-thakkar.github.io
+author: Aalok Thakkar
+email: aalok@altcarbon.com
+# Default image for link previews (Open Graph).
+image: /webpage_files/colour-image.png
+# Structured data (JSON-LD) on the home page, read by search engines.
+person:
+  alternateName: આલોક ઠક્કર
+  jobTitle: Assistant Professor
+  affiliation:
+    - { name: Ashoka University, url: https://www.ashoka.edu.in/ }
+    - { name: Indian Institute of Science, url: https://www.iisc.ac.in/ }
+    - { name: Alt Carbon, url: https://altcarbon.com }
+  sameAs:
+    - https://github.com/aalok-thakkar
+    - https://www.linkedin.com/in/aalokthakkar/
+    - https://x.com/AalokDThakkar
+    - https://dblp.org/pid/241/9711.html
+    - https://scholar.google.com/citations?user=ytHg69QAAAAJ

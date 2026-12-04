@@ -1,0 +1,11 @@
+{# Software page: the groups in software.yaml, each a grid of cards. #}
+{% extends "layouts/kolam.njk" %}
+{% block main %}
+      <div>
+        {% for group in software %}
+        <h2>{{ group.title }}</h2>
+        {% set items = group.items %}
+        {% include "partials/card-grid.njk" %}
+        {% endfor %}
+      </div>
+{% endblock %}

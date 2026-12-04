@@ -1,0 +1,20 @@
+{# Classic page for a short course: artwork, a box linking the notes, the
+   page content, then the schedule table. #}
+{% extends "layouts/page.njk" %}
+{% block main %}
+      <figure class="artwork">
+        {% set size = artwork.src | imageDimensions(page.inputPath) %}
+        <picture>{% if artwork.webp %}<source type="image/webp" srcset="{{ artwork.webp }}">{% endif %}<img src="{{ artwork.src }}" alt="{{ artwork.alt }}" width="{{ size.width }}" height="{{ size.height }}" class="section-artwork"></picture>
+        <figcaption><span>{{ artwork.caption | markdownInline | safe }}</span></figcaption>
+      </figure>
+
+      <div class="research-cell notes-box">
+        <h2 class="section-title"><a href="{{ notes.url }}" target="_blank">{{ notes.label }}</a></h2>
+        <p>{{ notes.description }}</p>
+      </div>
+
+      <div>
+{{ content | safe }}
+{% include "partials/schedule-days.njk" %}
+      </div>
+{% endblock %}

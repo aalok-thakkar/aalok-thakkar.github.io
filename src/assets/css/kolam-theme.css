@@ -1,0 +1,66 @@
+/* Kolam theme, component level: spacing, the kolam title frame, boxes,
+   news, footer. Sits above components and pages, so these overrides win. */
+
+h1 + div > :first-child, h1 + h2,
+#content:not(.single):not(.single-wide) > div > :first-child { margin-top: 0; }
+
+/* Spacing comes from the headings, not the grid's row gap. On phones the
+   two columns of the contact page stack and need a gap between them. */
+#content { row-gap: 0; }
+@media (max-width: 768px) {
+  #content:not(.single):not(.single-wide) { row-gap: var(--sp-6); }
+  #content:not(.single):not(.single-wide) > h1.kolam-title { margin-bottom: var(--sp-2); }
+}
+
+/* The kolam frame drawn around the title by /assets/js/kolam/frame.js. */
+h1.kolam-title {
+  justify-self: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin: 0 auto var(--sp-8);
+}
+h1.kolam-title svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+h1.kolam-title .strand { fill: none; stroke: var(--page); stroke-linecap: round; stroke-linejoin: round;
+                         opacity: 0.75; transition: opacity 200ms, stroke-width 200ms; pointer-events: none; }
+h1.kolam-title .strand.ridden { opacity: 1; stroke-width: 0.17; }
+h1.kolam-title .pulli { fill: var(--muted); opacity: 0.45; pointer-events: none; }
+h1.kolam-title .ball { fill: var(--muted); opacity: 0.85; pointer-events: none; }
+h1.kolam-title .marker { stroke: var(--charcoal); stroke-linecap: round; opacity: 0; pointer-events: none; transition: opacity 120ms; }
+h1.kolam-title .kolam-text { position: relative; display: block; width: max-content; }
+
+/* Boxes: charcoal border on paper, square corners. */
+.research-cell {
+  border: 1.5px solid var(--charcoal);
+  background: var(--paper);
+  transition: transform 200ms;
+}
+.research-cell:hover { transform: translateY(-3px); }
+.research-cell h2.section-title {
+  display: block;
+  margin: 0 0 var(--sp-2);
+  font-size: 1.05em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  padding-bottom: 0;
+}
+.research-cell h2.section-title::before { content: none; }
+.research-cell p { margin-bottom: 0; }
+
+/* Artwork and tables. */
+.section-artwork { border: 1.5px solid var(--charcoal); }
+
+/* News, as on the home page. */
+.news-year { color: var(--muted); border-bottom-color: var(--rule); }
+.news-month { font-variant: normal; text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; }
+
+/* Footer: links with coloured squares. */
+#footer { max-width: 960px; border-top-color: var(--rule); color: var(--charcoal); }
+#footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
+#footer li { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 15px; }
+#footer li::before { content: ""; width: 10px; height: 10px; background: var(--c); }
+#footer a { color: var(--cobalt); padding: 0; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+#footer a:hover { color: var(--vermilion); background-size: 100% 2px; }

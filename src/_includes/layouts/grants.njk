@@ -1,0 +1,59 @@
+{# Grants page: intro, the filter controls, calendar and lists that
+   /assets/js/grants/main.js fills from grants.json, then the closing notes. #}
+{% extends "layouts/kolam.njk" %}
+{% block main %}
+      <p class="grants-intro">{{ intro | markdownInline | safe }}</p>
+      <p class="grants-meta">
+        Last updated: <span id="grants-updated">{{ grants.lastUpdated | longDate }}</span>
+        &middot;
+        <span id="grants-count">&hellip;</span> research grants and
+        <span id="ug-count">&hellip;</span> undergraduate opportunities.
+      </p>
+
+      <div class="view-switch" role="group" aria-label="Choose what to browse">
+        <button type="button" class="is-active" aria-pressed="true" data-view="grants">Research grants</button>
+        <button type="button" aria-pressed="false" data-view="ug">Undergraduate opportunities</button>
+      </div>
+
+      <div class="grants-search-wrap">
+        <label for="grants-search" class="visually-hidden">Search grants</label>
+        <input id="grants-search" class="grants-search" type="search" placeholder="Search by name, funder or keyword" autocomplete="off" spellcheck="false">
+      </div>
+      <details id="disc-panel" class="disc-panel">
+        <summary class="disc-summary">Discipline: <span id="disc-current">All disciplines</span></summary>
+        <div id="disc-filter" class="disc-filter" role="group" aria-label="Filter by discipline"></div>
+      </details>
+      <div id="audience-tabs" class="tabs tabs-audience" role="group" aria-label="Filter by audience"></div>
+
+      <p class="grants-summary"><span id="grants-summary-text" aria-live="polite"></span> <button type="button" class="grants-clear" id="grants-clear" hidden>Clear filters</button></p>
+      <section class="cal-section" aria-label="Deadline calendar">
+        <div class="cal-header">
+          <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">&lsaquo;</button>
+          <h2 class="cal-title" id="cal-title" aria-live="polite">&nbsp;</h2>
+          <button type="button" class="cal-nav" id="cal-next" aria-label="Next month">&rsaquo;</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <p id="cal-legend" class="cal-legend"></p>
+      </section>
+
+      <section aria-labelledby="month-list-title">
+        <h2 id="month-list-title" class="list-title">Deadlines in <span id="month-name">this month</span></h2>
+        <div id="month-list" class="grant-list"></div>
+      </section>
+
+      <section aria-labelledby="upcoming-list-title">
+        <h2 id="upcoming-list-title" class="list-title">All upcoming deadlines</h2>
+        <div id="upcoming-list" class="grant-list"></div>
+      </section>
+
+      <section aria-labelledby="rolling-list-title">
+        <h2 id="rolling-list-title" class="list-title">Rolling, to be announced, or closed</h2>
+        <div id="rolling-list" class="grant-list"></div>
+      </section>
+
+      <aside class="grants-cta" role="note">{{ cta | markdownInline | safe }}</aside>
+
+      <p class="grants-footnote">{{ footnote | markdownInline | safe }}</p>
+{% endblock %}
+{% block scripts %}{{ super() }}
+<script type="module" src="/assets/js/grants/main.js"></script>{% endblock %}

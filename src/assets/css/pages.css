@@ -1,0 +1,59 @@
+/* Rules for single pages that use the classic design. */
+
+/* 404 */
+.not-found > p { text-align: center; }
+#quote-container {
+  font-size: 14px;
+  text-align: center;
+  margin: 20px auto;
+  max-width: 500px;
+}
+.report-button {
+  margin-top: 12px;
+  display: inline-block;
+  padding: 6px 14px;
+  background: var(--bg-elev);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 13px;
+  border: 1px solid var(--border);
+}
+.report-button:hover { background: var(--accent-soft); }
+
+/* Embedded frame (unLecture) */
+#content.unlecture { max-width: none; padding: 0 16px; }
+.unlecture iframe { width: 100%; max-width: 1512px; height: 865px; border: 0; display: block; margin: 0 auto; }
+
+/* Short course (Rocq & Roll) */
+.artwork { text-align: center; margin: 0; }
+.artwork figcaption span { font-size: small; }
+.notes-box { text-align: center; margin: var(--sp-6) auto; max-width: 720px; }
+.notes-box h2 { margin-bottom: 0.3em; }
+.notes-box p { margin: 0; }
+.schedule-days .col-n { width: 40px; }
+.schedule-days .col-time { width: 96px; white-space: nowrap; }
+.schedule-days .col-files { width: 150px; }
+.schedule-days .day { text-align: center; }
+.schedule-days .time { white-space: nowrap; }
+
+/* Research */
+.area-title { text-align: center; }
+
+/* Teaching */
+.list-heading { margin-bottom: 0; }
+.tight-list { margin: 0; padding-top: 0; }
+
+/* Home */
+.main-title-native { font-size: 0.5em; font-weight: normal; letter-spacing: 0.05em; display: inline-block; margin-top: -0.7em; }
+.home-email { text-align: center; }
+.home-intro { font-size: 1.3em; margin-bottom: 1em; }
+
+/* Course pages */
+.page-heading { text-align: center; padding-bottom: 1lh; }
+.back-link { text-align: center; }
+.schedule-intro { padding-bottom: 1lh; }
+.cage .col-seminar { width: 40px; }
+.cage .col-when { width: 72px; white-space: nowrap; }
+.cage .col-reading { width: 150px; }
+.cage .group-heading { text-align: center; }

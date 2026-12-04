@@ -1,0 +1,36 @@
+{
+  "name": "aalok-thakkar-site",
+  "private": true,
+  "type": "module",
+  "description": "Source of aalok-thakkar.github.io, built with Eleventy.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve --port 8765",
+    "lint:js": "eslint .",
+    "check": "npm run lint:js && node scripts/check-content.mjs && node scripts/check-urls.mjs && node scripts/validate-html.mjs && python3 scripts/lint.py _site",
+    "parity": "node scripts/parity.mjs tmp/baseline _site",
+    "parity:style": "node scripts/style-parity.mjs tmp/baseline _site",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "baseline": "rm -rf tmp/baseline && mkdir -p tmp/baseline && git archive static-final | tar -x -C tmp/baseline"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@eslint/js": "10.0.1",
+    "ajv": "8.20.0",
+    "cheerio": "1.2.0",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "html-validate": "11.25.0",
+    "image-size": "2.3.0",
+    "js-yaml": "5.5.0",
+    "lighthouse": "13.7.0",
+    "lightningcss": "1.33.0",
+    "markdown-it": "15.0.3",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.65.2",
+    "pngjs": "7.0.0"
+  }
+}

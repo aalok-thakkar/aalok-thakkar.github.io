@@ -1,0 +1,48 @@
+# Teaching page. current lists this term's courses (Markdown); all lists
+# every course with its offerings, and url links an offering's page.
+current:
+  term: Spring 2027
+  items:
+    - "MA 208: Proofs and Programs, [IISc](https://www.iisc.ac.in/), with [Siddhartha Gadgil](https://math.iisc.ac.in/~gadgil/)"
+all:
+  - code: FC-0306
+    title: Quantitative Reasoning and Mathematical Thinking
+    offerings:
+      - { term: Summer 2025 }
+      - { term: Summer 2026 }
+  - code: CS-1102
+    title: Introduction to Computer Science
+    offerings:
+      - { term: Spring 2025 }
+      - { term: Summer 2025 }
+      - { term: Monsoon 2025 }
+  - code: CS-2212-1
+    title: Data Structures and Algorithms
+    offerings:
+      - { term: Monsoon 2026, url: /teaching/monsoon2026/dsa/index.html }
+  - code: CS-3330
+    title: Theory of Computation
+    offerings:
+      - { term: Spring 2026 }
+  - code: CS-3610
+    title: Information Security
+    offerings:
+      - { term: Spring 2026 }
+  - code: CS-5440
+    title: Trustworthy AI
+    offerings:
+      - { term: Spring 2025 }
+  - code: CS-5310
+    title: Symbolic Logic and Applications
+    offerings:
+      - { term: Monsoon 2024 }
+      - { term: Monsoon 2025 }
+  - code: CS-6101
+    title: Computer Science Research Methods and Seminars
+    offerings:
+      - { term: Monsoon 2025 }
+  - code: MA 208
+    title: Proofs and Programs
+    institution: IISc
+    offerings:
+      - { term: Spring 2027 }

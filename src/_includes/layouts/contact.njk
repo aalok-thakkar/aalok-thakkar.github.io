@@ -1,0 +1,18 @@
+{# Contact page: email and links on the left, bio (page content) on the right. #}
+{% extends "layouts/kolam.njk" %}
+{% block main %}
+      <div class="left">
+      <p>
+        <strong>Email:</strong> {{ site.email }} <br>
+        <br><br>
+
+        <strong>Links:</strong><br>
+        {% for link in links %}{{ link | markdownInline | safe }}{% if not loop.last %}<br>{% endif %}
+        {% endfor %}
+      </p>
+      </div>
+
+      <div class="right entry">
+{{ content | safe }}
+      </div>
+{% endblock %}

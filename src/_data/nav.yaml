@@ -1,0 +1,9 @@
+# Footer links, in order. accent is the colour square in the kolam footer.
+- { label: main, url: /index.html, accent: charcoal }
+- { label: research, url: /research/index.html, accent: cobalt }
+- { label: publications, url: /publications/index.html, accent: teal }
+- { label: software, url: /software/index.html, accent: vermilion }
+- { label: teaching, url: /teaching/index.html, accent: saffron }
+- { label: talks, url: /talks/index.html, accent: tan }
+- { label: grants, url: /grants/index.html, accent: brown }
+- { label: contact and bio, url: /contact/index.html, accent: charcoal }

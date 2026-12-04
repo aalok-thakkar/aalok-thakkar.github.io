@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- A kolam: four dots, each circled by a loop. -->
+  <rect width="32" height="32" rx="6" fill="#141c2e"/>
+  <g fill="none" stroke="#fbfbf9" stroke-width="1.6">
+    <circle cx="11" cy="11" r="6"/>
+    <circle cx="21" cy="11" r="6"/>
+    <circle cx="11" cy="21" r="6"/>
+    <circle cx="21" cy="21" r="6"/>
+  </g>
+  <g fill="#fbfbf9">
+    <circle cx="11" cy="11" r="1.6"/>
+    <circle cx="21" cy="11" r="1.6"/>
+    <circle cx="11" cy="21" r="1.6"/>
+    <circle cx="21" cy="21" r="1.6"/>
+  </g>
+</svg>

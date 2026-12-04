@@ -1,0 +1,12 @@
+{# News from news.yaml, grouped by year; archived years are collapsed. #}
+<h2>News</h2>
+{% for group in news | newsByYear %}
+{% if group.archived %}<details class="news-archive">
+  <summary>{{ group.year }}</summary>
+{% else %}<h3 class="news-year">{{ group.year }}</h3>
+{% endif %}
+{% for item in group.items %}
+<p class="news-item"><span class="news-month">{{ item.month }}</span> {{ item.text | markdownInline | safe }}</p>
+{% endfor %}
+{% if group.archived %}</details>{% endif %}
+{% endfor %}

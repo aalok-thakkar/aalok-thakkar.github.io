@@ -1,0 +1,26 @@
+{# Course home: logistics and links tables, then the page content. #}
+{% extends "layouts/course.njk" %}
+{% block course %}
+        <p><span class="bold-text">Logistics</span>:<br></p>
+        <table>
+          <tbody>
+          {% for row in logistics %}
+          <tr>
+            <td>{{ row[0] }}:</td>
+            <td>{{ row[1] | markdownInline | safe }}</td>
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        <p><span class="bold-text">Links</span>:<br></p>
+        <table>
+          <tbody>
+          {% for link in links %}
+          <tr>
+            <td><a href="{{ link.url }}">{{ link.label }}</a></td>
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+{{ content | safe }}
+{% endblock %}

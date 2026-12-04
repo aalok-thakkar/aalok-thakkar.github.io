@@ -1,0 +1,188 @@
+/* Shared components: publications, research grid, tables, tooltips, news, footer; the phone layout. */
+/* ===== Publications entries ===== */
+.indented {
+  display: block;
+  padding-left: var(--sp-6);
+  margin: 1em 0;
+}
+
+.bold-text { font-weight: 600; }
+
+/* ===== Research page 2x2 grid (stacks on mobile) ===== */
+.research-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+  margin: var(--sp-6) 0;
+}
+.research-cell {
+  border: 1px solid var(--border);
+  padding: var(--sp-6);
+  border-radius: var(--radius-sm);
+}
+.research-cell h2 { margin-top: 0; }
+.research-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* ===== Tables (course calendars, lecture lists) ===== */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9em;
+  margin: var(--sp-4) 0;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: var(--sp-2) var(--sp-3);
+  vertical-align: top;
+  text-align: left;
+}
+th {
+  background: var(--bg-elev);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* ===== Custom tooltip ===== */
+.tooltip {
+  position: relative;
+  cursor: help;
+  border-bottom: 1px dotted var(--text-muted);
+  outline: none;
+}
+.tooltip .tooltiptext {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  width: 240px;
+  max-width: min(85vw, 260px);
+  transform: translateX(-50%) translateY(4px);
+  background: var(--text);
+  color: var(--bg);
+  text-align: center;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  font-weight: 400;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-norm), transform var(--t-norm);
+  box-shadow: var(--shadow-lg);
+}
+.tooltip .tooltiptext::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: var(--text);
+}
+.tooltip:hover .tooltiptext,
+.tooltip:focus-visible .tooltiptext,
+.tooltip:focus-within .tooltiptext {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+abbr[title] {
+  border-bottom: 1px dotted var(--text-muted);
+  text-decoration: none;
+  cursor: help;
+}
+
+/* ===== News (homepage) ===== */
+.news-year {
+  font-family: var(--font-body);
+  margin: var(--sp-6) 0 var(--sp-3);
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  font-size: 0.75em;
+  font-weight: 500;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--sp-2);
+}
+.news-year:first-of-type { margin-top: var(--sp-3); }
+
+.news-item {
+  margin: var(--sp-3) 0;
+  padding-left: 3.5em;
+  position: relative;
+}
+.news-month {
+  position: absolute;
+  left: 0;
+  top: 0.18em;
+  width: 2.75em;
+  color: var(--text-muted);
+  font-variant: small-caps;
+  font-weight: 500;
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+}
+
+details.news-archive { margin-top: var(--sp-4); }
+details.news-archive > summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 0.75em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--border);
+  list-style: none;
+  transition: color var(--t-fast);
+}
+details.news-archive > summary::-webkit-details-marker { display: none; }
+details.news-archive > summary::before {
+  content: "▸ ";
+  display: inline-block;
+  transition: transform var(--t-fast);
+}
+details.news-archive[open] > summary::before { transform: rotate(90deg); }
+details.news-archive > summary:hover { color: var(--text); }
+
+/* ===== Footer ===== */
+#footer {
+  margin: var(--sp-16) auto var(--sp-6);
+  padding: var(--sp-6) 0 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.9em;
+  color: var(--text-muted);
+}
+#footer a {
+  border-bottom: none;
+  color: var(--text-muted);
+  padding: 0 var(--sp-2);
+}
+#footer a:hover {
+  color: var(--accent);
+  background: none;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+  .left img { max-width: 200px; }
+
+  /* Research grid collapses to single column */
+  .research-grid { grid-template-columns: 1fr; }
+
+  /* Tables: horizontally scrollable instead of breaking the page */
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+  table td, table th { white-space: normal; }
+
+  /* News compacts */
+  .news-item { padding-left: 3em; }
+  .news-month { width: 2.4em; font-size: 0.8em; }
+
+  /* Tooltips on touch: tap to reveal */
+  .tooltip .tooltiptext { width: min(260px, 80vw); }
+}

@@ -1,0 +1,9 @@
+{# One publication (entry): citation line, then links, abstract and BibTeX. #}
+<div class="pub">
+  {{ entry.title | markdownInline | safe }}{% if entry.title.slice(-1) != "?" %}.{% endif %} <em>{% if entry.venue.url %}<a href="{{ entry.venue.url }}" target="_blank">{{ entry.venue.name }}</a>{% else %}{{ entry.venue.name }}{% endif %}</em>{% if entry.details %} {{ entry.details }}{% endif %}.{% if entry.award %} {{ entry.award }}.{% endif %}{% if entry.with %} With {{ entry.with | coauthors(people) | safe }}.{% endif %}
+  {% if entry.links or entry.abstract or entry.bibtex %}<div class="pub-links">
+    {%- for link in entry.links %}<a href="{{ link.url }}" target="_blank">{{ link.type }}</a>{% if not loop.last or entry.abstract or entry.bibtex %} &middot; {% endif %}{% endfor %}
+    {%- if entry.abstract %}<details class="pub-detail"><summary>abstract</summary><div class="pub-abstract-body">{{ entry.abstract | markdownInline | safe }}</div></details>{% if entry.bibtex %} &middot; {% endif %}{% endif %}
+    {%- if entry.bibtex %}<details class="pub-detail"><summary>bibtex</summary><pre class="pub-bibtex">{{ entry.bibtex }}</pre></details>{% endif -%}
+  </div>{% endif %}
+</div>

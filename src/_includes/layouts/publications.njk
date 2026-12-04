@@ -1,0 +1,12 @@
+{# Publications page: the sections in publications.yaml. #}
+{% extends "layouts/kolam.njk" %}
+{% block main %}
+      {% for section in publications %}
+      <div class="entry">
+        <h2>{{ section.title }}</h2>
+        {% for entry in section.entries %}
+        {% include "partials/pub-entry.njk" %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+{% endblock %}

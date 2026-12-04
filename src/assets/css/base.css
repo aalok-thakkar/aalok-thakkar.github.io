@@ -1,0 +1,158 @@
+/* Reset, page grid, typography, links, images. */
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  /* Prevent absolutely-positioned tooltips from creating page-wide scroll */
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+/* ===== Content container ===== */
+#content {
+  max-width: var(--w-wide);
+  margin: var(--sp-12) auto;
+  padding: 0 var(--sp-6);
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: var(--sp-12);
+  align-items: start;
+}
+
+#content.single {
+  grid-template-columns: 1fr;
+  max-width: var(--w-content);
+}
+
+#content.single-wide {
+  grid-template-columns: 1fr;
+  max-width: var(--w-wide);
+}
+
+/* ===== Typography ===== */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 1.5em 0 0.5em;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 2.4em;
+  margin: 0 0 1.5em;
+  letter-spacing: -0.025em;
+}
+
+h2 { font-size: 1.25em; margin-top: 2em; }
+h3 { font-size: 1.05em; }
+
+p { margin: 1em 0; }
+
+ul, ol { padding-left: var(--sp-6); }
+li { margin: var(--sp-1) 0; line-height: 1.55; }
+
+strong, b { font-weight: 600; color: var(--text); }
+em, i { font-style: italic; }
+
+blockquote {
+  border-left: 3px solid var(--accent-soft);
+  margin: 1.2em 0;
+  padding: 0 var(--sp-4);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ===== Links ===== */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  transition: color var(--t-fast), background var(--t-fast), border-color var(--t-fast);
+}
+a:hover {
+  color: var(--accent-hover);
+  background: var(--accent-tint);
+  border-bottom-color: currentColor;
+}
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ===== Images ===== */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Images tagged .center sit centered in their column (images are block-level). */
+.center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+figcaption {
+  text-align: center;
+  font-size: 0.85em;
+  color: var(--text-muted);
+  margin: var(--sp-2) 0 var(--sp-6);
+  font-style: italic;
+}
+
+/* ===== Homepage portrait column ===== */
+.left { text-align: center; }
+.left img {
+  max-width: 240px;
+  margin: 0 auto;
+  border-radius: var(--radius-sm);
+}
+.right { margin: 0; }
+
+/* ===== Section hero artwork (same width across all section pages) ===== */
+.section-artwork {
+  display: block;
+  margin: 0 auto var(--sp-3);
+  width: 100%;
+  height: auto;
+  max-width: 720px;
+  max-height: 280px;
+  border-radius: var(--radius-sm);
+}
+
+/* Phone: base font size, one-column page, smaller headings. */
+@media (max-width: 768px) {
+  :root { --fs-base: 16px; }
+
+  #content {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+    margin: var(--sp-6) auto;
+    padding: 0 var(--sp-4);
+  }
+
+  h1 { font-size: 1.85em; }
+  h2 { font-size: 1.15em; }
+}

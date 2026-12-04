@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "publications.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "entries": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "venue": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^(https?://|mailto:|/|\\./)"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "details": {
+              "type": "string",
+              "minLength": 1
+            },
+            "award": {
+              "type": "string",
+              "minLength": 1
+            },
+            "with": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "links": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "pdf",
+                      "arxiv",
+                      "doi",
+                      "link",
+                      "slides",
+                      "code",
+                      "app",
+                      "mirror",
+                      "talk"
+                    ]
+                  },
+                  "url": {
+                    "type": "string",
+                    "pattern": "^(https?://|mailto:|/|\\./)"
+                  }
+                },
+                "required": [
+                  "type",
+                  "url"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "abstract": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bibtex": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "title",
+            "venue"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "title",
+      "entries"
+    ],
+    "additionalProperties": false
+  }
+}

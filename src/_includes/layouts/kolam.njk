@@ -1,0 +1,13 @@
+{# Kolam design: section pages. The title gets a kolam frame in the
+   section colour (accent). Pages provide their body in {% block main %}
+   or as content. #}
+{% extends "layouts/base.njk" %}
+{% set stylesheet = "/assets/css/kolam.css" %}
+{% block page %}
+    <main id="content"{% if contentClass %} class="{{ contentClass }}"{% endif %}>
+      <h1>Aalok Thakkar: <strong>{{ section }}</strong></h1>
+      {% block main %}{{ content | safe }}{% endblock %}
+    </main>
+{% endblock %}
+{% block footer %}{% include "partials/footer-kolam.njk" %}{% endblock %}
+{% block scripts %}<script type="module" src="/assets/js/kolam/frame.js"></script>{% endblock %}

@@ -1,0 +1,8 @@
+# Definitions shown as tooltips. In Markdown, write [[term]] or
+# [[shown text|term]].
+logic: The study of formal systems for representing and reasoning about truth, inference, and computation.
+logic in computer science: The study of formal systems for reasoning about truth, inference, and computation.
+program synthesis: Automatically generating programs from examples or from high-level descriptions of intended behavior.
+programming languages: The design, semantics, and implementation of languages used to express computational processes.
+automata theory: The study of abstract models of computation and formal languages.
+computational sustainability: The application of computational methods to problems in environmental and social sustainability.

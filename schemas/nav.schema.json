@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "nav.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "label": {
+        "type": "string",
+        "minLength": 1
+      },
+      "url": {
+        "type": "string",
+        "pattern": "^(https?://|mailto:|/|\\./)"
+      },
+      "accent": {
+        "enum": [
+          "charcoal",
+          "cobalt",
+          "teal",
+          "vermilion",
+          "saffron",
+          "tan",
+          "brown"
+        ]
+      }
+    },
+    "required": [
+      "label",
+      "url",
+      "accent"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,96 @@
+# Design and build
+
+How the site is put together, for changes to how it looks or works. To change what it says, see [EDITING.md](EDITING.md).
+
+## Files
+
+| Path | Holds |
+|---|---|
+| `eleventy.config.js` | Build settings: passthrough copy, YAML data, Markdown, filters, URLs |
+| `lib/markdown.js` | Markdown settings and the `[[term]]` tooltip expansion |
+| `lib/filters.js` | Template filters: `markdown`, `markdownInline`, `coauthors`, `longDate`, `newsByYear`, `canonicalUrl`, `personJsonLd`, `imageDimensions` |
+| `src/_includes/layouts/` | Page layouts (Nunjucks) |
+| `src/_includes/partials/` | Pieces shared by layouts |
+| `src/assets/css/` | Stylesheet sources, bundled at build time |
+| `src/assets/js/` | Browser scripts, ES modules without a bundler |
+| `schemas/` | JSON Schemas for data files and page front matter |
+| `scripts/` | Checks and comparison tools |
+| `tests/urls.txt` | Every URL the site must keep |
+
+The build writes `_site/`, which is not committed.
+
+## URLs
+
+Every page keeps the URL of the hand-written site it replaced: `src/research/index.md` becomes `/research/index.html`, `src/rocq-roll.md` becomes `/rocq-roll.html`. Files other than templates are copied to the same path. `tests/urls.txt` lists the URLs that must exist, and `npm run check` fails if one is missing. Add a line when you add a page; remove one only when a page is deliberately deleted.
+
+The canonical URL of a page drops a trailing `index.html` (`https://aalok-thakkar.github.io/research/`). The sitemap uses the same form.
+
+## Layouts
+
+There are two designs. Both extend `base.njk`, which writes the document, the head (`partials/head.njk`), the footer and page scripts.
+
+- **Classic** (`classic.njk`, stylesheet `/assets/css/classic.css`): off-white page, Clark headings, a `::`-separated text footer. Used by the home page (`home.njk`), course pages (`course.njk` and its children), and single pages through `page.njk`: the 404 page (`not-found.njk`), Rocq & Roll (`short-course.njk`) and unLecture (`embed.njk`).
+- **Kolam** (`kolam.njk`, stylesheet `/assets/css/kolam.css`): paper background, a kolam frame drawn around the title, a footer of coloured squares. Used by the section pages: research, publications, software, talks, teaching, grants, contact. Each sets `accent` in its front matter; `base.njk` writes it as `<body data-accent="...">`, and `kolam-elements.css` maps it to the section colour (`--page`).
+
+Course layouts: `course.njk` (title, optional artwork, page body), `course-home.njk` (logistics and links tables), `course-page.njk` (heading above the artwork and a back link) and `course-lectures.njk` (schedule table from `partials/schedule-cage.njk`).
+
+Content on every page sits in `<main id="content">`. Headings run h1 (page title), h2 (sections), h3 (news years, grant names).
+
+## Head and metadata
+
+`partials/head.njk` writes the title, description, canonical URL, Open Graph and Twitter tags, the favicon (`src/favicon.svg`, with `src/apple-touch-icon.png` rendered from it) and the stylesheet. A page with `noindex: true` (the 404 page) gets a robots `noindex` tag instead of the canonical and preview tags, and is left out of `src/sitemap.njk`. The home page also carries JSON-LD for a Person, built by `personJsonLd` from `site.yaml`.
+
+## CSS
+
+`src/assets/css/bundles.11ty.js` builds two stylesheets, wrapping each source file in a cascade layer and minifying with lightningcss. Layers, from weakest to strongest:
+
+| Layer | Files |
+|---|---|
+| `tokens` | `tokens.css`: Clark font face, colours (light and dark), spacing, widths, reduced motion |
+| `base` | `base.css`: reset, page grid, typography, links, images |
+| `theme-elements` | `kolam-elements.css`: kolam palette, element styles, `data-accent` colours (kolam only) |
+| `components` | `components.css`, `publications.css`: shared components and the phone layout |
+| `pages` | `grants.css`, `pages.css`: single pages |
+| `theme` | `kolam-theme.css`: kolam overrides of components, the title frame (kolam only) |
+
+A later layer wins over an earlier one whatever the selector, so a kolam override does not need a stronger selector. Colours and sizes belong in `tokens.css` (or the kolam palette in `kolam-elements.css`) as custom properties; components use the properties. Text colours must keep a contrast of at least 4.5:1 against their background (`npm run lighthouse` checks this).
+
+## Scripts
+
+- `assets/js/kolam/`: the kolam frame around section titles. `geometry.js` (grid, loops, SVG), `gates.js` (gate positions, seeded random), `ball.js` (the moving dot), `frame.js` (setup and events). Clicking between two dots opens or closes a gate. The drawing is decorative and `aria-hidden`; it stays still under reduced motion.
+- `assets/js/grants/`: the grants page. `main.js` loads `/grants/grants.json` and wires the rest: `taxonomy.js` (audiences and disciplines), `state.js` (shared page state), `filters.js`, `dates.js`, `calendar.js`, `lists.js`, `controls.js` (view switch, tabs, filters and the URL hash that records them), `html.js` (escaping).
+- `assets/js/quote-404.js`: rotates the couplets from `quotes404.yaml`, which the 404 layout embeds as JSON.
+
+Pages work without JavaScript apart from the grants lists and the kolam frame; the footer is plain HTML.
+
+## Templates and Markdown
+
+- Nunjucks escapes values by default; `| safe` is used only on HTML produced by the Markdown filters or by JSON encoding.
+- `lstripBlocks` is on, so a `{% tag %}` on its own line leaves no indentation behind. `trimBlocks` is off: it removes newlines that separate words.
+- Markdown allows HTML, has no indented code blocks (so indented HTML stays HTML), and adds `target="_blank" rel="noopener"` to `http(s)` links.
+- Image width and height come from the file at build time (`imageDimensions`), so the page does not shift as images load.
+
+## Checks
+
+`npm run check` runs, in order:
+
+1. ESLint on browser and build scripts.
+2. `scripts/check-content.mjs`: data files against `schemas/`, page front matter (layout and description required), and no style attributes, presentational tags, scripts or unlisted classes in content. Allowed classes are in `ALLOWED_CLASSES`.
+3. `scripts/check-urls.mjs`: every URL in `tests/urls.txt` exists in `_site`, and no `.md`, `.tex`, notes or template sources are published.
+4. `scripts/validate-html.mjs`: html-validate on every page (`.htmlvalidate.json`: the recommended rules, long titles allowed).
+5. `scripts/lint.py`: site-specific checks on the built pages.
+
+CI (`.github/workflows/site.yml`) runs the build and these checks, then lychee on internal links (blocking) and external links (reported only), and deploys `_site` to GitHub Pages from `main`.
+
+Tools for design changes, run by hand:
+
+- `npm run lighthouse [url ...]`: Lighthouse SEO, accessibility and best practices on the built site; fails below 95.
+- `node scripts/screens.mjs <oldDir> <newDir> [filter]`: full-page screenshots of two builds at 1280 and 390 px, light and dark, with a pixel diff for each pair in `tmp/screens/`. Build the old version in a git worktree to get `<oldDir>`.
+- `node scripts/style-parity.mjs <oldDir> <newDir> [filter]`: compares the computed style and box of every element.
+- `node scripts/offsets.mjs`: reports where two builds of a page first differ vertically.
+- `npm run baseline && npm run parity`: text, links and images of every page against the hand-written site (tag `static-final`), with accepted differences in `tests/parity-allow.yaml`. Used for the move to Eleventy; it no longer runs in CI.
+
+## History
+
+- Tag `classic-2026-12`: the hand-written site before the kolam design. `git show classic-2026-12:index.html` shows a file from it.
+- Tag `static-final`: the last hand-written version, the baseline for the move to Eleventy (December 2026). All 88 images, PDFs and other files the build keeps from it are byte-identical.

@@ -1,0 +1,24 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="author" content="{{ site.author }}">
+{% if noindex %}
+<meta name="robots" content="noindex">
+{% else %}
+{% set canonical = page.url | canonicalUrl(site.url) %}
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="{{ 'profile' if page.url == "/" else 'website' }}">
+<meta property="og:site_name" content="{{ site.author }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site.url }}{{ site.image }}">
+<meta name="twitter:card" content="summary">
+{% endif %}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="{{ stylesheet }}">
+{% if page.url == "/" %}
+<script type="application/ld+json">{{ site | personJsonLd | safe }}</script>
+{% endif %}

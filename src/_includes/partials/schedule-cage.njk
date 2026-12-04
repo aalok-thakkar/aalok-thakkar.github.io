@@ -1,0 +1,26 @@
+{# Schedule table: schedule.columns (header labels, or {label, class}) and
+   schedule.groups[], each a heading row (label) followed by its rows
+   (lists of Markdown cells, one per column). #}
+<table class="cage">
+  <tbody>
+  <tr>
+    {% for column in schedule.columns %}
+    <th scope="col"{% if column.class %} class="{{ column.class }}"{% endif %}>{{ column.label or column }}</th>
+    {% endfor %}
+  </tr>
+  {% for group in schedule.groups %}
+  {%- if group.label %}
+  <tr>
+    <th scope="rowgroup" colspan="{{ schedule.columns | length }}" class="group-heading">{{ group.label | markdownInline | safe }}</th>
+  </tr>
+  {%- endif %}
+  {% for row in group.rows %}
+  <tr>
+    {% for cell in row %}
+    <td>{{ cell | markdownInline | safe }}</td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+  {% endfor %}
+  </tbody>
+</table>

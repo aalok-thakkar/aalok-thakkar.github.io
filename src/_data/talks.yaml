@@ -1,0 +1,80 @@
+# Talks, newest first. url is the slides or video, if any.
+- title: How Often Does Your Program Fail?
+  url: /talks/slides/ATVA-2026.pdf
+  where: ATVA 2026, HKUST, Hong Kong
+  when: December 2026
+- title: Righting Code
+  where: IIT Jammu
+  when: November 2026
+- title: When is a Quadratic a Perfect Square?
+  url: /talks/slides/Krea-Quadratic-2026.pdf
+  where: Krea University
+  when: October 2026
+- title: Clowns to the Left of Me, Jokers to the Right
+  url: /talks/slides/Clowns-2026.pdf
+  where: CMI, Krea University and Ashoka University
+  when: September–November 2026
+- title: Computing the Square Root of 2
+  url: /talks/slides/CMI-SQRT2-2026.pdf
+  where: CMI
+  when: September 2026
+- title: AI Snake Oil
+  url: /talks/slides/AI-Snake-Oil-2026.pdf
+  where: Shiv Nadar School, Gurugram and Anna Centenary Library, Chennai
+  when: September 2026
+- title: The Limits of Computation
+  url: /talks/slides/unLecture-2026.pdf
+  where: unLecture Series, Delhi
+  when: August 2026
+- title: Invariants in Indian Mathematics
+  url: /talks/slides/ICHIM-2026.pdf
+  where: ICHIM 2026, University of Peradeniya
+  when: July 2026
+- title: When to use AI? When not to use AI?
+  url: /talks/slides/Moolya-July-2025.pdf
+  where: Moolya, Virtual
+  when: July 2025
+- title: LLMs + Program Synthesis
+  url: /talks/slides/FM-Update-2025.pdf
+  where: FM Update, Dhirubhai Ambani University
+  when: July 2025
+- title: The Art of Righting Code
+  url: /talks/slides/IIIT-Delhi-2025.pdf
+  where: IIIT Delhi
+  when: February 2025
+- title: Example-Guided Synthesis of Relational Queries
+  url: /talks/slides/RHPL-2024.pdf
+  where: RHPL, IIT Gandhinagar
+  when: December 2024
+- title: Symbolic Reasoning meets AI
+  url: /talks/slides/BRICS-2024.pdf
+  where: BRICS Young Scientist Forum, Sochi
+  when: November 2024
+- title: How QR Codes Work
+  url: /talks/slides/QR-2024.pdf
+  where: Emerald Heights International School, Indore
+  when: November 2024
+- title: Efficient Methods for SAT Solving
+  url: /talks/slides/ISI-October-2024.pdf
+  where: Indian Statistical Institute Kolkata
+  when: October 2024
+- title: How Many Nobel Laureates Does It Take to Count Rs in Strawberry?
+  url: /talks/slides/Caliper-2024.pdf
+  where: IEEE Caliper, Ashoka University
+  when: October 2024
+- title: Thesis Proposal
+  url: /talks/slides/Thesis-Proposal-2022.pdf
+  where: University of Pennsylvania
+  when: December 2022
+- title: Modular Program Synthesis
+  url: https://youtu.be/15k7spWKCy0?t=2139
+  where: UNIX 50, Nokia Bell Labs
+  when: October 2019
+- title: Why Do We Debate?
+  url: https://youtu.be/p0-w4_X9tOE
+  where: TEDxIIESTShibpur, Shibpur
+  when: '2017'
+- title: How Theory transformed Carnatic Music
+  url: https://youtu.be/vnKy8mh9Hk4
+  where: TEDxMITS, Kochi
+  when: '2017'
