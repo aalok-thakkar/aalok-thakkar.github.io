@@ -1,8 +1,9 @@
 {# Course pages (classic design). The directory data file gives course
    (title, term); a page sets pageName (e.g. "Lectures") unless it is the
-   course home, and optionally artwork (src, alt, caption, width). #}
+   course home, and optionally artwork (src, alt, caption, width).
+   pageTitle replaces the whole <title> where it does not follow the pattern. #}
 {% extends "layouts/classic.njk" %}
-{% set title = "Aalok Thakkar: " + course.title + " (" + course.term + ")" + ((": " + pageName) if pageName else "") %}
+{% set title = pageTitle or ("Aalok Thakkar: " + course.title + " (" + course.term + ")" + ((": " + pageName) if pageName else "")) %}
 {% block page %}
     <div id="content" class="single-wide">
       <h1>{{ course.title }}</h1>
