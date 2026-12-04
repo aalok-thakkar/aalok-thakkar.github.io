@@ -1,0 +1,5 @@
+<footer id="footer">
+  <nav id="footer-content" aria-label="Site">
+    <p>{% for link in nav %}<a href="{{ link.url }}"> {{ link.label }} </a>{% if not loop.last %} :: {% endif %}{% endfor %}</p>
+  </nav>
+</footer>

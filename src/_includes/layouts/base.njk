@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% include "partials/head.njk" %}
+  </head>
+  <body{% if bodyId %} id="{{ bodyId }}"{% endif %}{% if accent %} data-accent="{{ accent }}"{% endif %}>
+    {% block page %}{% endblock %}
+    {% block footer %}{% endblock %}
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

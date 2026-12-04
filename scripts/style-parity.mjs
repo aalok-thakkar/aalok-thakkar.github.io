@@ -28,8 +28,6 @@ const PROPERTIES = [
   "grid-template-columns", "gap", "flex-direction", "justify-content", "align-items",
   "list-style-type", "object-fit", "max-width", "fill", "stroke", "stroke-width",
 ];
-// Pages whose content is random on each load.
-const SKIP_TEXT = ["/404.html"];
 
 async function serveFile(root, request, response) {
   const path = decodeURIComponent(new URL(request.url, "http://x").pathname);
@@ -50,16 +48,20 @@ function startServer(root, port) {
   return new Promise((resolve) => server.listen(port, () => resolve(server)));
 }
 
-// Runs in the page: one record per element, in document order.
+// Runs in the page: one record per element, in document order. The footer
+// and scripts are left out: the footer became a build-time include and no
+// longer needs a loader script.
 /* global document, getComputedStyle */
 function snapshotPage(properties) {
   const records = [];
   for (const element of document.querySelectorAll("body *")) {
+    if (element.closest("#footer") || element.tagName === "SCRIPT") continue;
     const style = getComputedStyle(element);
     const box = element.getBoundingClientRect();
     const values = properties.map((name) => style.getPropertyValue(name));
     records.push({
-      tag: element.tagName.toLowerCase() + (element.id ? "#" + element.id : "") +
+      tag: element.tagName.toLowerCase() + (element.id ? "#" + element.id : ""),
+      label: element.tagName.toLowerCase() + (element.id ? "#" + element.id : "") +
         (typeof element.className === "string" && element.className ? "." + element.className.trim().split(/\s+/).join(".") : ""),
       box: [box.x, box.y, box.width, box.height].map(Math.round).join(","),
       values,
@@ -76,6 +78,21 @@ async function capture(page, url, width) {
   return page.evaluate(snapshotPage, PROPERTIES);
 }
 
+// Runs in the page before its scripts.
+function fixRandom() {
+  Math.random = () => 0;
+}
+
+// Old tags that templates replace: <font> by a styled <span>, a <div>
+// holding an image and caption by <figure>.
+const REPLACED_TAGS = { font: "span", div: "figure" };
+
+function sameElement(oldTag, newTag) {
+  const [oldName] = oldTag.split("#");
+  const [newName] = newTag.split("#");
+  return oldTag === newTag || (REPLACED_TAGS[oldName] === newName && oldTag.slice(oldName.length) === newTag.slice(newName.length));
+}
+
 function compareRecords(oldRecords, newRecords) {
   const diffs = [];
   if (oldRecords.length !== newRecords.length) {
@@ -85,13 +102,13 @@ function compareRecords(oldRecords, newRecords) {
   for (let i = 0; i < n && diffs.length < 8; i++) {
     const a = oldRecords[i];
     const b = newRecords[i];
-    if (a.tag !== b.tag) {
-      diffs.push(`#${i} element ${a.tag} -> ${b.tag}`);
+    if (!sameElement(a.tag, b.tag)) {
+      diffs.push(`#${i} element ${a.label} -> ${b.label}`);
       break;
     }
-    if (a.box !== b.box) diffs.push(`#${i} ${a.tag} box ${a.box} -> ${b.box}`);
+    if (a.box !== b.box) diffs.push(`#${i} ${b.label} box ${a.box} -> ${b.box}`);
     for (let p = 0; p < PROPERTIES.length; p++) {
-      if (a.values[p] !== b.values[p]) diffs.push(`#${i} ${a.tag} ${PROPERTIES[p]}: ${a.values[p]} -> ${b.values[p]}`);
+      if (a.values[p] !== b.values[p]) diffs.push(`#${i} ${b.label} ${PROPERTIES[p]}: ${a.values[p]} -> ${b.values[p]}`);
     }
   }
   return diffs;
@@ -99,7 +116,7 @@ function compareRecords(oldRecords, newRecords) {
 
 function htmlUrls(filter) {
   return readFileSync("tests/urls.txt", "utf8").split("\n")
-    .filter((url) => url.endsWith(".html") && !SKIP_TEXT.includes(url) && url.includes(filter || ""));
+    .filter((url) => url.endsWith(".html") && url.includes(filter || ""));
 }
 
 async function main() {
@@ -111,6 +128,9 @@ async function main() {
   const servers = [await startServer(oldDir, 8791), await startServer(newDir, 8792)];
   const browser = await chromium.launch();
   const context = await browser.newContext({ reducedMotion: "reduce" });
+  // Pages that pick content at random (the 404 couplet) pick the same item
+  // in both builds.
+  await context.addInitScript(fixRandom);
   const page = await context.newPage();
   let failures = 0;
   for (const url of htmlUrls(filter)) {

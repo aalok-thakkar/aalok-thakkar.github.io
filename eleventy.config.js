@@ -1,5 +1,10 @@
-// Eleventy configuration. Content lives in src/_data and in page bodies;
-// design lives in src/_includes and src/assets. See docs/EDITING.md.
+// Eleventy configuration. Content lives in src/_data and in page bodies
+// (Markdown); design lives in src/_includes and src/assets. See
+// docs/EDITING.md.
+
+import { load as loadYaml, JSON_SCHEMA } from "js-yaml";
+import { createMarkdown, expandTerms, loadGlossary } from "./lib/markdown.js";
+import { markdown, markdownInline } from "./lib/filters.js";
 
 // Files copied to the site unchanged, at the same path. Hand-written .html
 // pages are copied as-is until they are converted to templates.
@@ -8,16 +13,42 @@ const PASSTHROUGH_EXTENSIONS = [
   "jpg", "jpeg", "png", "webp", "gif", "svg", "ico", "woff2",
 ];
 
+// Every page keeps its old URL: src/contact/index.md -> /contact/index.html.
+function htmlPermalink(data) {
+  return `${data.page.filePathStem}.html`;
+}
+
+function htmlPermalinkFactory() {
+  return htmlPermalink;
+}
+
+function parseYaml(contents) {
+  return loadYaml(contents, { schema: JSON_SCHEMA });
+}
+
+// [[term]] in Markdown pages expands to a glossary tooltip.
+function expandGlossaryTerms(data, content) {
+  return expandTerms(content, loadGlossary());
+}
+
 export default function configure(eleventyConfig) {
   eleventyConfig.addPassthroughCopy(`src/**/*.{${PASSTHROUGH_EXTENSIONS.join(",")}}`);
   // Browser scripts; *.11ty.js files are build templates, not site files.
   eleventyConfig.addPassthroughCopy("src/**/!(*.11ty).js");
   eleventyConfig.setServerPassthroughCopyBehavior("passthrough");
+
+  eleventyConfig.addDataExtension("yaml", parseYaml);
+  eleventyConfig.addGlobalData("permalink", htmlPermalinkFactory);
+  eleventyConfig.setLibrary("md", createMarkdown());
+  eleventyConfig.addPreprocessor("glossary", "md", expandGlossaryTerms);
+
+  eleventyConfig.addFilter("markdown", markdown);
+  eleventyConfig.addFilter("markdownInline", markdownInline);
 }
 
 export const config = {
   dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
   templateFormats: ["njk", "md", "11ty.js"],
-  markdownTemplateEngine: "njk",
+  markdownTemplateEngine: false,
   htmlTemplateEngine: "njk",
 };

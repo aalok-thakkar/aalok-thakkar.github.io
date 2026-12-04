@@ -1,0 +1,5 @@
+{# Classic design: home page, course pages, Rocq & Roll, 404. #}
+{% extends "layouts/base.njk" %}
+{% set stylesheet = "/assets/css/classic.css" %}
+{% block page %}{{ content | safe }}{% endblock %}
+{% block footer %}{% include "partials/footer-classic.njk" %}{% endblock %}

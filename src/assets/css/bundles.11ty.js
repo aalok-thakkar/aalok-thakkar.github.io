@@ -20,6 +20,7 @@ const CLASSIC = [
   ["components", "components.css"],
   ["components", "publications.css"],
   ["pages", "grants.css"],
+  ["pages", "pages.css"],
 ];
 const KOLAM = [...CLASSIC, ["theme-elements", "kolam-elements.css"], ["theme", "kolam-theme.css"]];
 
