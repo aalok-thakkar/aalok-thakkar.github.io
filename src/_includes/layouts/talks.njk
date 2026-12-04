@@ -1,0 +1,13 @@
+{# Talks page: the list in talks.yaml, newest first. #}
+{% extends "layouts/kolam.njk" %}
+{% block main %}
+      <div class="entry">
+        {% for talk in talks %}
+        <p>
+          {% if talk.url %}<a href="{{ talk.url }}" target="_blank">{{ talk.title }}</a>{% else %}{{ talk.title }}{% endif %}
+          <br>
+          {{ talk.where }}, {{ talk.when }}
+        </p>
+        {% endfor %}
+      </div>
+{% endblock %}
