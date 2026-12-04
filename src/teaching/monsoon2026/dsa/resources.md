@@ -2,7 +2,6 @@
 layout: layouts/course-page.njk
 pageName: Resources
 heading: "Resources and Reading List:"
-headingFirst: true
 artwork:
   src: ./queue.webp
   alt: Aleksey Sundukov, Queue (1986)

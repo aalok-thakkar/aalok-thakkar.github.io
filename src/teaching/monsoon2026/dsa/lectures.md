@@ -2,7 +2,6 @@
 layout: layouts/course-lectures.njk
 pageName: Lectures
 heading: "Course Outline and Seminars:"
-headingFirst: true
 artwork:
   src: ./Haystacks.jpg
   alt: Claude Monet, Wheatstacks (End of Summer) (1890–91)

@@ -1,9 +1,7 @@
-{# Course home: logistics and links tables, then the page content. links is
-   optional. labelColonBold puts the colon after "Logistics" and "Links"
-   inside the bold label. #}
+{# Course home: logistics and links tables, then the page content. #}
 {% extends "layouts/course.njk" %}
 {% block course %}
-        <p>{% if labelColonBold %}<span class="bold-text">Logistics:</span>{% else %}<span class="bold-text">Logistics</span>:{% endif %}<br></p>
+        <p><span class="bold-text">Logistics</span>:<br></p>
         <table>
           <tbody>
           {% for row in logistics %}
@@ -14,8 +12,7 @@
           {% endfor %}
           </tbody>
         </table>
-        {%- if links %}
-        <p>{% if labelColonBold %}<span class="bold-text">Links:</span>{% else %}<span class="bold-text">Links</span>:{% endif %}<br></p>
+        <p><span class="bold-text">Links</span>:<br></p>
         <table>
           <tbody>
           {% for link in links %}
@@ -25,6 +22,5 @@
           {% endfor %}
           </tbody>
         </table>
-        {%- endif %}
 {{ content | safe }}
 {% endblock %}

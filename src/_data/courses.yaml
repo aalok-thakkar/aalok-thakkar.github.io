@@ -8,14 +8,14 @@ all:
   - code: FC-0306
     title: Quantitative Reasoning and Mathematical Thinking
     offerings:
-      - { term: Summer 2025, url: /teaching/summer2025/qrmt/index.html }
-      - { term: Summer 2026, url: /teaching/summer2026/qrmt/index.html }
+      - { term: Summer 2025 }
+      - { term: Summer 2026 }
   - code: CS-1102
     title: Introduction to Computer Science
     offerings:
-      - { term: Spring 2025, url: /teaching/spring2025/ics/index.html }
-      - { term: Summer 2025, url: /teaching/summer2025/ics/index.html }
-      - { term: Monsoon 2025, url: /teaching/monsoon2025/ics/index.html }
+      - { term: Spring 2025 }
+      - { term: Summer 2025 }
+      - { term: Monsoon 2025 }
   - code: CS-2212-1
     title: Data Structures and Algorithms
     offerings:
@@ -23,7 +23,7 @@ all:
   - code: CS-3330
     title: Theory of Computation
     offerings:
-      - { term: Spring 2026, url: /teaching/spring2026/toc/index.html }
+      - { term: Spring 2026 }
   - code: CS-3610
     title: Information Security
     offerings:
@@ -35,8 +35,8 @@ all:
   - code: CS-5310
     title: Symbolic Logic and Applications
     offerings:
-      - { term: Monsoon 2024, url: /teaching/monsoon2024/slaps/index.html }
-      - { term: Monsoon 2025, url: /teaching/monsoon2025/slaps/index.html }
+      - { term: Monsoon 2024 }
+      - { term: Monsoon 2025 }
   - code: CS-6101
     title: Computer Science Research Methods and Seminars
     offerings:

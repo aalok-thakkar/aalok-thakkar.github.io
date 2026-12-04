@@ -1,8 +1,6 @@
-{# Schedule table: schedule.columns (header labels, or {label, class}),
-   schedule.groups[] with label and rows (lists of Markdown cells, one per
-   column except the group column). With schedule.groupColumn, the group
-   label fills that column, spanning its rows; without it, the label is a
-   heading row across the table. #}
+{# Schedule table: schedule.columns (header labels, or {label, class}) and
+   schedule.groups[], each a heading row (label) followed by its rows
+   (lists of Markdown cells, one per column). #}
 <table class="cage">
   <tbody>
   <tr>
@@ -11,16 +9,14 @@
     {% endfor %}
   </tr>
   {% for group in schedule.groups %}
-  {%- if schedule.groupColumn is not defined and group.label %}
+  {%- if group.label %}
   <tr>
     <th scope="rowgroup" colspan="{{ schedule.columns | length }}" class="group-heading">{{ group.label | markdownInline | safe }}</th>
   </tr>
   {%- endif %}
   {% for row in group.rows %}
-  {% set firstRow = loop.first %}
   <tr>
     {% for cell in row %}
-    {% if firstRow and loop.index0 == schedule.groupColumn %}<td rowspan="{{ group.rows | length }}">{{ group.label }}</td>{% endif %}
     <td>{{ cell | markdownInline | safe }}</td>
     {% endfor %}
   </tr>

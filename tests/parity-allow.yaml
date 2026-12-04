@@ -2,3 +2,6 @@
 - url: /grants/index.html
   kind: text
   reason: The "Last updated" date is rendered at build time; the old page showed an ellipsis until the script filled it in.
+- url: /teaching/index.html
+  kind: links
+  reason: Course offerings before 2026-27 were removed from the site (December 2026); their terms are listed without links.
