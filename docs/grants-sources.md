@@ -1,6 +1,6 @@
 # Grant sources to check monthly
 
-Funders whose calls page is worth opening once a month when updating `grants.json`. Add new dates you find; keep past dates and existing entries as they are. Sites marked * block automated checks or have certificate errors, so open them in a browser.
+Funders whose calls page is worth opening once a month when updating `src/_data/grants.json`. Add new dates you find; keep past dates and existing entries as they are. Sites marked * block automated checks or have certificate errors, so open them in a browser.
 
 
 ## India: science agencies
