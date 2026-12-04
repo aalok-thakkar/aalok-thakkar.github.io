@@ -1,10 +1,15 @@
 {# Course subpage: a centred heading, the page content, and a link back to
-   the course home. #}
+   the course home. headingFirst puts the heading above the artwork;
+   underlineBackLink underlines the back link. #}
 {% extends "layouts/course.njk" %}
+{% block artwork %}{% if headingFirst %}<div class="page-heading"><h3>{{ heading }}</h3></div>
+        {% endif %}{{ super() }}{% endblock %}
 {% block course %}
+        {%- if not headingFirst %}
         <div class="page-heading"><h3>{{ heading }}</h3></div>
+        {%- endif %}
         {% block body %}{{ content | safe }}{% endblock %}
 {% endblock %}
 {% block after %}
-      <p class="back-link">back to <a href="./index.html">course</a></p>
+      <p class="back-link">back to <a href="./index.html">{% if underlineBackLink %}<u>course</u>{% else %}course{% endif %}</a></p>
 {% endblock %}

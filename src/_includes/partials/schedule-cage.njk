@@ -1,14 +1,21 @@
-{# Schedule table: schedule.columns (header labels), schedule.groups[] with
-   label and rows (lists of Markdown cells, one per column except the group
-   column). The group label fills schedule.groupColumn, spanning its rows. #}
+{# Schedule table: schedule.columns (header labels, or {label, class}),
+   schedule.groups[] with label and rows (lists of Markdown cells, one per
+   column except the group column). With schedule.groupColumn, the group
+   label fills that column, spanning its rows; without it, the label is a
+   heading row across the table. #}
 <table class="cage">
   <tbody>
   <tr>
     {% for column in schedule.columns %}
-    <th scope="col">{{ column }}</th>
+    <th scope="col"{% if column.class %} class="{{ column.class }}"{% endif %}>{{ column.label or column }}</th>
     {% endfor %}
   </tr>
   {% for group in schedule.groups %}
+  {%- if schedule.groupColumn is not defined and group.label %}
+  <tr>
+    <th scope="rowgroup" colspan="{{ schedule.columns | length }}" class="group-heading">{{ group.label | markdownInline | safe }}</th>
+  </tr>
+  {%- endif %}
   {% for row in group.rows %}
   {% set firstRow = loop.first %}
   <tr>

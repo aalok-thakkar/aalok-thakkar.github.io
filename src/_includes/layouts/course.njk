@@ -1,14 +1,18 @@
 {# Course pages (classic design). The directory data file gives course
-   (title, term); a page sets pageName (e.g. "Lectures") unless it is the
-   course home, and optionally artwork (src, alt, caption, width).
+   (title, term) and, for a past offering, archived: true (a note pointing
+   to the teaching page); a page sets pageName (e.g. "Lectures") unless it
+   is the course home, and optionally artwork (src, alt, caption, width).
    pageTitle replaces the whole <title> where it does not follow the pattern. #}
 {% extends "layouts/classic.njk" %}
 {% set title = pageTitle or ("Aalok Thakkar: " + course.title + " (" + course.term + ")" + ((": " + pageName) if pageName else "")) %}
 {% block page %}
     <div id="content" class="single-wide">
       <h1>{{ course.title }}</h1>
+      {%- if archived %}
+      <p class="archive-note">This course was taught in {{ course.term }}. For the latest <br> iteration of the course, please see the <u><a href="/teaching/index.html">teaching page</a></u>.</p>
+      {%- endif %}
       <div class="entry">
-        {% if artwork %}{% include "partials/course-artwork.njk" %}{% endif %}
+        {% block artwork %}{% if artwork %}{% include "partials/course-artwork.njk" %}{% endif %}{% endblock %}
         {% block course %}{{ content | safe }}{% endblock %}
       </div>
       {% block after %}{% endblock %}

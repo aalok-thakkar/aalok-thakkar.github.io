@@ -55,3 +55,7 @@
 .schedule-intro { padding-bottom: 1lh; }
 .cage .col-date { width: 60px; }
 .overline { text-decoration: overline; }
+.cage .col-seminar { width: 40px; }
+.cage .col-when { width: 72px; white-space: nowrap; }
+.cage .col-reading { width: 150px; }
+.cage .group-heading { text-align: center; }
