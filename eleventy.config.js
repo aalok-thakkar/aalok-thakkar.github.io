@@ -4,7 +4,7 @@
 
 import { load as loadYaml, JSON_SCHEMA } from "js-yaml";
 import { createMarkdown, expandTerms, loadGlossary } from "./lib/markdown.js";
-import { coauthors, longDate, markdown, markdownInline, newsByYear } from "./lib/filters.js";
+import { canonicalUrl, coauthors, imageDimensions, longDate, markdown, markdownInline, newsByYear, personJsonLd } from "./lib/filters.js";
 
 // Files copied to the site unchanged, at the same path. Pages are built
 // from templates only, so .html is not copied.
@@ -53,6 +53,9 @@ export default function configure(eleventyConfig) {
   eleventyConfig.addFilter("coauthors", coauthors);
   eleventyConfig.addFilter("longDate", longDate);
   eleventyConfig.addFilter("newsByYear", newsByYear);
+  eleventyConfig.addFilter("canonicalUrl", canonicalUrl);
+  eleventyConfig.addFilter("personJsonLd", personJsonLd);
+  eleventyConfig.addFilter("imageDimensions", imageDimensions);
 }
 
 export const config = {

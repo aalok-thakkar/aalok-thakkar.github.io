@@ -1,14 +1,15 @@
 {# Home page: name, photo and email on the left; intro and news on the right. #}
 {% extends "layouts/classic.njk" %}
 {% block page %}
-  <div id="content">
+  <main id="content">
     <h1 class="main-title">
       {{ site.author }}<br>
       <span class="main-title-native" lang="gu">({{ nativeName }})</span>
     </h1>
 
     <div class="left">
-      <img src="{{ photo.src }}" alt="{{ photo.alt }}">
+      {% set size = photo.src | imageDimensions(page.inputPath) %}
+      <img src="{{ photo.src }}" alt="{{ photo.alt }}" width="{{ size.width }}" height="{{ size.height }}">
       <p class="home-email">{{ site.email | replace("@", " @ ") }}</p>
     </div>
 
@@ -16,5 +17,5 @@
       <div class="home-intro">{{ intro | markdownInline | safe }}</div>
       {% include "partials/news-list.njk" %}
     </div>
-  </div>
+  </main>
 {% endblock %}

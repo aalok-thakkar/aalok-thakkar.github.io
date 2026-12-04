@@ -2,8 +2,8 @@
    unless the page sets heading. #}
 {% extends "layouts/classic.njk" %}
 {% block page %}
-    <div id="content"{% if contentClass %} class="{{ contentClass }}"{% endif %}>
+    <main id="content"{% if contentClass %} class="{{ contentClass }}"{% endif %}>
       <h1>{% if heading %}{{ heading }}{% else %}Aalok Thakkar: <strong>{{ section }}</strong>{% endif %}</h1>
       {% block main %}{{ content | safe }}{% endblock %}
-    </div>
+    </main>
 {% endblock %}

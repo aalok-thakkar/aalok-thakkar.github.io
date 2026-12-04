@@ -1,5 +1,6 @@
 ---
 layout: layouts/contact.njk
+description: "Contact details, CV, bio, photos and profiles of Aalok Thakkar."
 title: "Aalok Thakkar: Contact & Bio"
 section: Contact & Bio
 accent: charcoal

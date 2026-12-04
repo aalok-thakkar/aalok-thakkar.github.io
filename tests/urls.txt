@@ -1,4 +1,5 @@
 /404.html
+/apple-touch-icon.png
 /books-and-references/Bhargava2016.pdf
 /books-and-references/IPaMV.pdf
 /contact/aalok_thakkar.png
@@ -8,6 +9,7 @@
 /contact/headshot.jpg
 /contact/headshot.png
 /contact/index.html
+/favicon.svg
 /grants/grants.json
 /grants/index.html
 /index.html
@@ -50,8 +52,10 @@
 /publications/publications/workshop/WST2018/WST2018.bib
 /publications/publications/workshop/WST2018/wst2018.pdf
 /research/index.html
+/robots.txt
 /rocq-roll.html
 /rocq-roll.pdf
+/sitemap.xml
 /software/index.html
 /talks/index.html
 /talks/slides/AI-Snake-Oil-2026.pdf
@@ -94,6 +98,7 @@
 /webpage_files/artwork/hussain.jpg
 /webpage_files/artwork/jamini.jpg
 /webpage_files/artwork/jamini.png
+/webpage_files/artwork/jamini.webp
 /webpage_files/artwork/ninth-symphony.jpg
 /webpage_files/artwork/pipe.webp
 /webpage_files/artwork/sh_raza_red.jpeg

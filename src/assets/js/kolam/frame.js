@@ -144,7 +144,9 @@ function setupFrame() {
   const text = document.createElement("span");
   text.className = "kolam-text";
   text.append(...title.childNodes);
-  const svg = svgElement("svg", { "aria-label": "A kolam around the title. Clicking between two dots opens or closes a gate." });
+  // Decorative, and inside the h1: hidden from assistive technology so the
+  // heading reads as its text alone.
+  const svg = svgElement("svg", { "aria-hidden": "true" });
   title.append(svg, text);
   title.classList.add("kolam-title");
   svg.addEventListener("mousemove", onFrameMove);

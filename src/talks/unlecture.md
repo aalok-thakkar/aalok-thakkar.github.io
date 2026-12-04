@@ -1,5 +1,6 @@
 ---
 layout: layouts/embed.njk
+description: "unLecture: an interactive GeoGebra applet."
 title: "Aalok Thakkar: unLecture"
 section: unLecture
 contentClass: single-wide unlecture

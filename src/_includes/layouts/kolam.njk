@@ -4,10 +4,10 @@
 {% extends "layouts/base.njk" %}
 {% set stylesheet = "/assets/css/kolam.css" %}
 {% block page %}
-    <div id="content"{% if contentClass %} class="{{ contentClass }}"{% endif %}>
+    <main id="content"{% if contentClass %} class="{{ contentClass }}"{% endif %}>
       <h1>Aalok Thakkar: <strong>{{ section }}</strong></h1>
       {% block main %}{{ content | safe }}{% endblock %}
-    </div>
+    </main>
 {% endblock %}
 {% block footer %}{% include "partials/footer-kolam.njk" %}{% endblock %}
 {% block scripts %}<script type="module" src="/assets/js/kolam/frame.js"></script>{% endblock %}

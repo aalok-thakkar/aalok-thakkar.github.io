@@ -1,5 +1,6 @@
 ---
 layout: layouts/course-page.njk
+description: "Textbooks and reading list for Data Structures and Algorithms, Monsoon 2026."
 pageName: Resources
 heading: "Resources and Reading List:"
 artwork:

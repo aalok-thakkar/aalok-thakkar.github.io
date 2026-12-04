@@ -1,4 +1,5 @@
+{% set size = artwork.src | imageDimensions(page.inputPath, artwork.width) -%}
 <figure class="artwork">
-  <img src="{{ artwork.src }}" alt="{{ artwork.alt }}"{% if artwork.width %} width="{{ artwork.width }}"{% endif %} class="center">
+  <img src="{{ artwork.src }}" alt="{{ artwork.alt }}" width="{{ size.width }}" height="{{ size.height }}" class="center">
   <figcaption><span>{{ artwork.caption | markdownInline | safe }}</span></figcaption>
 </figure>

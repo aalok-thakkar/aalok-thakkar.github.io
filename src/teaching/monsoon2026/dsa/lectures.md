@@ -1,5 +1,6 @@
 ---
 layout: layouts/course-lectures.njk
+description: "Tentative outline of classes, seminars and reading for Data Structures and Algorithms, Monsoon 2026."
 pageName: Lectures
 heading: "Course Outline and Seminars:"
 artwork:

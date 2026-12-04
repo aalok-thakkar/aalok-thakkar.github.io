@@ -1,5 +1,6 @@
 ---
 layout: layouts/grants.njk
+description: "A public list of grants, fellowships and awards for graduate students, postdocs and faculty, and of opportunities for undergraduates, with deadlines."
 title: "Aalok Thakkar: Grants and Opportunities"
 section: Grants and Opportunities
 accent: brown

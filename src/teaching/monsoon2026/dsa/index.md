@@ -1,5 +1,6 @@
 ---
 layout: layouts/course-home.njk
+description: "Data Structures and Algorithms (CS-2212-1), Monsoon 2026: course logistics, teaching staff and links."
 artwork:
   src: ./AlmondBlossoms.jpg
   alt: Vincent van Gogh, Almond Blossoms (1890)

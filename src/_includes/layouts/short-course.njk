@@ -3,7 +3,8 @@
 {% extends "layouts/page.njk" %}
 {% block main %}
       <figure class="artwork">
-        <img src="{{ artwork.src }}" alt="{{ artwork.alt }}" class="section-artwork">
+        {% set size = artwork.src | imageDimensions(page.inputPath) %}
+        <picture>{% if artwork.webp %}<source type="image/webp" srcset="{{ artwork.webp }}">{% endif %}<img src="{{ artwork.src }}" alt="{{ artwork.alt }}" width="{{ size.width }}" height="{{ size.height }}" class="section-artwork"></picture>
         <figcaption><span>{{ artwork.caption | markdownInline | safe }}</span></figcaption>
       </figure>
 

@@ -1,10 +1,13 @@
 ---
 layout: layouts/short-course.njk
+description: "Rocq & Roll: an introduction to interactive theorem proving in Rocq at the FP Launchpad PL Winter School 2026, IIT Madras, 7–11 December 2026."
 title: "Aalok Thakkar: Rocq & Roll"
 heading: Rocq & Roll
 contentClass: single-wide
 artwork:
   src: /webpage_files/artwork/jamini.png
+  # Smaller copy for browsers that read WebP; src stays the fallback.
+  webp: /webpage_files/artwork/jamini.webp
   alt: Jamini Roy, Krishna and Balaram (1963)
   caption: Jamini Roy, *Krishna and Balaram* (1963)
 notes:
