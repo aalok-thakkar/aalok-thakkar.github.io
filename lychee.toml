@@ -21,6 +21,13 @@ exclude = [
   "^https://doi\\.org/10\\.(1145|14778)/",
   "^https://www\\.ashoka\\.edu\\.in/",
   "^https://indianexpress\\.com/",
+  # Also refuse automated requests (403, 202 or 410), though they load in a browser.
+  "^https://dblp\\.org/",
+  "^https://scholar\\.google\\.com/",
+  "^https://www\\.adobe\\.com/",
+  "^https://doi\\.org/10\\.1080/",
+  "^https://lsv\\.ens-paris-saclay\\.fr/",
+  "^https://www\\.geogebra\\.org/",
 ]
 
 # Be generous with timeouts and retries for academic hosts.
