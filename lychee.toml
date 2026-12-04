@@ -15,6 +15,12 @@ exclude = [
   "^https://(x|twitter)\\.com/",
   # LinkedIn does the same
   "^https://www\\.linkedin\\.com/",
+  # ACM Digital Library (and the DOIs that resolve to it), Ashoka University
+  # and Indian Express answer automated requests with 403 or an error.
+  "^https://dl\\.acm\\.org/",
+  "^https://doi\\.org/10\\.(1145|14778)/",
+  "^https://www\\.ashoka\\.edu\\.in/",
+  "^https://indianexpress\\.com/",
 ]
 
 # Be generous with timeouts and retries for academic hosts.
