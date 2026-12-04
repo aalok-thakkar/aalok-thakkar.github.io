@@ -1,0 +1,17 @@
+{
+  "name": "aalok-thakkar-site",
+  "private": true,
+  "type": "module",
+  "description": "Source of aalok-thakkar.github.io, built with Eleventy.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve --port 8765",
+    "check": "node scripts/check-urls.mjs && python3 scripts/lint.py _site"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

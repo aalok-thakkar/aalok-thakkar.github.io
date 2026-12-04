@@ -8,9 +8,12 @@ on bare-host links, mismatched/duplicate tags, unknown tags, hand-rolled
 broken footers, missing <meta charset>/<meta viewport>, and stale references
 to deleted directories.
 
+Runs on the built site, so root-relative links resolve against it.
+
 Usage:
-    python3 lint.py                   # run from the repo root
-    python3 lint.py path/to/file.html # check specific file(s)
+    python3 scripts/lint.py              # lint _site (run `npm run build` first)
+    python3 scripts/lint.py _site        # lint a site directory
+    python3 scripts/lint.py _site/x.html # check specific file(s) under _site
 
 Exit code is the number of issues found (capped at 255).
 """
@@ -23,7 +26,8 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 
-REPO_ROOT = Path(__file__).resolve().parent
+# The site root; root-relative links resolve against it. Set in main().
+REPO_ROOT = Path(__file__).resolve().parent.parent / "_site"
 
 # Tags treated as the canonical bold/italic markers. <bf> is a common typo.
 KNOWN_INLINE_TAGS = {"b", "strong", "i", "em", "u", "br", "span", "font", "sup", "sub", "a", "img"}
@@ -214,7 +218,11 @@ def lint_file(path: Path) -> list[Issue]:
 
 
 def main(argv: list[str]) -> int:
+    global REPO_ROOT
     targets = [Path(a).resolve() for a in argv[1:]]
+    if len(targets) == 1 and targets[0].is_dir():
+        REPO_ROOT = targets[0]
+        targets = []
     files = iter_html_files(targets)
     if not files:
         print("no html files found", file=sys.stderr)
