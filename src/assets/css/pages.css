@@ -39,3 +39,7 @@
 
 /* Research */
 .area-title { text-align: center; }
+
+/* Teaching */
+.list-heading { margin-bottom: 0; }
+.tight-list { margin: 0; padding-top: 0; }

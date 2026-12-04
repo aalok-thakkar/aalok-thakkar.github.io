@@ -1,0 +1,20 @@
+{# Teaching page: this term's courses and every course, from courses.yaml. #}
+{% extends "layouts/kolam.njk" %}
+{% block main %}
+      <h3 class="list-heading">{{ courses.current.term }}</h3>
+      <ul class="compact tight-list">
+        {% for item in courses.current.items %}
+        <li>{{ item | markdownInline | safe }}</li>
+        {% endfor %}
+      </ul>
+
+      <h3 class="list-heading">All Courses</h3>
+      <ul class="compact tight-list">
+        {% for course in courses.all %}
+        <li>
+          {{ course.code }}: {{ course.title }}{% if course.institution %}, {{ course.institution }}{% endif %}
+          ({% for offering in course.offerings %}{% if offering.url %}<a href="{{ offering.url }}">{{ offering.term }}</a>{% else %}{{ offering.term }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %})
+        </li>
+        {% endfor %}
+      </ul>
+{% endblock %}
