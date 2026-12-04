@@ -5,3 +5,6 @@
 - url: /teaching/index.html
   kind: links
   reason: Course offerings before 2026-27 were removed from the site (December 2026); their terms are listed without links.
+- url: /contact/index.html
+  kind: text
+  reason: The link "here" in the bio became "on the research page", for descriptive link text (Lighthouse link-text audit).

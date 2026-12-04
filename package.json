@@ -13,6 +13,7 @@
     "check": "npm run lint:js && node scripts/check-content.mjs && node scripts/check-urls.mjs && node scripts/validate-html.mjs && python3 scripts/lint.py _site",
     "parity": "node scripts/parity.mjs tmp/baseline _site",
     "parity:style": "node scripts/style-parity.mjs tmp/baseline _site",
+    "lighthouse": "node scripts/lighthouse.mjs",
     "baseline": "rm -rf tmp/baseline && mkdir -p tmp/baseline && git archive static-final | tar -x -C tmp/baseline"
   },
   "devDependencies": {
@@ -25,6 +26,7 @@
     "html-validate": "11.25.0",
     "image-size": "2.3.0",
     "js-yaml": "5.5.0",
+    "lighthouse": "13.7.0",
     "lightningcss": "1.33.0",
     "markdown-it": "15.0.3",
     "pixelmatch": "8.0.0",
