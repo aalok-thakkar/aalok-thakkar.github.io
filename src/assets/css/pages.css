@@ -21,10 +21,6 @@
 }
 .report-button:hover { background: var(--accent-soft); }
 
-/* Embedded frame (unLecture) */
-#content.unlecture { max-width: none; padding: 0 16px; }
-.unlecture iframe { width: 100%; max-width: 1512px; height: 865px; border: 0; display: block; margin: 0 auto; }
-
 /* Short course (Rocq & Roll) */
 .artwork { text-align: center; margin: 0; }
 .artwork figcaption span { font-size: small; }

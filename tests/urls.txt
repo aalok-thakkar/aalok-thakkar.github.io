@@ -76,7 +76,6 @@
 /talks/slides/Thesis-Proposal-2022.pdf
 /talks/slides/unLecture-2026.pdf
 /talks/unLecture.pdf
-/talks/unlecture.html
 /teaching/index.html
 /teaching/monsoon2026/dsa/AlmondBlossoms.jpg
 /teaching/monsoon2026/dsa/Haystacks.jpg
