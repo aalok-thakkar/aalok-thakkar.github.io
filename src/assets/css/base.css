@@ -36,6 +36,10 @@ body {
   align-items: start;
 }
 
+/* A wide table or long word inside a column must not widen the column past
+   the screen; the table scrolls in its own box instead. */
+#content > * { min-width: 0; }
+
 #content.single {
   grid-template-columns: 1fr;
   max-width: var(--w-content);

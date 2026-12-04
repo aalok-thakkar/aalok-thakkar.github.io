@@ -183,6 +183,19 @@ details.news-archive > summary:hover { color: var(--text); }
   .news-item { padding-left: 3em; }
   .news-month { width: 2.4em; font-size: 0.8em; }
 
-  /* Tooltips on touch: tap to reveal */
-  .tooltip .tooltiptext { width: min(260px, 80vw); }
+  /* Tooltips on narrow screens: a box fixed above the bottom edge, so a term
+     near the edge of the screen cannot push its tooltip off it. */
+  .tooltip .tooltiptext {
+    position: fixed;
+    left: var(--sp-4);
+    right: var(--sp-4);
+    bottom: var(--sp-4);
+    width: auto;
+    max-width: none;
+    transform: translateY(4px);
+  }
+  .tooltip .tooltiptext::after { display: none; }
+  .tooltip:hover .tooltiptext,
+  .tooltip:focus-visible .tooltiptext,
+  .tooltip:focus-within .tooltiptext { transform: translateY(0); }
 }

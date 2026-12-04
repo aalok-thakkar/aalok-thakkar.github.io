@@ -65,7 +65,7 @@ A later layer wins over an earlier one whatever the selector, so a kolam overrid
 
 - `assets/js/home/board.js`: the home page board (layouts, boxes, colours of loops by box, hover, news placement).
 
-Pages work without JavaScript apart from the grants lists, the kolam frame and the home board (without it the boxes are not placed); the footer is plain HTML.
+Pages work without JavaScript apart from the grants lists, the kolam frame, the 404 quotes and the home board. The home page adds a `js` class to `<html>` with a one-line inline script; without it, `home.css` shows the boxes as a plain grid with the news below. The footer is plain HTML.
 
 ## Templates and Markdown
 

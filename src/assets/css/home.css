@@ -49,6 +49,14 @@ a:hover, a:focus-visible { color: var(--vermilion); background-size: 100% 2px; }
 .grants strong, .contact strong { font-weight: 600; }
 #grants-date { font-size: calc(var(--u) * 0.2); color: var(--muted); }
 
+/* Without JavaScript (no "js" class on html) nothing places the boxes, so
+   they sit in a plain grid with no kolam and the news below. */
+:root:not(.js) .field { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; --u: 60px; }
+:root:not(.js) .box { position: static; min-height: 120px; }
+:root:not(.js) .name, :root:not(.js) .intro { grid-column: 1 / -1; }
+:root:not(.js) .link { aspect-ratio: 1; width: 160px; min-height: 0; justify-self: center; }
+:root:not(.js) .news, :root:not(.js) #kolam-c { display: none; }
+
 /* below the field: the news when the layout has no news box */
 .below { max-width: 820px; margin: 0 auto; padding: 40px 24px 0; }
 .below:empty { display: none; }

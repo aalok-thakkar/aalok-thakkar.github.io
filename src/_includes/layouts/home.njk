@@ -1,10 +1,13 @@
 {# Home page: boxes on a pulli grid (name, intro, contact, grants, links to
    research, publications and teaching, and the news on wide screens) with a
    kolam drawn between them by /assets/js/home/board.js. The script sizes and
-   places the boxes and moves the news into its box when the layout has one. #}
+   places the boxes and moves the news into its box when the layout has one.
+   Without JavaScript the html element has no "js" class and home.css shows
+   the boxes as a plain grid. #}
 {% extends "layouts/base.njk" %}
 {% set stylesheet = "/assets/css/home.css" %}
 {% block page %}
+  <script>document.documentElement.classList.add("js");</script>
   <main id="content">
     <div class="hero">
       <div class="field">
