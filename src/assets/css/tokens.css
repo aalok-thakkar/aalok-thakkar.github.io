@@ -1,0 +1,82 @@
+/* Font faces, design tokens (light and dark), reduced motion. */
+@font-face {
+  font-family: 'Clark';
+  src: url('./fonts/Clack-Regular_otf.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== Design tokens ===== */
+:root {
+  /* Typography */
+  --font-display: 'Clark', 'Work Sans', system-ui, sans-serif;
+  --font-body: 'Work Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --fs-base: 17px;
+
+  /* Colors (light) */
+  --bg: #fbfbf9;
+  --bg-elev: #ffffff;
+  --text: #1a1a1c;
+  --text-muted: #6e6e74;
+  --text-faint: #b3b3b8;
+  --border: #ebeae5;
+  --accent: #141c2e;
+  --accent-soft: rgba(20, 28, 46, 0.10);
+  --accent-tint: rgba(20, 28, 46, 0.035);
+  --accent-hover: #2a3654;
+
+  /* Audience colours (used by /grants/) */
+  --aud-students: #2a5cb8;
+  --aud-postdocs: #c97b3b;
+  --aud-faculty:  #3f8a55;
+  --aud-school:   #8a4fb0;
+
+  /* Spacing scale */
+  --sp-1: 4px;   --sp-2: 8px;   --sp-3: 12px;  --sp-4: 16px;
+  --sp-6: 24px;  --sp-8: 32px;  --sp-12: 48px; --sp-16: 64px;
+
+  /* Layout */
+  --w-content: 720px;
+  --w-wide: 1100px;
+
+  /* Visual */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.14);
+
+  /* Motion */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --t-fast: 150ms var(--ease);
+  --t-norm: 240ms var(--ease);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #070a14;
+    --bg-elev: #0d111d;
+    --text: #e4e8f0;
+    --text-muted: #979dab;
+    --text-faint: #454b5a;
+    --border: #191e2c;
+    --accent: #acbadb;
+    --accent-soft: rgba(172, 186, 219, 0.14);
+    --accent-tint: rgba(172, 186, 219, 0.05);
+    --accent-hover: #d2dae9;
+    --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.5);
+
+    /* Audience colours (dark) */
+    --aud-students: #8db1ff;
+    --aud-postdocs: #e8a06a;
+    --aud-faculty:  #76c08e;
+    --aud-school:   #c493e3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

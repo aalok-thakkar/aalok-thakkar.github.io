@@ -6,17 +6,18 @@
 const PASSTHROUGH_EXTENSIONS = [
   "html", "pdf", "key", "bib", "txt", "json",
   "jpg", "jpeg", "png", "webp", "gif", "svg", "ico", "woff2",
-  "css", "js",
 ];
 
 export default function configure(eleventyConfig) {
   eleventyConfig.addPassthroughCopy(`src/**/*.{${PASSTHROUGH_EXTENSIONS.join(",")}}`);
+  // Browser scripts; *.11ty.js files are build templates, not site files.
+  eleventyConfig.addPassthroughCopy("src/**/!(*.11ty).js");
   eleventyConfig.setServerPassthroughCopyBehavior("passthrough");
 }
 
 export const config = {
   dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
-  templateFormats: ["njk", "md"],
+  templateFormats: ["njk", "md", "11ty.js"],
   markdownTemplateEngine: "njk",
   htmlTemplateEngine: "njk",
 };
