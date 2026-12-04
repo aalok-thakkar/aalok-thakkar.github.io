@@ -4,7 +4,7 @@
 
 import { load as loadYaml, JSON_SCHEMA } from "js-yaml";
 import { createMarkdown, expandTerms, loadGlossary } from "./lib/markdown.js";
-import { markdown, markdownInline } from "./lib/filters.js";
+import { coauthors, markdown, markdownInline } from "./lib/filters.js";
 
 // Files copied to the site unchanged, at the same path. Hand-written .html
 // pages are copied as-is until they are converted to templates.
@@ -44,6 +44,7 @@ export default function configure(eleventyConfig) {
 
   eleventyConfig.addFilter("markdown", markdown);
   eleventyConfig.addFilter("markdownInline", markdownInline);
+  eleventyConfig.addFilter("coauthors", coauthors);
 }
 
 export const config = {

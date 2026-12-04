@@ -84,8 +84,9 @@ function fixRandom() {
 }
 
 // Old tags that templates replace: <font> by a styled <span>, a <div>
-// holding an image and caption by <figure>.
-const REPLACED_TAGS = { font: "span", div: "figure" };
+// holding an image and caption by <figure>, a <span> holding <details> by
+// an inline <div>.
+const REPLACED_TAGS = { font: "span", div: "figure", span: "div" };
 
 function sameElement(oldTag, newTag) {
   const [oldName] = oldTag.split("#");
