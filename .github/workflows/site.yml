@@ -87,7 +87,6 @@ jobs:
             --cache
             --max-cache-age 1d
             --max-retries 2
-            --exclude-mail
             --root-dir ${{ github.workspace }}/_site
             '_site/**/*.html'
           fail: true
