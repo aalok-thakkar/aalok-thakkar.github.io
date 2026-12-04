@@ -3,22 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <title>Aalok Thakkar</title>
   <link rel="icon" href="data:,">
+  <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&display=swap">
   <style>
     :root {
-      --paper: #EFE0CC;
-      --charcoal: #383634;
-      --cobalt: #335C9B;
-      --vermilion: #D75A3D;
-      --teal: #0BA08D;
-      --tan: #CBAE7C;
-      --muted: #6f655a;
-      --rule: #d9c7ad;
-      --tab: #D75A3D;
+      --paper: #EFE0CC; --charcoal: #383634; --cobalt: #335C9B; --vermilion: #D75A3D;
+      --teal: #0BA08D; --tan: #CBAE7C; --saffron: #E0A526; --brown: #B08A55;
+      --muted: #6f655a; --rule: #d9c7ad;
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--paper); color: var(--charcoal); font: 300 17px/1.6 "Work Sans", system-ui, sans-serif; }
@@ -27,65 +21,47 @@
         transition: color 150ms, background-size 150ms; }
     a:hover, a:focus-visible { color: var(--vermilion); background-size: 100% 2px; }
 
-    .top { max-width: 1320px; margin: 0 auto; padding: 28px 16px 0; }
-    .name { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin: 0 0 18px; }
-    .name h1 { margin: 0; font-size: clamp(26px, 4vw, 40px); font-weight: 500; }
-    .name span { font-size: 18px; color: var(--muted); }
+    /* the field: a pulli grid with the boxes on it */
+    .hero { max-width: 1160px; margin: 0 auto; padding: 12px 12px 0; }
+    /* --u is the pulli spacing; text in the boxes scales with it */
+    .field { position: relative; width: 100%; container-type: inline-size; --u: calc(100cqw / var(--cols, 18)); }
+    #kolam-c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #kolam-c .strand { fill: none; stroke: var(--tan); stroke-linecap: round; stroke-linejoin: round; opacity: 0.75;
+                       transition: opacity 200ms, stroke-width 200ms; pointer-events: none; }
+    #kolam-c .strand[data-box] { stroke: var(--box-colour); opacity: 0.6; }
+    #kolam-c .strand.lit { opacity: 1; stroke-width: 0.24; }
+    #kolam-c .strand.ridden { opacity: 1; stroke-width: 0.17; }
+    #kolam-c .ball { fill: var(--muted); opacity: 0.85; pointer-events: none; }
+    #kolam-c .pulli { fill: var(--muted); opacity: 0.45; pointer-events: none; }
+    #kolam-c .marker { stroke: var(--vermilion); stroke-linecap: round; opacity: 0; pointer-events: none; transition: opacity 120ms; }
 
-    /* the kolam: one loop per tab */
-    #kolam-b { display: block; width: 100%; height: auto; touch-action: manipulation; }
-    #kolam-b .loop {
-      fill: none; stroke-linecap: round; stroke-linejoin: round; cursor: pointer;
-      opacity: 0.32; transition: opacity 200ms;
-    }
-    #kolam-b .loop.hover { opacity: 0.75; }
-    #kolam-b .loop.selected { opacity: 1; }
-    #kolam-b .pulli { fill: var(--charcoal); pointer-events: none; }
-    #loop-label {
-      position: fixed; z-index: 2; pointer-events: none;
-      padding: 2px 10px; font-size: 14px; font-weight: 500;
-      background: var(--tab-colour); color: var(--paper);
-    }
+    .box { position: absolute; padding: 0.45%; display: flex; }
+    .box[hidden] { display: none; }
+    .face { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; background: var(--paper); transition: transform 200ms; }
+    .rect .face { border: 1.5px solid var(--charcoal); padding: calc(var(--u) * 0.1) calc(var(--u) * 0.2); }
+    .box.hover .face { transform: translateY(-3px); }
+    .name h1 { margin: 0; font-size: min(calc(var(--u) * 0.68), 7cqw); font-weight: 500; line-height: 1.15; }
+    .name span { font-size: calc(var(--u) * 0.29); color: var(--muted); }
+    .intro .face { font-size: calc(var(--u) * 0.28); line-height: 1.5; }
+    .link .face { background: var(--colour); color: var(--paper); }
+    .link a { color: inherit; background: none; font-size: calc(var(--u) * 0.2); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+    .link a::after { content: ""; position: absolute; inset: 0; }
+    .diamond { pointer-events: none; }
+    .diamond .face { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); pointer-events: auto; }
+    .diamond a { font-size: calc(var(--u) * 0.17); letter-spacing: 0.05em; }
+    .circle .face { border-radius: 50%; }
+    .grants .face, .contact .face { font-size: calc(var(--u) * 0.24); line-height: 1.4; }
+    .grants strong, .contact strong { font-weight: 600; }
+    #grants-date { font-size: calc(var(--u) * 0.2); color: var(--muted); }
 
-    /* tab bar */
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 0; border-bottom: 3px solid var(--tab); }
-    .tabs button {
-      display: flex; align-items: center; gap: 8px;
-      font: 500 15px "Work Sans", sans-serif; letter-spacing: 0.04em; color: var(--charcoal);
-      background: none; border: 0; padding: 8px 14px; cursor: pointer;
-    }
-    .tabs button::before { content: ""; width: 12px; height: 12px; background: var(--tab-colour); transition: transform 200ms; }
-    .tabs button.hover::before, .tabs button:focus-visible::before { transform: rotate(45deg); }
-    .tabs button.selected { background: var(--tab-colour); color: var(--paper); }
-    .tabs button.selected::before { background: var(--paper); }
-
-    /* panel */
-    #panel { max-width: 960px; margin: 0 auto; padding: 36px 24px 24px; min-height: 50vh; }
-    #panel.loading::before { content: "Loading\2026"; color: var(--muted); }
-    #panel img { max-width: 100%; height: auto; }
-    #panel h2, #panel h3 { font-weight: 600; line-height: 1.3; }
-    #panel h2 { font-size: 22px; }
-    #panel h3 { font-size: 18px; }
-    #panel .tooltiptext { display: none; }
-    #panel .research-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 40px; }
-    #panel .section-title { text-align: left !important; color: var(--tab); }
-    #panel .pub { margin: 0 0 18px; }
-    #panel details summary { cursor: pointer; color: var(--muted); font-size: 14px; }
-    #panel pre { white-space: pre-wrap; font-size: 13px; background: rgba(56, 54, 52, 0.06); padding: 8px; }
-
-    .main { display: grid; grid-template-columns: 240px 1fr; gap: 44px; }
-    .portrait img { display: block; width: 100%; height: auto; border-bottom: 10px solid var(--teal); }
-    .portrait p { margin: 12px 0 0; text-align: center; font-size: 15px; }
-    .grants-card { margin-top: 28px; padding: 14px 16px 4px; border: 2px solid var(--charcoal); border-top: 10px solid var(--cobalt); }
-    .grants-card h4 { margin: 0 0 6px; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-    .grants-card p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; text-align: left; }
-    #grants-date { color: var(--muted); }
-    .intro { font-size: 21px; line-height: 1.55; margin: 0 0 32px; }
-    .main h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 15px !important;
-               letter-spacing: 0.14em; text-transform: uppercase; }
-    .main h2::before { content: ""; width: 14px; height: 14px; background: var(--vermilion); }
-    .main h3 { margin: 24px 0 8px; padding-bottom: 4px; font-size: 13px !important; font-weight: 500 !important;
-               letter-spacing: 0.12em; color: var(--muted); border-bottom: 1px solid var(--rule); }
+    /* below the field */
+    main { max-width: 820px; margin: 0 auto; padding: 40px 24px 0; }
+    main h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 15px; font-weight: 600;
+              letter-spacing: 0.14em; text-transform: uppercase; }
+    main h2::before { content: ""; width: 14px; height: 14px; background: var(--vermilion); }
+    main h3 { margin: 24px 0 8px; padding-bottom: 4px; font-size: 13px; font-weight: 500;
+              letter-spacing: 0.12em; color: var(--muted); border-bottom: 1px solid var(--rule); }
     .news-item { display: grid; grid-template-columns: 44px 1fr; gap: 8px; margin: 0 0 12px; font-size: 16px; }
     .news-month { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
     code { font-size: 0.9em; background: rgba(56, 54, 52, 0.08); padding: 0 4px; }
@@ -95,47 +71,41 @@
     footer li { display: flex; align-items: center; gap: 7px; font-size: 15px; }
     footer li::before { content: ""; width: 10px; height: 10px; background: var(--c); }
 
-    @media (max-width: 720px) {
-      .main { grid-template-columns: 1fr; gap: 24px; }
-      .portrait { max-width: 220px; margin: 0 auto; }
-      .tabs button { padding: 6px 10px; font-size: 14px; }
-    }
     @media (prefers-reduced-motion: reduce) {
-      #kolam-b .loop { transition: none !important; }
+      #kolam-c .strand { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="top">
-    <div class="name">
-      <h1>Aalok Thakkar</h1>
-      <span>આલોક ઠક્કર</span>
+  <div class="hero">
+    <div class="field">
+      <svg id="kolam-c" role="img" aria-label="A kolam running between the boxes of the page. Clicking between two dots opens or closes a gate."></svg>
+
+      <div class="box rect name" data-box="name" style="--colour: var(--charcoal)">
+        <div class="face"><h1>Aalok Thakkar</h1><span>આલોક ઠક્કર</span></div>
+      </div>
+      <div class="box rect intro" data-box="intro" style="--colour: var(--charcoal)">
+        <div class="face"><p>I work with <a href="https://altcarbon.com" target="_blank">Alt Carbon</a> on computational methods for the earth sciences. I am also a visitor at the <a href="https://www.iisc.ac.in/" target="_blank">Indian Institute of Science</a>, and an Assistant Professor at <a href="https://www.ashoka.edu.in/profile/aalok-thakkar/" target="_blank">Ashoka University</a>, currently on sabbatical.</p></div>
+      </div>
+      <div class="box square link research" data-box="research" style="--colour: var(--cobalt)">
+        <div class="face"><a href="https://aalok-thakkar.github.io/research/index.html">Research</a></div>
+      </div>
+      <div class="box diamond link" data-box="publications" style="--colour: var(--teal)">
+        <div class="face"><a href="https://aalok-thakkar.github.io/publications/index.html">Publications</a></div>
+      </div>
+      <div class="box circle link" data-box="teaching" style="--colour: var(--saffron)">
+        <div class="face"><a href="https://aalok-thakkar.github.io/teaching/index.html">Teaching</a></div>
+      </div>
+      <div class="box rect grants" data-box="grants" style="--colour: var(--brown)">
+        <div class="face"><strong>Grants and opportunities</strong><span>A list for students, postdocs and faculty. <a href="https://aalok-thakkar.github.io/grants/index.html">Browse</a></span><span id="grants-date"></span></div>
+      </div>
+      <div class="box rect contact" data-box="contact" style="--colour: var(--charcoal)">
+        <div class="face"><span><strong><a href="https://aalok-thakkar.github.io/contact/index.html">Get in touch</a></strong> &nbsp;aalok @ altcarbon.com</span></div>
+      </div>
     </div>
-    <svg id="kolam-b" role="img" aria-label="A kolam with one loop for each tab of the page. Clicking a loop opens its tab."></svg>
-    <nav class="tabs" role="tablist" aria-label="Sections"></nav>
   </div>
-  <div id="loop-label" hidden></div>
 
-  <section id="panel" role="tabpanel"></section>
-
-  <template id="home-template">
-    <div class="main">
-      <aside class="portrait">
-        <img src="/webpage_files/colour-image.png" alt="Aalok Thakkar">
-        <p>aalok @ altcarbon.com</p>
-        <div class="grants-card">
-          <h4>Grants and opportunities</h4>
-          <p>A public list of grants, fellowships and awards for graduate students, postdocs and faculty, with a separate list of internships, scholarships and schools for undergraduates. Updated every two weeks.</p>
-          <p><a href="https://aalok-thakkar.github.io/grants/index.html">Browse the grants</a> <span id="grants-date"></span></p>
-        </div>
-      </aside>
-
-      <div>
-        <p class="intro">
-          I work with <a href="https://altcarbon.com" target="_blank">Alt Carbon</a> on computational methods for the earth sciences.
-          I am also a visitor at the <a href="https://www.iisc.ac.in/" target="_blank">Indian Institute of Science</a>, and an Assistant Professor at <a href="https://www.ashoka.edu.in/profile/aalok-thakkar/" target="_blank">Ashoka University</a>, currently on sabbatical.
-        </p>
-
+  <main>
         <h2>News</h2>
 
         <h3>2027</h3>
@@ -177,10 +147,7 @@
         <p class="news-item"><span class="news-month">Nov</span> <span>My OCaml bindings for the <a href="https://www.hexaly.com/" target="_blank">Hexaly</a> optimizer are now on opam. Install them with <code>opam install hexaly</code>; the <a href="https://aalok-thakkar.github.io/ocaml-hexaly/" target="_blank">documentation</a> and <a href="https://github.com/aalok-thakkar/ocaml-hexaly" target="_blank">source</a> are online.</span></p>
 
         <p class="news-item"><span class="news-month">Nov</span> <span>Our article &ldquo;<a href="https://indianexpress.com/article/explained/explained-ai/ai-mathematical-proofs-lean-proof-assistant-10979584/" target="_blank">How does AI prove theorems?</a>&rdquo;, with Subhashis Banerjee, on how AI systems use Lean and reinforcement learning to find and check proofs, was published in <em>The Indian Express</em>.</span></p>
-      </div>
-    </div>
-
-  </template>
+  </main>
 
   <footer>
       <ul>
@@ -194,7 +161,7 @@
       </ul>
   </footer>
 
-<script>
+  <script>
 // Kolam geometry shared by the homepage designs: pulli on a grid, gates,
 // strand pieces and loops. Follows kolam-tikz's exact turn: ports on the
 // diagonals of a circle of radius sqrt(2)/4 around each pulli, a closed side
@@ -351,6 +318,31 @@ function loopCount(shape, open) {
   return traceLoops(buildPieces(shape, open)).length;
 }
 
+// ----- loop geometry ----------------------------------------------------------
+
+function portPoint(port) {
+  const [c, r, corner] = port.split(",");
+  return [Number(c) + 0.5 + CORNER[corner][0], Number(r) + 0.5 + CORNER[corner][1]];
+}
+
+// One closed svg path for a loop: arcs for closed sides, lines for tracks.
+function loopPath(pieces, loop) {
+  const start = portPoint(loop[0].from);
+  let d = "M" + number(start[0]) + " " + number(start[1]);
+  for (const step of loop) {
+    const piece = pieces[step.piece];
+    const forward = step.from === piece.ends[0];
+    const end = portPoint(forward ? piece.ends[1] : piece.ends[0]);
+    if (piece.kind === "arc") {
+      d += " A" + number(RADIUS) + " " + number(RADIUS) + " 0 0 " + (forward ? 1 : 0) + " ";
+    } else {
+      d += " L";
+    }
+    d += number(end[0]) + " " + number(end[1]);
+  }
+  return d + " Z";
+}
+
 // ----- svg helpers ------------------------------------------------------------
 
 function svgElement(name, attributes) {
@@ -376,346 +368,456 @@ function svgPoint(svg, event) {
   return [point.x, point.y];
 }
 
-</script>
-<script>
-// Design B: a kolam whose loops are the tabs of the page. The kolam is
-// generated with one closed loop per tab; the loops are matched to the tabs
-// from left to right. Hovering a loop or a tab lights the loop up; clicking
-// draws the loop in its colour and shows that tab's content below. Content
-// for tabs other than News is read from the live pages. Needs kolam-core.js.
+// Design C: the page's boxes sit on a pulli grid and a kolam runs through
+// the free cells around them. Loops that touch a box take its colour, and
+// hovering a box brings its loops forward. Clicking between two pulli opens
+// or closes the gate there. A ball rides the strand; opening and closing
+// gates changes the loop it is on and so where it goes. Needs kolam-core.js.
 
 "use strict";
 
-const SITE = "/";
-const TABS = [
-  { id: "home", label: "Home", colour: "#D75A3D", page: null },
-  { id: "research", label: "Research", colour: "#335C9B", page: "research/index.html" },
-  { id: "publications", label: "Publications", colour: "#0BA08D", page: "publications/index.html" },
-  { id: "teaching", label: "Teaching", colour: "#E0A526", page: "teaching/index.html" },
-  { id: "talks", label: "Talks", colour: "#383634", page: "talks/index.html" },
-  { id: "contact", label: "Contact", colour: "#B08A55", page: "contact/index.html" },
-];
-const LOOP_WIDTH = 0.3;
-const DRAW_MS = 1400;
+const SITE_C = "/";
+const STRAND_C = 0.13;
+// Layouts in box units; the kolam's pulli are FINE times closer together.
+const FINE = 2;
+// Half units are allowed: name, intro and contact are stacked one pulli apart.
+const WIDE_LAYOUT = {
+  cols: 20, rows: 9,
+  boxes: {
+    name: [1, 1, 7, 2], intro: [1, 3.5, 7, 3], contact: [1, 7, 7, 1],
+    grants: [9, 1, 10, 2],
+    research: [9, 3.5, 2, 2], publications: [12, 3.5, 4, 2], teaching: [17, 3.5, 2, 2],
+  },
+};
+const MEDIUM_LAYOUT = {
+  cols: 12, rows: 14,
+  boxes: {
+    name: [1, 1, 10, 2], intro: [1, 3.5, 10, 2], contact: [1, 6, 10, 1],
+    research: [1, 8, 2, 2], publications: [4, 8, 4, 2], teaching: [9, 8, 2, 2],
+    grants: [1, 11, 10, 2],
+  },
+};
+const NARROW_LAYOUT = {
+  cols: 7, rows: 19,
+  boxes: {
+    name: [1, 1, 5, 2], intro: [1, 3.5, 5, 4], contact: [1, 8, 5, 1],
+    publications: [1, 10, 5, 2], research: [1, 13, 2, 2], teaching: [4, 13, 2, 2],
+    grants: [1, 16, 5, 2],
+  },
+};
+// Boxes drawn as diamonds: the kolam also runs through the corners of their
+// rectangle that the diamond leaves free.
+const DIAMONDS = ["publications"];
 
-let kolamB = null;
-let resizeTimerB = null;
-const pageCache = new Map();
+// The boxes whose loops take their colour; the rest of the kolam stays tan.
+const COLOURED_BOXES = ["research", "publications", "teaching", "grants"];
 
-// ----- generating a kolam with one loop per tab ------------------------------
+// The top-left 2 x 2 block of pulli is a small closed kolam of its own, one
+// loop through all four, where the ball starts.
+const CORNER_OPEN = ["0,0,E", "0,0,S", "1,0,S"];
+const CORNER_CLOSED = ["0,1,E", "1,0,E", "1,1,E", "0,1,S", "1,1,S"];
+const BALL_SPEED = 3.4;
+const BALL_DELAY_MS = 1600;
+const TRAIL = 7;
 
-function loopsAreBalanced(loops, total) {
-  const sizes = loops.map(function size(loop) { return loop.length; });
-  return Math.min(...sizes) >= 8 && Math.max(...sizes) <= 0.4 * total;
+let board = null;
+let lastFrame = null;
+let resizeTimerC = null;
+
+// ----- the shape: the grid without the cells under the boxes -------------------
+
+function boxCells(box) {
+  const [c0, r0, w, h] = box;
+  const cells = [];
+  for (let r = r0; r < r0 + h; r++) for (let c = c0; c < c0 + w; c++) cells.push(tileKey(c, r));
+  return cells;
 }
 
-// Random gates until the kolam has exactly `count` loops, none tiny and none
-// taking most of the strand; falls back to any kolam with `count` loops.
-function kolamWithLoops(shape, count) {
+// The cells a box hides. A diamond hides only the cells whose square meets
+// it: the point of the square nearest the centre must lie inside.
+function coveredCells(id, box) {
+  if (!DIAMONDS.includes(id)) return boxCells(box);
+  const [c0, r0, w, h] = box;
+  const cx = c0 + w / 2;
+  const cy = r0 + h / 2;
+  return boxCells(box).filter(function meetsDiamond(key) {
+    const [c, r] = key.split(",").map(Number);
+    const x = Math.min(Math.max(cx, c), c + 1);
+    const y = Math.min(Math.max(cy, r), r + 1);
+    return Math.abs(x - cx) / (w / 2) + Math.abs(y - cy) / (h / 2) < 0.98;
+  });
+}
+
+// The layout on the pulli grid: every box unit becomes FINE x FINE cells.
+function fineLayout(layout) {
+  const boxes = {};
+  for (const [id, box] of Object.entries(layout.boxes)) boxes[id] = box.map(function scale(v) { return v * FINE; });
+  return { cols: layout.cols * FINE, rows: layout.rows * FINE, boxes };
+}
+
+function shapeAround(layout) {
+  const shape = rectangleShape(layout.cols, layout.rows);
+  for (const [id, box] of Object.entries(layout.boxes)) {
+    for (const cell of coveredCells(id, box)) shape.cells.delete(cell);
+  }
+  return shape;
+}
+
+// For each coloured box, the closed sides of free cells that face it.
+function sidesFacing(layout, shape) {
+  const facing = new Map();
+  for (const [id, box] of Object.entries(layout.boxes)) {
+    if (!COLOURED_BOXES.includes(id)) continue;
+    const inside = new Set(coveredCells(id, box));
+    for (const key of shape.cells) {
+      const [c, r] = key.split(",").map(Number);
+      for (const side of SIDES) {
+        if (inside.has(tileKey(c + STEP[side][0], r + STEP[side][1]))) facing.set(c + "," + r + "," + side, id);
+      }
+    }
+  }
+  return facing;
+}
+
+// Random gates whose largest loop takes at most a quarter of the strand, so
+// that colouring a box's loops does not colour the whole kolam.
+function randomGatesC(shape) {
   const gates = allGates(shape);
-  let fallback = null;
-  for (let attempt = 0; attempt < 4000; attempt++) {
-    const share = 0.45 + 0.3 * Math.random();
+  let best = null;
+  for (let attempt = 0; attempt < 200; attempt++) {
+    const share = 0.4 + 0.25 * Math.random();
     const open = new Set(gates.filter(function coin() { return Math.random() < share; }));
     const pieces = buildPieces(shape, open);
-    const loops = traceLoops(pieces);
-    if (loops.length !== count) continue;
-    if (loopsAreBalanced(loops, pieces.length)) return { open, pieces, loops };
-    if (!fallback) fallback = { open, pieces, loops };
+    const largest = Math.max(...traceLoops(pieces).map(function size(loop) { return loop.length; }));
+    if (largest <= 0.25 * pieces.length) return open;
+    if (!best || largest < best.largest) best = { open, largest };
   }
-  return fallback;
-}
-
-// ----- loop geometry -------------------------------------------------------------
-
-function portPoint(port) {
-  const [c, r, corner] = port.split(",");
-  return [Number(c) + 0.5 + CORNER[corner][0], Number(r) + 0.5 + CORNER[corner][1]];
-}
-
-// One closed svg path for a loop: arcs for closed sides, lines for tracks.
-function loopPath(pieces, loop) {
-  const start = portPoint(loop[0].from);
-  let d = "M" + number(start[0]) + " " + number(start[1]);
-  for (const step of loop) {
-    const piece = pieces[step.piece];
-    const forward = step.from === piece.ends[0];
-    const end = portPoint(forward ? piece.ends[1] : piece.ends[0]);
-    if (piece.kind === "arc") {
-      d += " A" + number(RADIUS) + " " + number(RADIUS) + " 0 0 " + (forward ? 1 : 0) + " ";
-    } else {
-      d += " L";
-    }
-    d += number(end[0]) + " " + number(end[1]);
-  }
-  return d + " Z";
-}
-
-function loopMeanX(loop) {
-  const xs = loop.map(function x(step) { return portPoint(step.from)[0]; });
-  return xs.reduce(function add(a, b) { return a + b; }, 0) / xs.length;
+  return best.open;
 }
 
 // ----- drawing --------------------------------------------------------------------
 
-function drawKolamB(svg, cols, rows) {
-  const kolam = kolamWithLoops(rectangleShape(cols, rows), TABS.length);
-  svg.replaceChildren();
-  svg.setAttribute("viewBox", "-0.1 -0.1 " + number(cols + 0.2) + " " + number(rows + 0.2));
-  const order = kolam.loops.slice().sort(function byX(a, b) { return loopMeanX(a) - loopMeanX(b); });
-  const paths = new Map();
-  order.forEach(function drawLoop(loop, i) {
-    const tab = TABS[i];
+// The box a loop belongs to: the first box one of its arcs faces.
+function loopOwner(b, loop) {
+  for (const step of loop) {
+    const piece = b.pieces[step.piece];
+    if (piece.kind !== "arc") continue;
+    const owner = b.facing.get(piece.c + "," + piece.r + "," + piece.side);
+    if (owner) return owner;
+  }
+  return null;
+}
+
+function drawLoops(b, animate) {
+  b.pieces = buildPieces(b.shape, b.open);
+  b.byPort = incidence(b.pieces);
+  b.pathOfPiece = new Array(b.pieces.length);
+  const loops = traceLoops(b.pieces);
+  b.layer.replaceChildren();
+  loops.forEach(function drawLoop(loop, i) {
+    const owner = loopOwner(b, loop);
     const path = svgElement("path", {
-      class: "loop", d: loopPath(kolam.pieces, loop), "stroke-width": LOOP_WIDTH,
-      "data-tab": tab.id, stroke: tab.colour,
+      class: "strand", d: loopPath(b.pieces, loop), "stroke-width": STRAND_C,
     });
-    svg.appendChild(path);
-    paths.set(tab.id, path);
-  });
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      svg.appendChild(svgElement("circle", { class: "pulli", cx: c + 0.5, cy: r + 0.5, r: 0.06 }));
+    if (owner) {
+      path.dataset.box = owner;
+      path.style.setProperty("--box-colour", boxColour(owner));
     }
-  }
-  return { svg, cols, rows, paths, selected: null };
+    b.layer.appendChild(path);
+    for (const step of loop) b.pathOfPiece[step.piece] = path;
+    if (animate) drawIn(path, 120 + Math.round(1200 * i / loops.length));
+  });
 }
 
-function raise(k, path) {
-  const firstDot = k.svg.querySelector(".pulli");
-  k.svg.insertBefore(path, firstDot);
+function boxColour(id) {
+  const element = document.querySelector('.box[data-box="' + id + '"]');
+  return element ? getComputedStyle(element).getPropertyValue("--colour").trim() : COLOURS.charcoal;
 }
 
-function setHover(id) {
-  if (!kolamB) return;
-  for (const [tab, path] of kolamB.paths) path.classList.toggle("hover", tab === id);
-  for (const button of document.querySelectorAll(".tabs button")) {
-    button.classList.toggle("hover", button.dataset.tab === id);
-  }
-  if (id && id !== kolamB.selected) raise(kolamB, kolamB.paths.get(id));
-  if (kolamB.selected) raise(kolamB, kolamB.paths.get(kolamB.selected));
-}
-
-// The selected loop draws itself along its length.
-function drawLoopIn(path) {
+function drawIn(path, delay) {
   const length = path.getTotalLength();
-  path.style.transition = "none";
   path.style.strokeDasharray = length + " " + length;
   path.style.strokeDashoffset = length;
   path.getBoundingClientRect();
-  path.style.transition = "stroke-dashoffset " + DRAW_MS + "ms cubic-bezier(0.32, 0.72, 0, 1)";
+  path.style.transition = "stroke-dashoffset 1600ms cubic-bezier(0.32, 0.72, 0, 1) " + delay + "ms";
   path.style.strokeDashoffset = 0;
 }
 
-function showSelection(id, animate) {
-  if (!kolamB) return;
-  kolamB.selected = id;
-  kolamB.svg.classList.add("has-selection");
-  for (const [tab, path] of kolamB.paths) {
-    path.classList.toggle("selected", tab === id);
-    if (tab !== id) {
-      path.style.strokeDasharray = "";
-      path.style.strokeDashoffset = "";
-    }
-  }
-  const path = kolamB.paths.get(id);
-  raise(kolamB, path);
-  if (animate) drawLoopIn(path);
-}
-
-// ----- tabs and their content ---------------------------------------------------
-
-function tabById(id) {
-  return TABS.find(function same(tab) { return tab.id === id; }) || TABS[0];
-}
-
-function absoluteLinks(root, base) {
-  for (const element of root.querySelectorAll("[href]")) {
-    element.setAttribute("href", new URL(element.getAttribute("href"), base).href);
-  }
-  for (const element of root.querySelectorAll("[src]")) {
-    element.setAttribute("src", new URL(element.getAttribute("src"), base).href);
+function placeBoxes(layout) {
+  for (const element of document.querySelectorAll(".box")) {
+    const box = layout.boxes[element.dataset.box];
+    element.hidden = !box;
+    if (!box) continue;
+    const [c, r, w, h] = box;
+    element.style.left = (100 * c / layout.cols) + "%";
+    element.style.top = (100 * r / layout.rows) + "%";
+    element.style.width = (100 * w / layout.cols) + "%";
+    element.style.height = (100 * h / layout.rows) + "%";
   }
 }
 
-// The body of a site page: its #content without the title, the artwork and
-// scripts, with links made absolute.
-function pageBody(html, url) {
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  const content = doc.querySelector("#content") || doc.body;
-  for (const element of content.querySelectorAll("h1, script, #footer, figcaption")) element.remove();
-  for (const image of content.querySelectorAll("img.section-artwork")) {
-    const parent = image.parentElement;
-    if (parent && parent !== content && parent.tagName === "DIV") parent.remove();
-    else image.remove();
+function createBoard(layout) {
+  const svg = document.getElementById("kolam-c");
+  const field = document.querySelector(".field");
+  field.style.aspectRatio = layout.cols + " / " + layout.rows;
+  field.style.setProperty("--cols", layout.cols);
+  const grid = fineLayout(layout);
+  svg.setAttribute("viewBox", "0 0 " + grid.cols + " " + grid.rows);
+  svg.replaceChildren();
+  const shape = shapeAround(grid);
+  const layer = svgElement("g", {});
+  svg.appendChild(layer);
+  for (const key of shape.cells) {
+    const [c, r] = key.split(",").map(Number);
+    svg.appendChild(svgElement("circle", { class: "pulli", cx: c + 0.5, cy: r + 0.5, r: 0.035 }));
   }
-  absoluteLinks(content, url);
-  const fragment = document.createDocumentFragment();
-  for (const child of Array.from(content.childNodes)) fragment.appendChild(document.adoptNode(child));
-  return fragment;
+  const ballLayer = svgElement("g", { class: "ball" });
+  svg.appendChild(ballLayer);
+  const marker = svgElement("line", { class: "marker", "stroke-width": 0.1 });
+  svg.appendChild(marker);
+  placeBoxes(layout);
+  const b = { layout, svg, shape, layer, marker, facing: sidesFacing(grid, shape), open: withSmallCorner(randomGatesC(shape)), pieces: [] };
+  drawLoops(b, true);
+  b.ball = startingBall(b);
+  b.ballDots = createBallDots(ballLayer);
+  b.trail = [];
+  b.ridden = null;
+  b.movesAt = performance.now() + BALL_DELAY_MS;
+  return b;
 }
 
-async function loadPage(tab) {
-  if (pageCache.has(tab.id)) return pageCache.get(tab.id).cloneNode(true);
-  const url = new URL(SITE + tab.page, location.href).href;
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(response.status + " " + url);
-  const body = pageBody(await response.text(), url);
-  pageCache.set(tab.id, body.cloneNode(true));
-  return body;
+// ----- play: opening and closing gates ----------------------------------------
+
+function gateNear(b, x, y) {
+  const c = Math.floor(x);
+  const r = Math.floor(y);
+  if (!inShape(b.shape, c, r)) return null;
+  const lx = x - c - 0.5;
+  const ly = y - r - 0.5;
+  if (Math.max(Math.abs(lx), Math.abs(ly)) < 0.18) return null;
+  let side;
+  if (Math.abs(lx) > Math.abs(ly)) side = lx > 0 ? "E" : "W";
+  else side = ly > 0 ? "S" : "N";
+  if (!hasNeighbour(b.shape, c, r, side)) return null;
+  return { c, r, side, key: gateKey(c, r, side) };
 }
 
-// The grants list's last update, read from the grants page's data file.
-async function fillGrantsDate(root) {
-  const slot = root.querySelector("#grants-date");
-  if (!slot) return;
+function showGateMarker(b, gate) {
+  if (!gate) {
+    b.marker.style.opacity = 0;
+    b.svg.style.cursor = "default";
+    return;
+  }
+  const mx = gate.c + 0.5 + MIDPOINT[gate.side][0];
+  const my = gate.r + 0.5 + MIDPOINT[gate.side][1];
+  const dx = STEP[gate.side][0];
+  const dy = STEP[gate.side][1];
+  b.marker.setAttribute("x1", number(mx - dy * 0.3));
+  b.marker.setAttribute("y1", number(my - dx * 0.3));
+  b.marker.setAttribute("x2", number(mx + dy * 0.3));
+  b.marker.setAttribute("y2", number(my + dx * 0.3));
+  b.marker.style.opacity = 1;
+  b.svg.style.cursor = "pointer";
+}
+
+function onFieldMove(event) {
+  if (!board) return;
+  const [x, y] = svgPoint(board.svg, event);
+  showGateMarker(board, gateNear(board, x, y));
+}
+
+function onFieldLeave() {
+  if (board) showGateMarker(board, null);
+}
+
+function onFieldClick(event) {
+  if (!board) return;
+  const [x, y] = svgPoint(board.svg, event);
+  const gate = gateNear(board, x, y);
+  if (!gate) return;
+  if (board.open.has(gate.key)) board.open.delete(gate.key);
+  else board.open.add(gate.key);
+  const oldPieces = board.pieces;
+  drawLoops(board, false);
+  board.ball = relinkBall(board, oldPieces);
+  board.ridden = null;
+  const hovered = document.querySelector(".box.hover");
+  if (hovered) setBoxHover(hovered.dataset.box);
+}
+
+// ----- the ball ------------------------------------------------------------------
+
+function withSmallCorner(open) {
+  for (const gate of CORNER_OPEN) open.add(gate);
+  for (const gate of CORNER_CLOSED) open.delete(gate);
+  return open;
+}
+
+// The ball sits on piece `piece`, a fraction t of the way from port `from`.
+// It starts on the top side of the top-left pulli.
+function startingBall(b) {
+  const piece = b.pieces.findIndex(function topLeft(p) { return p.kind === "arc" && p.c === 0 && p.r === 0 && p.side === "N"; });
+  return { piece, from: b.pieces[piece].ends[0], t: 0 };
+}
+
+function createBallDots(ballLayer) {
+  const dots = [];
+  for (let i = TRAIL; i >= 0; i--) {
+    const dot = svgElement("circle", { r: number(0.15 * (1 - i / (TRAIL + 2))), opacity: number(1 - i / (TRAIL + 1)) });
+    ballLayer.appendChild(dot);
+    dots.unshift(dot);
+  }
+  return dots;
+}
+
+function otherEnd(piece, port) {
+  return piece.ends[0] === port ? piece.ends[1] : piece.ends[0];
+}
+
+function pieceLength(piece) {
+  return piece.kind === "arc" ? RADIUS * Math.PI / 2 : Math.SQRT1_2;
+}
+
+// The side of its tile a piece runs along at one of its ports.
+function pieceSideAt(piece, port) {
+  if (piece.kind === "arc") return piece.side;
+  const half = piece.halves.find(function atPort(h) { return portKey(h.c, h.r, h.corner) === port; });
+  return half.side;
+}
+
+function piecePoint(piece, from, t) {
+  if (piece.kind === "track") {
+    const p = portPoint(from);
+    const q = portPoint(otherEnd(piece, from));
+    return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+  }
+  const start = CORNER[SIDE_ARC[piece.side][0]];
+  const forward = from === piece.ends[0];
+  const angle = Math.atan2(start[1], start[0]) + (forward ? t : 1 - t) * Math.PI / 2;
+  return [piece.c + 0.5 + RADIUS * Math.cos(angle), piece.r + 0.5 + RADIUS * Math.sin(angle)];
+}
+
+function advanceBall(b, distance) {
+  let ball = b.ball;
+  for (;;) {
+    const piece = b.pieces[ball.piece];
+    const left = (1 - ball.t) * pieceLength(piece);
+    if (distance < left) return { piece: ball.piece, from: ball.from, t: ball.t + distance / pieceLength(piece) };
+    distance -= left;
+    const port = otherEnd(piece, ball.from);
+    const [p, q] = b.byPort.get(port);
+    ball = { piece: p === ball.piece ? q : p, from: port, t: 0 };
+  }
+}
+
+// After a gate changes, put the ball on the new piece that leaves its port
+// along the same side of the tile, so it keeps going the way it was.
+function relinkBall(b, oldPieces) {
+  const old = oldPieces[b.ball.piece];
+  const sameEnds = b.pieces.findIndex(function same(piece) {
+    return piece.kind === old.kind && piece.ends[0] === old.ends[0] && piece.ends[1] === old.ends[1];
+  });
+  if (sameEnds >= 0) return { piece: sameEnds, from: b.ball.from, t: b.ball.t };
+  const side = pieceSideAt(old, b.ball.from);
+  const next = b.byPort.get(b.ball.from).find(function onSide(i) { return pieceSideAt(b.pieces[i], b.ball.from) === side; });
+  return { piece: next, from: b.ball.from, t: b.ball.t };
+}
+
+function showBall(b) {
+  const point = piecePoint(b.pieces[b.ball.piece], b.ball.from, b.ball.t);
+  b.trail.unshift(point);
+  if (b.trail.length > TRAIL * 3 + 1) b.trail.pop();
+  b.ballDots.forEach(function place(dot, i) {
+    const p = b.trail[Math.min(i * 3, b.trail.length - 1)];
+    dot.setAttribute("cx", number(p[0]));
+    dot.setAttribute("cy", number(p[1]));
+  });
+  const path = b.pathOfPiece[b.ball.piece];
+  if (path !== b.ridden) {
+    if (b.ridden) b.ridden.classList.remove("ridden");
+    path.classList.add("ridden");
+    b.ridden = path;
+  }
+}
+
+function tick(now) {
+  const dt = lastFrame === null ? 0 : Math.min(now - lastFrame, 100);
+  lastFrame = now;
+  if (board) {
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still && now >= board.movesAt) board.ball = advanceBall(board, BALL_SPEED * dt / 1000);
+    showBall(board);
+  }
+  requestAnimationFrame(tick);
+}
+
+// ----- boxes -----------------------------------------------------------------------
+
+function setBoxHover(id) {
+  if (!board) return;
+  for (const path of board.layer.querySelectorAll(".strand")) {
+    path.classList.toggle("lit", Boolean(id) && path.dataset.box === id);
+  }
+  for (const path of board.layer.querySelectorAll(".strand.lit")) board.layer.appendChild(path);
+  for (const element of document.querySelectorAll(".box")) element.classList.toggle("hover", element.dataset.box === id);
+}
+
+function onBoxOver(event) {
+  setBoxHover(event.currentTarget.dataset.box);
+}
+
+function onBoxOut() {
+  setBoxHover(null);
+}
+
+async function fillGrantsDateC() {
+  const slot = document.getElementById("grants-date");
   try {
-    const response = await fetch(SITE + "grants/grants.json");
+    const response = await fetch(SITE_C + "grants/grants.json");
     const data = await response.json();
     const date = new Date(data.lastUpdated + "T00:00:00");
-    slot.textContent = "Updated " + date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) + ".";
+    slot.textContent = "Updated " + date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   } catch (error) {
     slot.textContent = "";
   }
 }
 
-function failedNotice(tab) {
-  const p = document.createElement("p");
-  const a = document.createElement("a");
-  a.href = SITE + tab.page;
-  a.textContent = tab.label + " page";
-  p.append("This tab could not be loaded here. Open the ", a, ".");
-  return p;
-}
-
-async function showTab(id, animate) {
-  const tab = tabById(id);
-  for (const button of document.querySelectorAll(".tabs button")) {
-    const on = button.dataset.tab === tab.id;
-    button.classList.toggle("selected", on);
-    button.setAttribute("aria-selected", on ? "true" : "false");
-  }
-  document.documentElement.style.setProperty("--tab", tab.colour);
-  showSelection(tab.id, animate);
-  const panel = document.getElementById("panel");
-  panel.setAttribute("aria-label", tab.label);
-  if (!tab.page) {
-    panel.replaceChildren(document.getElementById("home-template").content.cloneNode(true));
-    fillGrantsDate(panel);
-    return;
-  }
-  panel.replaceChildren();
-  panel.classList.add("loading");
-  try {
-    const body = await loadPage(tab);
-    if (tabById(location.hash.slice(1)).id === tab.id) panel.replaceChildren(body);
-  } catch (error) {
-    panel.replaceChildren(failedNotice(tab));
-  }
-  panel.classList.remove("loading");
-}
-
-// ----- events ----------------------------------------------------------------------
-
-function onLoopOver(event) {
-  const id = event.target.dataset && event.target.dataset.tab;
-  setHover(id || null);
-  const label = document.getElementById("loop-label");
-  if (!id) {
-    label.hidden = true;
-    return;
-  }
-  label.textContent = tabById(id).label;
-  label.style.setProperty("--tab-colour", tabById(id).colour);
-  label.hidden = false;
-}
-
-function onLoopMove(event) {
-  const label = document.getElementById("loop-label");
-  label.style.left = event.clientX + 14 + "px";
-  label.style.top = event.clientY + 14 + "px";
-}
-
-function onLoopLeave() {
-  setHover(null);
-  document.getElementById("loop-label").hidden = true;
-}
-
-function onLoopClick(event) {
-  const id = event.target.dataset && event.target.dataset.tab;
-  if (id) location.hash = id;
-}
-
-function onTabOver(event) {
-  setHover(event.currentTarget.dataset.tab);
-}
-
-function onTabOut() {
-  setHover(null);
-}
-
-function onTabClick(event) {
-  location.hash = event.currentTarget.dataset.tab;
-}
-
-function onHashChange() {
-  showTab(location.hash.slice(1), true);
-}
-
 // ----- setup ------------------------------------------------------------------------
 
-function columnsForB(width) {
-  return Math.max(6, Math.min(22, Math.floor(width / 62)));
+function layoutFor(width) {
+  if (width >= 980) return WIDE_LAYOUT;
+  return width >= 600 ? MEDIUM_LAYOUT : NARROW_LAYOUT;
 }
 
-function setupB() {
-  const svg = document.getElementById("kolam-b");
-  const width = svg.parentElement.clientWidth;
-  const cols = columnsForB(width);
-  const rows = width < 560 ? 5 : 4;
-  if (kolamB && kolamB.cols === cols && kolamB.rows === rows) return;
-  kolamB = drawKolamB(svg, cols, rows);
-  showSelection(tabById(location.hash.slice(1)).id, true);
+function setupC() {
+  const layout = layoutFor(document.querySelector(".field").parentElement.clientWidth);
+  if (board && board.layout === layout) return;
+  board = createBoard(layout);
 }
 
-function onResizeB() {
-  clearTimeout(resizeTimerB);
-  resizeTimerB = setTimeout(setupB, 200);
+function onResizeC() {
+  clearTimeout(resizeTimerC);
+  resizeTimerC = setTimeout(setupC, 200);
 }
 
-function buildTabBar() {
-  const bar = document.querySelector(".tabs");
-  for (const tab of TABS) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.role = "tab";
-    button.dataset.tab = tab.id;
-    button.style.setProperty("--tab-colour", tab.colour);
-    button.textContent = tab.label;
-    button.addEventListener("mouseenter", onTabOver);
-    button.addEventListener("mouseleave", onTabOut);
-    button.addEventListener("focus", onTabOver);
-    button.addEventListener("blur", onTabOut);
-    button.addEventListener("click", onTabClick);
-    bar.appendChild(button);
+function initC() {
+  const svg = document.getElementById("kolam-c");
+  svg.addEventListener("mousemove", onFieldMove);
+  svg.addEventListener("mouseleave", onFieldLeave);
+  svg.addEventListener("click", onFieldClick);
+  for (const element of document.querySelectorAll(".box")) {
+    element.addEventListener("mouseenter", onBoxOver);
+    element.addEventListener("mouseleave", onBoxOut);
+    element.addEventListener("focusin", onBoxOver);
+    element.addEventListener("focusout", onBoxOut);
   }
+  window.addEventListener("resize", onResizeC);
+  setupC();
+  fillGrantsDateC();
+  requestAnimationFrame(tick);
 }
 
-function initB() {
-  buildTabBar();
-  const svg = document.getElementById("kolam-b");
-  svg.addEventListener("mouseover", onLoopOver);
-  svg.addEventListener("mousemove", onLoopMove);
-  svg.addEventListener("mouseleave", onLoopLeave);
-  svg.addEventListener("click", onLoopClick);
-  window.addEventListener("resize", onResizeB);
-  window.addEventListener("hashchange", onHashChange);
-  setupB();
-  showTab(location.hash.slice(1), false);
-}
-
-document.addEventListener("DOMContentLoaded", initB);
-
+document.addEventListener("DOMContentLoaded", initC);
 </script>
 </body>
 </html>
