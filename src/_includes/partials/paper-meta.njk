@@ -1,0 +1,22 @@
+{# Google Scholar tags for a paper page (paper from lib/papers.js). #}
+<meta name="citation_title" content="{{ paper.plainTitle }}">
+{% for name in paper.authors %}<meta name="citation_author" content="{{ name }}">
+{% endfor %}
+<meta name="citation_publication_date" content="{{ paper.year }}">
+{% if paper.kind == "journal" %}
+<meta name="citation_journal_title" content="{{ paper.venue.name }}">
+<meta name="citation_volume" content="{{ paper.journal.volume }}">
+{% if paper.journal.issue %}<meta name="citation_issue" content="{{ paper.journal.issue }}">{% endif %}
+<meta name="citation_firstpage" content="{{ paper.journal.firstPage }}">
+{% if paper.journal.lastPage %}<meta name="citation_lastpage" content="{{ paper.journal.lastPage }}">{% endif %}
+{% elif paper.kind == "thesis" %}
+<meta name="citation_dissertation_institution" content="{{ paper.venue.name }}">
+{% elif paper.kind == "report" %}
+<meta name="citation_technical_report_institution" content="{{ paper.venue.name }}">
+{% else %}
+<meta name="citation_conference_title" content="{{ paper.venue.name }}">
+{% endif %}
+{% if paper.doi %}<meta name="citation_doi" content="{{ paper.doi }}">{% endif %}
+{% if paper.pdfUrl %}<meta name="citation_pdf_url" content="{{ paper.pdfUrl | absoluteUrl(site.url) }}">{% endif %}
+<meta name="citation_abstract_html_url" content="{{ site.url }}{{ paper.url }}">
+<script type="application/ld+json">{{ paper | paperJsonLd(site, people) | safe }}</script>

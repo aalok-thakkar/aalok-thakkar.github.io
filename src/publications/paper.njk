@@ -1,0 +1,14 @@
+---js
+{
+  pagination: { data: "papers", size: 1, alias: "paper", addAllPagesToCollections: true },
+  permalink: (data) => data.paper.url,
+  layout: "layouts/paper.njk",
+  section: "Publications",
+  accent: "teal",
+  contentClass: "single",
+  eleventyComputed: {
+    title: (data) => `${data.paper.plainTitle} | Aalok Thakkar`,
+    description: (data) => data.paper.description,
+  },
+}
+---

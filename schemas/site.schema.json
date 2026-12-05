@@ -19,6 +19,24 @@
       "type": "string",
       "pattern": "^/"
     },
+    "preview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "src",
+        "alt"
+      ],
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "person": {
       "type": "object",
       "additionalProperties": false,
@@ -63,6 +81,13 @@
             "type": "string",
             "pattern": "^https://"
           }
+        },
+        "knowsAbout": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
@@ -86,7 +111,8 @@
     "author",
     "email",
     "image",
-    "person"
+    "person",
+    "preview"
   ],
   "additionalProperties": false
 }

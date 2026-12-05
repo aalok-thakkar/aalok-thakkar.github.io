@@ -2,8 +2,13 @@
 url: https://aalok-thakkar.github.io
 author: Aalok Thakkar
 email: aalok@altcarbon.com
-# Default image for link previews (Open Graph).
+# Photo, for the Person structured data.
 image: /webpage_files/colour-image.png
+# Image shown when a page is shared (Open Graph and Twitter), 1200 x 630.
+# Made by scripts/preview-image.mjs.
+preview:
+  src: /webpage_files/preview.png
+  alt: Aalok Thakkar, and the name in Gujarati, in a kolam frame
 # Codes that prove ownership to search engines, written as meta tags on the
 # home page. google: the content value of the google-site-verification tag
 # from Search Console (HTML tag method); bing: the msvalidate.01 value from
@@ -24,3 +29,10 @@ person:
     - https://x.com/AalokDThakkar
     - https://dblp.org/pid/241/9711.html
     - https://scholar.google.com/citations?user=ytHg69QAAAAJ
+  # Research areas.
+  knowsAbout:
+    - Logic in computer science
+    - Programming languages
+    - Automata theory
+    - Program synthesis
+    - Computational sustainability

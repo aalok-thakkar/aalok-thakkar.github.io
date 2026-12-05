@@ -13,8 +13,13 @@
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ canonical }}">
-<meta property="og:image" content="{{ site.url }}{{ site.image }}">
-<meta name="twitter:card" content="summary">
+{% set preview = site.preview.src | imageDimensions(page.inputPath) %}
+<meta property="og:image" content="{{ site.url }}{{ site.preview.src }}">
+<meta property="og:image:width" content="{{ preview.width }}">
+<meta property="og:image:height" content="{{ preview.height }}">
+<meta property="og:image:alt" content="{{ site.preview.alt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="{{ site.preview.alt }}">
 {% endif %}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

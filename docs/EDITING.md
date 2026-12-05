@@ -65,10 +65,12 @@ Items are grouped by year. Add `archived: true` to any item of a year to fold th
 
 ### Publications
 
-Entries sit under sections (Conference Publications, Journal Publications, ...), newest first:
+Entries sit under sections (Conference Publications, Journal Publications, ...), newest first. Each section has a `kind` (`conference`, `journal`, `workshop`, `thesis`, `report` or `opinion`), which picks the Google Scholar tags on its papers' pages.
 
 ```yaml
 - title: The Trust a Protocol Needs
+  authors: [Bhumika Mittal, Aalok Thakkar]  # everyone, in the paper's order; gives the paper its own page
+  slug: the-trust-a-protocol-needs      # optional page name; made from the title if left out
   venue: { name: ICISS 2026, url: https://iciss.in/ }
   details: 4, 51 (2021)                 # optional, e.g. journal volume and pages
   award: Best Paper Award               # optional
@@ -81,6 +83,8 @@ Entries sit under sections (Conference Publications, Journal Publications, ...),
 ```
 
 Link types: `pdf`, `arxiv`, `doi`, `link`, `slides`, `code`, `app`, `mirror`, `talk`. A coauthor listed in `people.yaml` is linked to their home page; add a line there (`Name: https://...`) to link a new coauthor everywhere. PDFs go under `src/publications/publications/`.
+
+An entry with `authors` gets a page at `/publications/<slug>.html`, and its title on the list links there. The page carries the tags Google Scholar reads, so `authors` must name everyone in the order the paper does, including Aalok Thakkar, and the same coauthors as `with`. The year comes from `details` or the venue name; for a journal, `details` reads `volume[:issue], pages (year)`, as in `125:8, 745-749 (2018)`. The build stops with a message if any of this does not hold, or if two papers get the same page name (give one a `slug`). Add the new page's URL to `tests/urls.txt`.
 
 ### Talks and software
 

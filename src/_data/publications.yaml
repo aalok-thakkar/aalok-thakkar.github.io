@@ -1,6 +1,12 @@
 # Publications by section, newest first. title and abstract are Markdown;
 # with lists coauthors by name (home pages are in people.yaml).
+# kind: conference, journal, workshop, thesis, report or opinion; it picks
+# the Google Scholar tags on paper pages.
+# An entry with authors (everyone, in the paper's order) gets its own page
+# at /publications/<slug>.html, slug made from the title unless given.
+# Its year comes from details, else the venue name.
 - title: Conference Publications
+  kind: conference
   entries:
     - title: Hardness of ‘Infinite Energy’ Puzzles
       venue:
@@ -12,6 +18,9 @@
         - Neeldhara Misra
         - Armaan Sethi
     - title: Bhartrhari’s Limitation Theorem
+      authors:
+        - Rhea
+        - Aalok Thakkar
       venue:
         name: ICLA 2027
         url: https://conf.researchr.org/home/icla-2027
@@ -22,6 +31,9 @@
         - type: pdf
           url: /publications/publications/conference/icla2027/icla2027.pdf
     - title: The Trust a Protocol Needs
+      authors:
+        - Bhumika Mittal
+        - Aalok Thakkar
       venue:
         name: ICISS 2026
         url: https://iciss.in/
@@ -32,6 +44,9 @@
         - type: arxiv
           url: https://arxiv.org/abs/2610.09730
     - title: Defining Purpose Limited Secrets
+      authors:
+        - Bhumika Mittal
+        - Aalok Thakkar
       venue:
         name: ICISS 2026
         url: https://iciss.in/
@@ -42,6 +57,9 @@
         - type: arxiv
           url: https://arxiv.org/abs/2610.10010
     - title: Localising Stochasticity in Weighted Automata
+      authors:
+        - Smayan Agarwal
+        - Aalok Thakkar
       venue:
         name: FSTTCS 2026
         url: https://www.fsttcs.org.in/2026/
@@ -52,6 +70,9 @@
         - type: arxiv
           url: https://arxiv.org/abs/2602.23805
     - title: How Often Does Your Program Fail?
+      authors:
+        - Arnab Ray
+        - Aalok Thakkar
       venue:
         name: ATVA 2026
         url: https://conf.researchr.org/track/aplas-atva-2026/atva-2026
@@ -65,6 +86,8 @@
         - type: slides
           url: /talks/slides/ATVA-2026.pdf
     - title: A Forced-Structure Reduction and Verifiable Bounds for Conway’s 99-Graph
+      authors:
+        - Aalok Thakkar
       venue:
         name: CAISc 2026
         url: https://caisc2026.github.io/
@@ -76,6 +99,9 @@
         - type: arxiv
           url: https://arxiv.org/pdf/2608.11211
     - title: A Correctness-First Introduction to Computer Science
+      authors:
+        - Vaani Goenka
+        - Aalok Thakkar
       venue:
         name: ITiCSE 2026
       with:
@@ -86,6 +112,9 @@
         - type: doi
           url: https://doi.org/10.1145/3803400.3809367
     - title: A Good Rubber Duck Does Not Quack
+      authors:
+        - Ayush Thonge
+        - Aalok Thakkar
       venue:
         name: ITiCSE 2026
       with:
@@ -96,6 +125,9 @@
         - type: doi
           url: https://doi.org/10.1145/3803400.3809368
     - title: Accessibility Beyond Accommodations
+      authors:
+        - Vaanee Tripathi
+        - Aalok Thakkar
       venue:
         name: COMPUTE 2025
       with:
@@ -107,6 +139,8 @@
         - type: doi
           url: https://doi.org/10.1007/978-3-032-14583-3_11
     - title: Ancient Algorithms for a Modern Curriculum
+      authors:
+        - Aalok Thakkar
       venue:
         name: COMPUTE 2025
       abstract: Despite ongoing calls for inclusive and culturally responsive pedagogy in computing education, the teaching of algorithms remains largely decontextualized. Foundational computer science courses often present algorithmic thinking as purely formal and ahistorical, emphasizing efficiency, correctness, and abstraction. When history is mentioned, it usually centers on the modern development of digital computers, highlighting figures such as Turing, von Neumann, and Babbage. This narrow view misrepresents the origins of algorithmic reasoning and perpetuates a Eurocentric worldview that undermines equity and representation in STEM. In contrast, algorithmic thinking predates electronic computers by millennia and has deep roots in ancient civilizations including India, China, Babylon, and Egypt. Our work responds to this gap by embedding algorithm instruction in broader historical and cultural contexts, with particular attention to classical Indian contributions.
@@ -116,6 +150,9 @@
         - type: arxiv
           url: https://arxiv.org/abs/2512.03507
     - title: 'BOOP: Write Right Code'
+      authors:
+        - Vaani Goenka
+        - Aalok Thakkar
       venue:
         name: COMPUTE 2025
       with:
@@ -127,6 +164,9 @@
         - type: doi
           url: https://doi.org/10.1007/978-3-032-14583-3_7
     - title: 'SocraticAI: Transforming LLMs into Guided CS Tutors Through Scaffolded Interaction'
+      authors:
+        - Karthik Sunil
+        - Aalok Thakkar
       venue:
         name: COMPUTE 2025
       with:
@@ -138,6 +178,11 @@
         - type: arxiv
           url: https://arxiv.org/abs/2512.03501
     - title: 'From Transformers to Weighted Automata: Towards Verification of Large Language Models'
+      authors:
+        - Smayan Agarwal
+        - Aslah Ahmad Faizi
+        - Shobhit Singh
+        - Aalok Thakkar
       venue:
         name: DATAMOD 2025
       with:
@@ -150,6 +195,13 @@
         - type: doi
           url: https://doi.org/10.1007/978-3-032-25552-5_10
     - title: 'Mobius: Synthesizing Relational Queries with Recursive and Invented Predicates'
+      authors:
+        - Aalok Thakkar
+        - Nathaniel Sands
+        - George Petrou
+        - Rajeev Alur
+        - Mayur Naik
+        - Mukund Raghothaman
       venue:
         name: OOPSLA 2023
       with:
@@ -179,6 +231,12 @@
         - type: doi
           url: https://doi.org/10.1145/3622847
     - title: Relational Query Synthesis ⋈ Decision Tree Learning
+      authors:
+        - Aalok Thakkar
+        - Aaditya Naik
+        - Adam Stein
+        - Rajeev Alur
+        - Mayur Naik
       venue:
         name: VLDB 2023
       with:
@@ -208,6 +266,13 @@
         - type: doi
           url: https://doi.org/10.14778/3626292.3626306
     - title: Example-Guided Synthesis of Relational Queries
+      authors:
+        - Aalok Thakkar
+        - Aaditya Naik
+        - Nathaniel Sands
+        - Rajeev Alur
+        - Mayur Naik
+        - Mukund Raghothaman
       venue:
         name: PLDI 2021
       with:
@@ -240,6 +305,9 @@
         - type: code
           url: https://github.com/aalok-thakkar/egs-artifact
     - title: Additive Collatz Trajectories
+      authors:
+        - Mrunmay Jagadale
+        - Aalok Thakkar
       venue:
         name: ICJMS 2016
       with:
@@ -258,8 +326,19 @@
         - type: doi
           url: https://doi.org/10.48550/arXiv.1611.03919
 - title: Journal Publications
+  kind: journal
   entries:
     - title: Reopening businesses and risk of COVID-19 transmission
+      authors:
+        - Ashley O’Donoghue
+        - Tenzin Dechen
+        - Whitney Pavlova
+        - Michael Boals
+        - Garba Moussa
+        - Manvi Madan
+        - Aalok Thakkar
+        - Frank J. DeFalco
+        - Jennifer P. Stevens
       venue:
         name: npj Digital Medicine
         url: https://www.nature.com/articles/s41746-021-00420-9
@@ -280,6 +359,12 @@
         - type: doi
           url: https://doi.org/10.1038/s41746-021-00420-9
     - title: Concurrency in Boolean networks
+      authors:
+        - Thomas Chatain
+        - Stefan Haar
+        - Juraj Kolcak
+        - Loic Pauleve
+        - Aalok Thakkar
       venue:
         name: Natural Computing
       details: 19, 91-109 (2020)
@@ -306,6 +391,8 @@
         - type: doi
           url: https://doi.org/10.1007/s11047-019-09748-4
     - title: Infinitude of Primes Using Formal Languages
+      authors:
+        - Aalok Thakkar
       venue:
         name: The American Mathematical Monthly
       details: 125:8, 745-749 (2018)
@@ -328,8 +415,13 @@
         - type: doi
           url: https://doi.org/10.1080/00029890.2018.1496761
 - title: Workshop Publications
+  kind: workshop
   entries:
     - title: Complexity of Relational Query Synthesis
+      authors:
+        - Aalok Thakkar
+        - Rajeev Alur
+        - Mayur Naik
       venue:
         name: SYNT 2022
       with:
@@ -346,6 +438,10 @@
         - type: pdf
           url: /publications/publications/workshop/SYNT2022/SYNT2022.pdf
     - title: Modular Synthesis of Reactive Systems
+      authors:
+        - Kedar S. Namjoshi
+        - Aalok Thakkar
+        - Richard Trefler
       venue:
         name: SYNT 2020
       with:
@@ -364,6 +460,10 @@
         - type: talk
           url: https://youtu.be/RquAVgC0sEA
     - title: Verification of Rewriting-based Query Optimizers
+      authors:
+        - Krishnamurthy Balaji
+        - Piyush Gupta
+        - Aalok Thakkar
       venue:
         name: WST 2018
       with:
@@ -381,8 +481,12 @@
         - type: pdf
           url: /publications/publications/workshop/WST2018/wst2018.pdf
 - title: Thesis
+  kind: thesis
   entries:
     - title: Example-Guided Synthesis of Relational Queries
+      slug: example-guided-synthesis-of-relational-queries-thesis
+      authors:
+        - Aalok Thakkar
       venue:
         name: University of Pennsylvania
       details: (2023)
@@ -404,6 +508,7 @@
         - type: code
           url: https://github.com/aalok-thakkar/egs-artifact
 - title: Opinion Pieces and Reviews
+  kind: opinion
   entries:
     - title: How does AI prove theorems?
       venue:
@@ -499,8 +604,11 @@
         - type: link
           url: https://www.moneycontrol.com/news/opinion/opinion-ensuring-a-level-playing-field-how-regulation-can-prevent-ai-from-stifling-competition-13653279.html
 - title: Expositions
+  kind: report
   entries:
     - title: Synthesis of SQL Queries from Natural Language Descriptions
+      authors:
+        - Aalok Thakkar
       venue:
         name: University of Pennsylvania
       details: (2022)
@@ -515,6 +623,15 @@
         - type: pdf
           url: /publications/publications/exposition/wpe2/wpe2.pdf
     - title: Super-Spreader Businesses and Risk of COVID-19 Transmission
+      authors:
+        - Ashley L. O’Donoghue
+        - Tenzin Dechen
+        - Whitney Pavlova
+        - Michael Boals
+        - Garba Moussa
+        - Manvi Madan
+        - Aalok Thakkar
+        - Frank J. DeFalco
       venue:
         name: MIT COVID-19 Datathon
         url: https://web.archive.org/web/20220120082831/https://covid19challenge.mit.edu/datathon/
@@ -542,6 +659,8 @@
         - type: slides
           url: /publications/publications/exposition/mit_datathon/COVID19_slides.pdf
     - title: 'Heartbleed: A Formal Methods Perspective'
+      authors:
+        - Aalok Thakkar
       venue:
         name: 'CIS 673: Computer-Aided Verification'
         url: https://www.cis.upenn.edu/~alur/cis673.html

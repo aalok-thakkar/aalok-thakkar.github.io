@@ -1,5 +1,7 @@
-{# Course home: logistics and links tables, then the page content. #}
+{# Course home: logistics and links tables, then the page content. With
+   course.code and course.institution, the head carries Course JSON-LD. #}
 {% extends "layouts/course.njk" %}
+{% block head %}{% if course.code and course.institution %}<script type="application/ld+json">{{ course | courseJsonLd(description, site) | safe }}</script>{% endif %}{% endblock %}
 {% block course %}
         <p><span class="bold-text">Logistics</span>:<br></p>
         <table>

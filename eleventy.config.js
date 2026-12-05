@@ -4,7 +4,8 @@
 
 import { load as loadYaml, JSON_SCHEMA } from "js-yaml";
 import { createMarkdown, expandTerms, loadGlossary } from "./lib/markdown.js";
-import { canonicalUrl, coauthors, fullDate, imageDimensions, longDate, markdown, markdownInline, newsByYear, personJsonLd } from "./lib/filters.js";
+import { absoluteUrl, canonicalUrl, coauthors, courseJsonLd, fullDate, imageDimensions, longDate, markdown, markdownInline, newsByYear, paperJsonLd, personJsonLd } from "./lib/filters.js";
+import { loadPapers, paperUrl } from "./lib/papers.js";
 
 // Files copied to the site unchanged, at the same path. Pages are built
 // from templates only, so .html is not copied.
@@ -43,6 +44,8 @@ export default function configure(eleventyConfig) {
   eleventyConfig.setServerPassthroughCopyBehavior("passthrough");
 
   eleventyConfig.addDataExtension("yaml", parseYaml);
+  // One page per paper with authors: src/publications/paper.njk.
+  eleventyConfig.addGlobalData("papers", loadPapers);
   eleventyConfig.addGlobalData("permalink", htmlPermalinkFactory);
   // Drop the indentation before a block tag on its own line, so the output
   // has no whitespace-only lines.
@@ -59,6 +62,10 @@ export default function configure(eleventyConfig) {
   eleventyConfig.addFilter("canonicalUrl", canonicalUrl);
   eleventyConfig.addFilter("personJsonLd", personJsonLd);
   eleventyConfig.addFilter("imageDimensions", imageDimensions);
+  eleventyConfig.addFilter("absoluteUrl", absoluteUrl);
+  eleventyConfig.addFilter("paperUrl", paperUrl);
+  eleventyConfig.addFilter("paperJsonLd", paperJsonLd);
+  eleventyConfig.addFilter("courseJsonLd", courseJsonLd);
 }
 
 export const config = {

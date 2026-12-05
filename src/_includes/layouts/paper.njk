@@ -1,0 +1,26 @@
+{# One paper (paper from lib/papers.js, paginated by
+   src/publications/paper.njk): authors, venue, links, abstract, BibTeX,
+   with Google Scholar tags in the head. #}
+{% extends "layouts/kolam.njk" %}
+{% block head %}{% include "partials/paper-meta.njk" %}{% endblock %}
+{% block title %}{{ paper.title | markdownInline | safe }}{% endblock %}
+{% block main %}
+      <div class="entry paper">
+        <p>{{ paper.authors | coauthors(people) | safe }}</p>
+        <p><em>{% if paper.venue.url %}<a href="{{ paper.venue.url }}" target="_blank">{{ paper.venue.name }}</a>{% else %}{{ paper.venue.name }}{% endif %}</em>{% if paper.details %} {{ paper.details }}{% endif %}.{% if paper.award %} {{ paper.award }}.{% endif %}</p>
+        {% if paper.links %}
+        <p class="pub-links">
+          {%- for link in paper.links %}<a href="{{ link.url }}" target="_blank">{{ link.type }}</a>{% if not loop.last %} &middot; {% endif %}{% endfor -%}
+        </p>
+        {% endif %}
+        {% if paper.abstract %}
+        <h2>Abstract</h2>
+        {{ paper.abstract | markdown | safe }}
+        {% endif %}
+        {% if paper.bibtex %}
+        <h2>BibTeX</h2>
+        <pre class="pub-bibtex">{{ paper.bibtex }}</pre>
+        {% endif %}
+        <p><a href="/publications/">All publications</a></p>
+      </div>
+{% endblock %}

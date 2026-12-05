@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     {% include "partials/head.njk" %}
+    {% block head %}{% endblock %}
   </head>
   <body{% if bodyId %} id="{{ bodyId }}"{% endif %}{% if accent %} data-accent="{{ accent }}"{% endif %}>
     {% block page %}{% endblock %}
