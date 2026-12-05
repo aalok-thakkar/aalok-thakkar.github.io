@@ -38,6 +38,8 @@ export default function configure(eleventyConfig) {
   eleventyConfig.addPassthroughCopy(`src/!(_data|_includes)/**/*.{${extensions}}`);
   // Browser scripts; *.11ty.js files are build templates, not site files.
   eleventyConfig.addPassthroughCopy("src/!(_data|_includes)/**/!(*.11ty).js");
+  // Rocq project file for the Rocq & Roll student files (no extension).
+  eleventyConfig.addPassthroughCopy("src/rocq-roll/_RocqProject");
   eleventyConfig.setServerPassthroughCopyBehavior("passthrough");
 
   eleventyConfig.addDataExtension("yaml", parseYaml);

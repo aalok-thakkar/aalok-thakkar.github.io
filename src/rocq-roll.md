@@ -19,7 +19,7 @@ schedule:
     - day: Monday, 7 December
       sessions:
         - { n: 1, time: "09:00–10:20", topic: "Introduction to Rocq: definitions, functions and proofs", files: "[basics.v](/rocq-roll/basics.v)" }
-        - { n: 2, time: "14:00–15:20", topic: "Inductive types, recursive functions and proofs by induction", files: "[induction.v](/rocq-roll/induction.v)" }
+        - { n: 2, time: "14:00–15:20", topic: "Inductive types, recursive functions and proofs by induction", files: "[induction.v](/rocq-roll/induction.v), [`_RocqProject`](/rocq-roll/_RocqProject)" }
     - day: Tuesday, 8 December
       sessions:
         - { n: 3, time: "15:40–17:00", topic: "The simply typed lambda calculus in Rocq" }
