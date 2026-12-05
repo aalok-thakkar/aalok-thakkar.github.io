@@ -9,7 +9,7 @@ import { canonicalUrl, coauthors, fullDate, imageDimensions, longDate, markdown,
 // Files copied to the site unchanged, at the same path. Pages are built
 // from templates only, so .html is not copied.
 const PASSTHROUGH_EXTENSIONS = [
-  "pdf", "key", "bib", "txt", "json",
+  "pdf", "key", "bib", "txt", "json", "v",
   "jpg", "jpeg", "png", "webp", "gif", "svg", "ico", "woff2",
 ];
 
