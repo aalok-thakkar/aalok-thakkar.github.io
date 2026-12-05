@@ -10,45 +10,11 @@ import {
 } from "../kolam/geometry.js";
 import { gateNear, showGateMarker } from "../kolam/gates.js";
 import { BALL_SPEED, BALL_DELAY_MS, startingBall, createBallDots, advanceBall, relinkBall, showBall } from "../kolam/ball.js";
+import { layoutFor } from "./layouts.js";
 
 const STRAND_C = 0.13;
 // Layouts in box units; the kolam's pulli are FINE times closer together.
 const FINE = 2;
-// Half units are allowed: name, intro and contact are stacked one pulli apart.
-const WIDE_LAYOUT = {
-  cols: 20, rows: 9,
-  boxes: {
-    name: [1, 1, 7, 2], intro: [1, 3.5, 7, 3], contact: [1, 7, 7, 1],
-    grants: [9, 1, 10, 2],
-    research: [9, 3.5, 2, 2], publications: [12, 3.5, 4, 2], teaching: [17, 3.5, 2, 2],
-  },
-};
-// Full screen: three columns (name, intro, contact and grants; the three
-// links stacked; the news), all ending on the same row.
-const FULL_LAYOUT = {
-  cols: 24, rows: 13, full: true,
-  boxes: {
-    name: [1, 1, 8, 2], intro: [1, 4, 8, 3], contact: [1, 8, 8, 1], grants: [1, 10, 8, 2],
-    research: [11, 1, 3, 3], publications: [10, 5, 5, 3], teaching: [11, 9, 3, 3],
-    news: [16, 1, 7, 11],
-  },
-};
-const MEDIUM_LAYOUT = {
-  cols: 12, rows: 14,
-  boxes: {
-    name: [1, 1, 10, 2], intro: [1, 3.5, 10, 2], contact: [1, 6, 10, 1],
-    research: [1, 8, 2, 2], publications: [4, 8, 4, 2], teaching: [9, 8, 2, 2],
-    grants: [1, 11, 10, 2],
-  },
-};
-const NARROW_LAYOUT = {
-  cols: 7, rows: 19,
-  boxes: {
-    name: [1, 1, 5, 2], intro: [1, 3.5, 5, 4], contact: [1, 8, 5, 1],
-    publications: [1, 10, 5, 2], research: [1, 13, 2, 2], teaching: [4, 13, 2, 2],
-    grants: [1, 16, 5, 2],
-  },
-};
 // Boxes drawn as a diamond or a circle: the kolam also runs through the
 // corners of their rectangle that the shape leaves free. The circle's radius
 // is CIRCLE_SCALE of half its box; the .circle .face margin in home.css must
@@ -219,10 +185,11 @@ function placeBoxes(layout) {
 
 function createBoard(layout) {
   const svg = document.getElementById("kolam-c");
+  // The field's size and the box positions are also set by CSS generated
+  // from layouts.js (lib/home-layout-css.js), so nothing moves when this runs.
   const field = document.querySelector(".field");
   field.style.aspectRatio = layout.cols + " / " + layout.rows;
   field.style.setProperty("--cols", layout.cols);
-  field.classList.toggle("full", Boolean(layout.full));
   const grid = fineLayout(layout);
   svg.setAttribute("viewBox", "0 0 " + grid.cols + " " + grid.rows);
   svg.replaceChildren();
@@ -330,12 +297,6 @@ function onBoxOut() {
 }
 
 // ----- setup ------------------------------------------------------------------------
-
-function layoutFor(width) {
-  if (width >= 1280) return FULL_LAYOUT;
-  if (width >= 980) return WIDE_LAYOUT;
-  return width >= 600 ? MEDIUM_LAYOUT : NARROW_LAYOUT;
-}
 
 function setupC() {
   const layout = layoutFor(document.querySelector(".hero").clientWidth);

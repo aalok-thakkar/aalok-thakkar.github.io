@@ -1,0 +1,25 @@
+/* A stand-in for Work Sans while it loads: Arial scaled to Work Sans's width
+   (measured on the site's text: 104.4% at weight 300, 110.3% at 400), with
+   Work Sans's ascent and descent, so the text barely moves when Work Sans
+   arrives. It covers only the Latin characters Google serves for Work Sans;
+   other characters fall through to the system font as before. */
+@font-face {
+  font-family: "Work Sans Fallback";
+  src: local("Arial"), local("Helvetica");
+  font-weight: 100 349;
+  size-adjust: 104.4%;
+  ascent-override: 89%;
+  descent-override: 23.3%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Work Sans Fallback";
+  src: local("Arial"), local("Helvetica");
+  font-weight: 350 900;
+  size-adjust: 110.3%;
+  ascent-override: 84.3%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

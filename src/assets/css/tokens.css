@@ -10,8 +10,8 @@
 /* ===== Design tokens ===== */
 :root {
   /* Typography */
-  --font-display: 'Clark', 'Work Sans', system-ui, sans-serif;
-  --font-body: 'Work Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Clark', 'Work Sans', 'Work Sans Fallback', system-ui, sans-serif;
+  --font-body: 'Work Sans', 'Work Sans Fallback', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --fs-base: 17px;
 
   /* Colors (light) */

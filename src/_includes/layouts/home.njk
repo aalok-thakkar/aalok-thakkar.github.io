@@ -6,6 +6,7 @@
    the boxes as a plain grid. #}
 {% extends "layouts/base.njk" %}
 {% set stylesheet = "/assets/css/home.css" %}
+{% set fontWeights = "300;400;500;600" %}
 {% block page %}
   <script>document.documentElement.classList.add("js");</script>
   <main id="content">
@@ -46,4 +47,10 @@
   </main>
 {% endblock %}
 {% block footer %}{% include "partials/footer-kolam.njk" %}{% endblock %}
-{% block scripts %}<script type="module" src="/assets/js/home/board.js"></script>{% endblock %}
+{% block scripts %}
+  <link rel="modulepreload" href="/assets/js/home/layouts.js">
+  <link rel="modulepreload" href="/assets/js/kolam/geometry.js">
+  <link rel="modulepreload" href="/assets/js/kolam/gates.js">
+  <link rel="modulepreload" href="/assets/js/kolam/ball.js">
+  <script type="module" src="/assets/js/home/board.js"></script>
+{% endblock %}

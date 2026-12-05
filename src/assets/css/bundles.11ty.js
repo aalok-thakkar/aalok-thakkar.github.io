@@ -8,12 +8,13 @@
 
 import { readFileSync } from "node:fs";
 import { transform } from "lightningcss";
+import { homeLayoutCss } from "../../../lib/home-layout-css.js";
 
 const SOURCE_DIR = new URL(".", import.meta.url);
 const LAYER_ORDER = "@layer tokens, base, theme-elements, components, pages, theme, print;";
-const FONT_IMPORT = "@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;700&display=swap');";
 
 const CLASSIC = [
+  ["tokens", "fonts.css"],
   ["tokens", "tokens.css"],
   ["base", "base.css"],
   ["components", "components.css"],
@@ -22,24 +23,25 @@ const CLASSIC = [
   ["pages", "pages.css"],
 ];
 const KOLAM = [...CLASSIC, ["theme-elements", "palette.css"], ["theme-elements", "kolam-elements.css"], ["theme", "kolam-theme.css"]];
-// The home page: the kolam board, on its own stylesheet.
-const HOME = [["tokens", "palette.css"], ["pages", "home.css"]];
-// The home page uses Work Sans at 600 as well.
-const HOME_FONT = "@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&display=swap');";
+// The home page: the kolam board, on its own stylesheet. A part may be a
+// function that returns CSS: the board layouts are generated from layouts.js.
+const HOME = [["tokens", "fonts.css"], ["tokens", "palette.css"], ["pages", "home.css"], ["pages", homeLayoutCss]];
 
 const BUNDLES = [
   { output: "/assets/css/classic.css", parts: CLASSIC },
   { output: "/assets/css/kolam.css", parts: KOLAM },
-  { output: "/assets/css/home.css", parts: HOME, font: HOME_FONT },
+  { output: "/assets/css/home.css", parts: HOME },
 ];
 
 function layerBlock([layer, file]) {
-  const css = readFileSync(new URL(file, SOURCE_DIR), "utf8");
+  const css = typeof file === "function" ? file() : readFileSync(new URL(file, SOURCE_DIR), "utf8");
   return `@layer ${layer} {\n${css}\n}`;
 }
 
-function buildBundle(parts, font) {
-  const source = [LAYER_ORDER, font || FONT_IMPORT, ...parts.map(layerBlock)].join("\n");
+// Work Sans is loaded by a <link> in partials/head.njk, not imported here,
+// so the browser fetches it alongside the stylesheet.
+function buildBundle(parts) {
+  const source = [LAYER_ORDER, ...parts.map(layerBlock)].join("\n");
   const { code } = transform({ filename: "bundle.css", code: Buffer.from(source), minify: true });
   return code.toString();
 }
@@ -52,5 +54,5 @@ export const data = {
 };
 
 export function render(data) {
-  return buildBundle(data.bundle.parts, data.bundle.font);
+  return buildBundle(data.bundle.parts);
 }

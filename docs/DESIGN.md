@@ -9,6 +9,7 @@ How the site is put together, for changes to how it looks or works. To change wh
 | `eleventy.config.js` | Build settings: passthrough copy, YAML data, Markdown, filters, URLs |
 | `lib/markdown.js` | Markdown settings and the `[[term]]` tooltip expansion |
 | `lib/filters.js` | Template filters: `markdown`, `markdownInline`, `coauthors`, `longDate`, `newsByYear`, `canonicalUrl`, `personJsonLd`, `imageDimensions` |
+| `lib/home-layout-css.js` | The home board layouts written as CSS |
 | `src/_includes/layouts/` | Page layouts (Nunjucks) |
 | `src/_includes/partials/` | Pieces shared by layouts |
 | `src/assets/css/` | Stylesheet sources, bundled at build time |
@@ -32,7 +33,7 @@ There are three designs. All extend `base.njk`, which writes the document, the h
 - **Classic** (`classic.njk`, stylesheet `/assets/css/classic.css`): off-white page, Clark headings, a `::`-separated text footer. Used by course pages (`course.njk` and its children), and single pages through `page.njk`: the 404 page (`not-found.njk`) and Rocq & Roll (`short-course.njk`).
 - **Kolam** (`kolam.njk`, stylesheet `/assets/css/kolam.css`): paper background, a kolam frame drawn around the title, a footer of coloured squares. Used by the section pages: research, publications, software, talks, teaching, grants, contact. A page can replace the title in `{% block title %}`. Each sets `accent` in its front matter; `base.njk` writes it as `<body data-accent="...">`, and `kolam-elements.css` maps it to the section colour (`--page`).
 
-- **Home** (`home.njk`, stylesheet `/assets/css/home.css`): boxes (name, intro, contact, grants, and links to research, publications and teaching) on a pulli grid, with a kolam drawn between them by `assets/js/home/board.js`. The script picks one of four layouts by width (`FULL_LAYOUT` from 1280 px, `WIDE_LAYOUT`, `MEDIUM_LAYOUT`, `NARROW_LAYOUT` below 600 px), places the boxes, and moves the news into the news box in the full layout; otherwise the news sits below the board. Box colours come from `data-colour`. The kolam footer is shared with the section pages.
+- **Home** (`home.njk`, stylesheet `/assets/css/home.css`): boxes (name, intro, contact, grants, and links to research, publications and teaching) on a pulli grid, with a kolam drawn between them by `assets/js/home/board.js`. The four layouts are in `assets/js/home/layouts.js` (`FULL_LAYOUT` from 1280 px, `WIDE_LAYOUT`, `MEDIUM_LAYOUT`, `NARROW_LAYOUT` below 600 px). `lib/home-layout-css.js` writes them into `home.css` as container queries, so the boxes are in place before any script runs and the page does not move as it loads; the script draws the kolam and moves the news into the news box in the full layout (otherwise the news sits below the board). Change a layout in `layouts.js` only. Box colours come from `data-colour`. The kolam footer is shared with the section pages.
 
 Course layouts: `course.njk` (title, optional artwork, page body), `course-home.njk` (logistics and links tables), `course-page.njk` (heading above the artwork and a back link) and `course-lectures.njk` (schedule table from `partials/schedule-cage.njk`).
 
@@ -40,15 +41,15 @@ Content on every page sits in `<main id="content">`. Headings run h1 (page title
 
 ## Head and metadata
 
-`partials/head.njk` writes the title, description, canonical URL, Open Graph and Twitter tags, the favicon (`src/favicon.svg`, with `src/apple-touch-icon.png` rendered from it) and the stylesheet. A page with `noindex: true` (the 404 page) gets a robots `noindex` tag instead of the canonical and preview tags, and is left out of `src/sitemap.njk`. The home page also carries JSON-LD for a Person, built by `personJsonLd` from `site.yaml`.
+`partials/head.njk` writes the title, description, canonical URL, Open Graph and Twitter tags, the favicon (`src/favicon.svg`, with `src/apple-touch-icon.png` rendered from it), the Work Sans stylesheet from Google Fonts (weights 300, 400, 500 and 700; a layout can set `fontWeights`, as the home page does) and the site stylesheet. `fonts.css` defines a stand-in for Work Sans, Arial scaled to its width, so text does not move when the font arrives. A page with `noindex: true` (the 404 page) gets a robots `noindex` tag instead of the canonical and preview tags, and is left out of `src/sitemap.njk`. The home page also carries JSON-LD for a Person, built by `personJsonLd` from `site.yaml`.
 
 ## CSS
 
-`src/assets/css/bundles.11ty.js` builds three stylesheets (classic, kolam, and home, which is `palette.css` and `home.css` only), wrapping each source file in a cascade layer and minifying with lightningcss. Layers, from weakest to strongest:
+`src/assets/css/bundles.11ty.js` builds three stylesheets (classic, kolam, and home, which is `fonts.css`, `palette.css`, `home.css` and the layout rules from `lib/home-layout-css.js`), wrapping each source file in a cascade layer and minifying with lightningcss. Layers, from weakest to strongest:
 
 | Layer | Files |
 |---|---|
-| `tokens` | `tokens.css`: Clark font face, colours (light and dark), spacing, widths, reduced motion |
+| `tokens` | `fonts.css`: the Work Sans stand-in; `tokens.css`: Clark font face, colours (light and dark), spacing, widths, reduced motion |
 | `base` | `base.css`: reset, page grid, typography, links, images |
 | `theme-elements` | `palette.css`: kolam palette and `data-accent` colours; `kolam-elements.css`: element styles (kolam only) |
 | `components` | `components.css`, `publications.css`: shared components and the phone layout |

@@ -6,7 +6,7 @@
 :root {
   --page: var(--vermilion);
 
-  --font-display: 'Work Sans', system-ui, sans-serif;
+  --font-display: 'Work Sans', 'Work Sans Fallback', system-ui, sans-serif;
   --bg: var(--paper);
   --bg-elev: var(--paper);
   --text: var(--charcoal);
