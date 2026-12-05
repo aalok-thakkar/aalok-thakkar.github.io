@@ -4,6 +4,12 @@ author: Aalok Thakkar
 email: aalok@altcarbon.com
 # Default image for link previews (Open Graph).
 image: /webpage_files/colour-image.png
+# Codes that prove ownership to search engines, written as meta tags on the
+# home page. google: the content value of the google-site-verification tag
+# from Search Console (HTML tag method); bing: the msvalidate.01 value from
+# Bing Webmaster Tools. Leave out a key to write no tag.
+verification:
+  google: XqMu1rD5j1fJPC_m0nb1Hk5KOy5qLCsPAh2RwVP73JI
 # Structured data (JSON-LD) on the home page, read by search engines.
 person:
   alternateName: આલોક ઠક્કર
