@@ -26,6 +26,8 @@ body { container: board / inline-size; }
 #kolam-c .ball { fill: var(--muted); opacity: 0.85; pointer-events: none; }
 #kolam-c .pulli { fill: var(--muted); opacity: 0.45; pointer-events: none; }
 #kolam-c .marker { stroke: var(--vermilion); stroke-linecap: round; opacity: 0; pointer-events: none; transition: opacity 120ms; }
+/* Below the wide layout (980 px) the kolam is not playable: no ball, no gate marker (board.js). */
+@container board (max-width: 979.98px) { #kolam-c .ball, #kolam-c .marker { display: none; } }
 
 .box { position: absolute; padding: 0.45%; display: flex; }
 .box[hidden] { display: none; }
@@ -43,15 +45,16 @@ body { container: board / inline-size; }
 .box.hover .face { transform: translateY(-3px); }
 .name h1 { margin: 0; font-size: min(calc(var(--u) * 0.68), 7cqw); font-weight: 500; line-height: 1.15; }
 .name span { font-size: calc(var(--u) * 0.29); color: var(--muted); }
-.intro .face { font-size: calc(var(--u) * 0.28); line-height: 1.5; }
+/* Body text in the boxes (intro, grants, contact, news) has one size. */
+.field { --text-body: calc(var(--u) * 0.28); }
+.intro .face { font-size: var(--text-body); line-height: 1.5; }
 .link .face { background: var(--face, var(--colour)); color: var(--on-colour, var(--paper)); }
 .link a { color: inherit; background: none; font-size: calc(var(--u) * var(--text-link, 0.2)); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .link a::after { content: ""; position: absolute; inset: 0; }
 .diamond { pointer-events: none; }
 .diamond .face { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); pointer-events: auto; }
 .circle .face { border-radius: 50%; margin: 3%; }
-.grants .face, .contact .face { font-size: calc(var(--u) * 0.24); line-height: 1.4; }
-.grants .face { font-size: calc(var(--u) * var(--text-grants, 0.24)); }
+.grants .face, .contact .face { font-size: var(--text-body); line-height: 1.4; }
 .grants strong { font-size: calc(var(--u) * var(--text-grants-title, 0.24)); }
 .grants strong, .contact strong { font-weight: 600; }
 #grants-date { font-size: calc(var(--u) * var(--text-grants-date, 0.2)); color: var(--muted); }
@@ -73,7 +76,7 @@ body { container: board / inline-size; }
 .news .face::-webkit-scrollbar { width: 8px; }
 .news .face::-webkit-scrollbar-thumb { background: var(--tan); border-radius: 4px; }
 .news .face::-webkit-scrollbar-track { background: transparent; }
-.news .face .news-item { font-size: max(13px, calc(var(--u) * 0.22)); grid-template-columns: calc(var(--u) * 0.75) 1fr; margin-bottom: calc(var(--u) * 0.18); }
+.news .face .news-item { font-size: var(--text-body); grid-template-columns: calc(var(--u) * 0.75) 1fr; margin-bottom: calc(var(--u) * 0.18); }
 .below h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font-size: 15px; font-weight: 600;
           letter-spacing: 0.14em; text-transform: uppercase; }
 .below h2::before { content: ""; width: 14px; height: 14px; background: var(--vermilion); }

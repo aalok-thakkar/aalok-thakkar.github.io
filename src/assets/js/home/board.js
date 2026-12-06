@@ -1,8 +1,9 @@
 // Home page (design C): the page's boxes sit on a pulli grid and a kolam runs through
 // the free cells around them. Loops that touch a box take its colour, and
-// hovering a box brings its loops forward. Clicking between two pulli opens
-// or closes the gate there. A ball rides the strand; opening and closing
-// gates changes the loop it is on and so where it goes. Shares the kolam
+// hovering a box brings its loops forward. In the wide and full layouts,
+// clicking between two pulli opens or closes the gate there, and a ball
+// rides the strand; opening and closing gates changes the loop it is on and
+// so where it goes. Shares the kolam
 // geometry, gates and ball with the title frame (../kolam/).
 
 import {
@@ -10,7 +11,7 @@ import {
 } from "../kolam/geometry.js";
 import { gateNear, showGateMarker } from "../kolam/gates.js";
 import { BALL_SPEED, BALL_DELAY_MS, startingBall, createBallDots, advanceBall, relinkBall, showBall } from "../kolam/ball.js";
-import { layoutFor } from "./layouts.js";
+import { FULL_LAYOUT, WIDE_LAYOUT, layoutFor } from "./layouts.js";
 
 const STRAND_C = 0.13;
 // Layouts in box units; the kolam's pulli are FINE times closer together.
@@ -24,6 +25,10 @@ const CIRCLES = ["teaching"];
 const CIRCLE_SCALE = 0.94;
 // How far the strand reaches from its pulli, with the stroke.
 const STRAND_REACH = 0.3;
+
+// Layouts in which the kolam can be played (gates and the ball): the wide
+// and full ones, from 980 px. home.css hides the ball and marker below that.
+const PLAY_LAYOUTS = [WIDE_LAYOUT, FULL_LAYOUT];
 
 // The boxes whose loops take their colour; the rest of the kolam stays tan.
 const COLOURED_BOXES = ["research", "publications", "teaching", "grants"];
@@ -219,8 +224,12 @@ function createBoard(layout) {
 
 
 
+function playable() {
+  return Boolean(board) && PLAY_LAYOUTS.includes(board.layout);
+}
+
 function onFieldMove(event) {
-  if (!board) return;
+  if (!playable()) return;
   const [x, y] = svgPoint(board.svg, event);
   showGateMarker(board, gateNear(board, x, y));
 }
@@ -230,7 +239,7 @@ function onFieldLeave() {
 }
 
 function onFieldClick(event) {
-  if (!board) return;
+  if (!playable()) return;
   const [x, y] = svgPoint(board.svg, event);
   const gate = gateNear(board, x, y);
   if (!gate) return;
@@ -269,7 +278,7 @@ function withSmallCorner(open) {
 function tick(now) {
   const dt = lastFrame === null ? 0 : Math.min(now - lastFrame, 100);
   lastFrame = now;
-  if (board) {
+  if (playable()) {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!still && now >= board.movesAt) board.ball = advanceBall(board, BALL_SPEED * dt / 1000);
     showBall(board);

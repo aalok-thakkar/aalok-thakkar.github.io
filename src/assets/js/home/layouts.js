@@ -16,7 +16,7 @@ export const WIDE_LAYOUT = {
 // text: font sizes in pulli spacings (--u) where they differ from home.css.
 export const FULL_LAYOUT = {
   cols: 24, rows: 13,
-  text: { link: 0.27, grants: 0.3, "grants-title": 0.36, "grants-date": 0.24 },
+  text: { link: 0.27, "grants-title": 0.36, "grants-date": 0.24 },
   boxes: {
     name: [1, 1, 8, 2], intro: [1, 4, 8, 3], contact: [1, 8, 8, 1], grants: [1, 10, 8, 2],
     research: [11, 1, 3, 3], publications: [10, 5, 5, 3], teaching: [11, 9, 3, 3],
