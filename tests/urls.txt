@@ -25,7 +25,8 @@
 /publications/defining-purpose-limited-secrets.html
 /publications/example-guided-synthesis-of-relational-queries-thesis.html
 /publications/example-guided-synthesis-of-relational-queries.html
-/publications/from-transformers-to-weighted-automata-towards-verification-of-large-language-models.html
+/publications/from-transformers-to-weighted-automata-towards-the-verification-of-large-language-models.html
+/publications/hardness-of-infinite-energy-puzzles.html
 /publications/heartbleed-a-formal-methods-perspective.html
 /publications/how-often-does-your-program-fail.html
 /publications/index.html

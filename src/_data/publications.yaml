@@ -9,14 +9,20 @@
   kind: conference
   entries:
     - title: Hardness of ‘Infinite Energy’ Puzzles
+      authors:
+        - Utkarsh Tiwari
+        - Utkarsh Thanvi
+        - Armaan Sethi
+        - Neeldhara Misra
+        - Aalok Thakkar
       venue:
         name: SOFSEM 2027
         url: https://sofsem2027.conf.uoi.gr/
       with:
         - Utkarsh Tiwari
         - Utkarsh Thanvi
-        - Neeldhara Misra
         - Armaan Sethi
+        - Neeldhara Misra
     - title: Bhartrhari’s Limitation Theorem
       authors:
         - Rhea
@@ -177,7 +183,7 @@
           url: /publications/publications/conference/compute2025-socratic/compute2025-socratic.pdf
         - type: arxiv
           url: https://arxiv.org/abs/2512.03501
-    - title: 'From Transformers to Weighted Automata: Towards Verification of Large Language Models'
+    - title: 'From Transformers to Weighted Automata: Towards the Verification of Large Language Models'
       authors:
         - Smayan Agarwal
         - Aslah Ahmad Faizi
