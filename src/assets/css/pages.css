@@ -29,7 +29,8 @@
 .notes-box p { margin: 0; }
 .schedule-days .col-n { width: 40px; }
 .schedule-days .col-time { width: 96px; white-space: nowrap; }
-.schedule-days .col-files { width: 150px; }
+.schedule-days .col-slides { width: 70px; white-space: nowrap; }
+.schedule-days .col-files { width: 220px; }
 .schedule-days .day { text-align: center; }
 .schedule-days .time { white-space: nowrap; }
 

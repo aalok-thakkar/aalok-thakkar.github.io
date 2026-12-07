@@ -1,22 +1,24 @@
 {# Lecture table grouped by day: schedule.days[].sessions[] with n, time,
-   topic and files (Markdown). #}
+   topic, slides and files (Markdown). #}
 <table class="cage schedule-days">
   <tbody>
   <tr>
     <th scope="col" class="col-n">Lecture</th>
     <th scope="col" class="col-time">Time</th>
     <th scope="col">Topic</th>
+    <th scope="col" class="col-slides">Slides</th>
     <th scope="col" class="col-files">Files</th>
   </tr>
   {% for day in schedule.days %}
   <tr>
-    <th scope="colgroup" colspan="4" class="day">{{ day.day }}</th>
+    <th scope="colgroup" colspan="5" class="day">{{ day.day }}</th>
   </tr>
   {% for session in day.sessions %}
   <tr>
     <td>{{ session.n }}</td>
     <td class="time">{{ session.time }}</td>
     <td>{{ session.topic | markdownInline | safe }}</td>
+    <td>{{ (session.slides or "") | markdownInline | safe }}</td>
     <td>{{ (session.files or "") | markdownInline | safe }}</td>
   </tr>
   {% endfor %}
