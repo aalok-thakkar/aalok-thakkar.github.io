@@ -15,7 +15,7 @@ artwork:
 notes:
   url: /rocq-roll.pdf
   label: Lecture notes
-  description: 41 pages, PDF. Begins with a pre-reading chapter for before the first lecture.
+  description: 53 pages, PDF. Begins with a pre-reading chapter for before the first lecture.
 schedule:
   days:
     - day: Monday, 7 December

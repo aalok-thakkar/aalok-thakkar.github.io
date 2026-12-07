@@ -147,7 +147,9 @@ Admitted.
 
 Lemma subst_self x t : subst x (Var x) t = t.
 Proof.
-  induction t as [y | t1 IH1 t2 IH2 | y T t1 IH | | | t1 IH1 t2 IH2 t3 IH3];
+  induction t
+    as [y | t1 IH1 t2 IH2 | y T t1 IH | |
+        | t1 IH1 t2 IH2 t3 IH3];
     simpl.
   - destruct (bool_decide (x = y)) eqn:Hb.
     + apply bool_decide_eq_true in Hb.

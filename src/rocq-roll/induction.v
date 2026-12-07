@@ -153,8 +153,8 @@ Proof.
   - destruct b; reflexivity.
   - simpl.
     Fail rewrite IH.
-    (* Rocq reports: Found no subterm matching "eval v (nnf_pol b p)"
-       in the current goal. *)
+    (* Rocq reports: Found no subterm matching
+       "eval v (nnf_pol b p)" in the current goal. *)
 Abort.
 
 (** The induction hypothesis [IH] is about the same [b] as the goal,
@@ -167,7 +167,8 @@ Theorem eval_nnf_pol v b p :
   = if b then eval v p else negb (eval v p).
 Proof.
   revert b.
-  induction p as [x | p IH | p IHp q IHq | p IHp q IHq]; intros b; simpl.
+  induction p as [x | p IH | p IHp q IHq | p IHp q IHq];
+    intros b; simpl.
   - destruct b; reflexivity.
   - rewrite IH.
     destruct b; destruct (eval v p); reflexivity.
@@ -204,7 +205,8 @@ Qed.
 Theorem is_nnf_nnf_pol b p : is_nnf (nnf_pol b p) = true.
 Proof.
   revert b.
-  induction p as [x | p IH | p IHp q IHq | p IHp q IHq]; intros b; simpl.
+  induction p as [x | p IH | p IHp q IHq | p IHp q IHq];
+    intros b; simpl.
   - destruct b; reflexivity.
   - exact (IH (negb b)).
   - destruct b; simpl; rewrite IHp; rewrite IHq; reflexivity.
@@ -534,7 +536,8 @@ Proof.
   lia.
 Qed.
 
-Example max_both (a b n : nat) : Nat.max a b < n -> a < n /\ b < n.
+Example max_both (a b n : nat) :
+  Nat.max a b < n -> a < n /\ b < n.
 Proof.
   intros H.
   assert (Ha : a < n) by lia.

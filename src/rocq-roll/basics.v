@@ -166,8 +166,9 @@ Qed.
 Example wrong : mynegb MyTrue = MyTrue.
 Proof.
   Fail reflexivity.
-  (* Rocq reports: Unable to unify "MyTrue" with "mynegb MyTrue".
-     That is, the two sides do not evaluate to the same value. *)
+  (* Rocq reports:
+       Unable to unify "MyTrue" with "mynegb MyTrue".
+     The two sides do not evaluate to the same value. *)
   Fail Qed.
   (* Rocq reports: Attempt to save an incomplete proof. A goal
      remains open, so [Qed] is refused. *)
@@ -248,7 +249,8 @@ Admitted.
     out an [unfold] for each of [mynand], [myandb] and [mynegb], then
     [reflexivity]. Step through to watch each one. *)
 
-Example test_mynand_false_l (b : MyBool) : mynand MyFalse b = MyTrue.
+Example test_mynand_false_l (b : MyBool) :
+  mynand MyFalse b = MyTrue.
 Proof.
   (* FILL IN HERE *)
 Admitted.

@@ -1,1 +1,6 @@
 -Q . RR
+basics.v
+formulas.v
+induction.v
+stlc.v
+safety.v
