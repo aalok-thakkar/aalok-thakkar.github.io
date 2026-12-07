@@ -1,6 +1,7 @@
-{# Classic page for a short course: artwork, a box linking the notes, the
-   page content, then the schedule table. #}
-{% extends "layouts/page.njk" %}
+{# Kolam page for a short course: the heading in a kolam frame, artwork, a
+   box linking the notes, the page content, then the schedule table. #}
+{% extends "layouts/kolam.njk" %}
+{% block title %}{{ heading }}{% endblock %}
 {% block main %}
       <figure class="artwork">
         {% set size = artwork.src | imageDimensions(page.inputPath) %}

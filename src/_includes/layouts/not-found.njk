@@ -1,5 +1,7 @@
-{# 404 page: the page content, then a random couplet from quotes404.yaml. #}
-{% extends "layouts/page.njk" %}
+{# 404 page (kolam design, without the title frame): the page content,
+   then a random couplet from quotes404.yaml. #}
+{% extends "layouts/kolam.njk" %}
+{% block title %}<strong>{{ section }}</strong>{% endblock %}
 {% block main %}
       {{ content | safe }}
       <div id="quote-container" data-report="mailto:{{ site.email }}?subject=Broken%20Link%20Report&amp;body=I%20found%20a%20broken%20link%20on%20the%20404%20page.%20The%20URL%20I%20was%20trying%20to%20reach%20was:%20"></div>
