@@ -18,19 +18,19 @@ schedule:
   days:
     - day: Monday, 7 December
       sessions:
-        - { n: 1, time: "09:00–10:20", topic: "Introduction to Rocq: definitions, functions and proofs", files: "[basics.v](/rocq-roll/basics.v)" }
-        - { n: 2, time: "14:00–15:20", topic: "Inductive types, recursive functions and proofs by induction", files: "[induction.v](/rocq-roll/induction.v), [`_RocqProject`](/rocq-roll/_RocqProject)" }
+        - { n: 1, time: "09:00–10:20", topic: "Introduction to Rocq: definitions, functions and proofs", files: "[slides](/rocq-roll/lecture-1.pdf), [basics.v](/rocq-roll/basics.v)" }
+        - { n: 2, time: "14:00–15:20", topic: "Inductive types, recursive functions and proofs by induction", files: "[slides](/rocq-roll/lecture-2.pdf), [formulas.v](/rocq-roll/formulas.v), [induction.v](/rocq-roll/induction.v), [`_RocqProject`](/rocq-roll/_RocqProject)" }
     - day: Tuesday, 8 December
       sessions:
-        - { n: 3, time: "15:40–17:00", topic: "The simply typed lambda calculus in Rocq" }
+        - { n: 3, time: "15:40–17:00", topic: "The simply typed lambda calculus in Rocq", files: "[stlc.v](/rocq-roll/stlc.v)" }
     - day: Wednesday, 9 December
       sessions:
-        - { n: 4, time: "09:00–10:20", topic: "Progress, preservation and type safety" }
+        - { n: 4, time: "09:00–10:20", topic: "Progress, preservation and type safety", files: "[safety.v](/rocq-roll/safety.v)" }
 ---
 
 An introduction to interactive theorem proving in Rocq, taught by Aalok Thakkar and [TVH Prathamesh](https://krea.edu.in/about/faculty/sias/prathamesh-t-v-h/) at the [FP Launchpad PL Winter School 2026](https://fplaunchpad.org/winter-school-2026/), IIT Madras, 7–11 December 2026.
 
-The course starts with definitions, functions and proofs, moves to inductive types and proofs by induction, and ends with a formalisation of the simply typed lambda calculus and a proof of its type safety. Proofs are written in the SSReflect proof language.
+The course starts with definitions, functions and proofs, moves to inductive types and proofs by induction, and ends with a formalisation of the simply typed lambda calculus and a proof of its type safety. Proofs are written in standard Rocq tactic style.
 
 Familiarity with propositional and first-order logic is recommended. Bring a laptop set up as described below.
 
