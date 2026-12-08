@@ -50,6 +50,7 @@
 /publications/publications/exposition/mit_datathon/COVID19_slides.pdf
 /publications/publications/exposition/wpe2/wpe2.pdf
 /publications/publications/journal/AMM2018.pdf
+/publications/publications/journal/GanitaBharati2024.pdf
 /publications/publications/journal/NatComp2020.pdf
 /publications/publications/journal/npjDigMed.pdf
 /publications/publications/others/CNBC2025.pdf
@@ -63,6 +64,7 @@
 /publications/socraticai-transforming-llms-into-guided-cs-tutors-through-scaffolded-interaction.html
 /publications/super-spreader-businesses-and-risk-of-covid-19-transmission.html
 /publications/synthesis-of-sql-queries-from-natural-language-descriptions.html
+/publications/the-pataka-in-the-ganitakaumudi.html
 /publications/the-trust-a-protocol-needs.html
 /publications/verification-of-rewriting-based-query-optimizers.html
 /research/index.html

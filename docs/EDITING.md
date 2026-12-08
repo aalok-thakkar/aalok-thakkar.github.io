@@ -84,7 +84,7 @@ Entries sit under sections (Conference Publications, Journal Publications, ...),
 
 Link types: `pdf`, `arxiv`, `doi`, `link`, `slides`, `code`, `app`, `mirror`, `talk`. A coauthor listed in `people.yaml` is linked to their home page; add a line there (`Name: https://...`) to link a new coauthor everywhere. PDFs go under `src/publications/publications/`.
 
-An entry with `authors` gets a page at `/publications/<slug>.html`, and its title on the list links there. The page carries the tags Google Scholar reads, so `authors` must name everyone in the order the paper does, including Aalok Thakkar, and the same coauthors as `with`. The year comes from `details` or the venue name; for a journal, `details` reads `volume[:issue], pages (year)`, as in `125:8, 745-749 (2018)`. The build stops with a message if any of this does not hold, or if two papers get the same page name (give one a `slug`). Add the new page's URL to `tests/urls.txt`.
+An entry with `authors` gets a page at `/publications/<slug>.html`, and its title on the list links there. The page carries the tags Google Scholar reads, so `authors` must name everyone in the order the paper does, including Aalok Thakkar, and the same coauthors as `with`. The year comes from `details` or the venue name; for a journal, `details` reads `volume[:issue], pages (year)`, as in `125:8, 745-749 (2018)` or, for a double issue, `46:1-2, 35-62 (2024)`. The build stops with a message if any of this does not hold, or if two papers get the same page name (give one a `slug`). Add the new page's URL to `tests/urls.txt`.
 
 ### Talks and software
 

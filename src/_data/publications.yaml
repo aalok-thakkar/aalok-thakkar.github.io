@@ -338,6 +338,38 @@
 - title: Journal Publications
   kind: journal
   entries:
+    - title: The *Patākā* in the *Gaṇitakaumudī*
+      authors:
+        - Prasad A. Jawalgekar
+        - Bhumika Mittal
+        - K. Ramasubramanian
+        - Aalok Thakkar
+      venue:
+        name: Gaṇita Bhāratī
+      details: 46:1-2, 35-62 (2024)
+      with:
+        - Prasad A. Jawalgekar
+        - Bhumika Mittal
+        - K. Ramasubramanian
+      abstract: |-
+        The *Gaṇitakaumudī* of Nārāyaṇa Paṇḍita (1356 CE) is among the most ambitious mathematical works of medieval India. Its thirteenth chapter, the *Aṅkapāśa*, develops combinatorial enumeration as a subject in its own right and at a level of generality that, to our knowledge, has no earlier parallel in the tradition. This paper studies the *patākā* (“flag”), one of the chapter’s constructions. The *patākā* is a two-dimensional arrangement of the integers from 1 to *m*<sup>*n*</sup>, for integers *m*, *n* ≥ 2, organised according to the digit sums of the corresponding sequences. We provide the first complete algorithmic reconstruction of the procedure described in Nārāyaṇa’s verses and explain its underlying combinatorial structure.
+
+        The *patākā* gives a complete, duplicate-free enumeration of the sequences in [*m*]<sup>*n*</sup>, grouped by digit sum, with each digit-sum class occupying a single column and listed in reverse lexicographic order within it. Rather than generating and sorting all sequences, the construction produces this arrangement through an iterative procedure based on three auxiliary sequences introduced earlier in the *Aṅkapāśa*. This reveals the *patākā* to be a mathematically structured enumeration.
+
+        We further argue that the *patākā* reflects Nārāyaṇa’s abstraction of earlier combinatorial methods from prosody and music into a general framework for sequences over alphabets comprising digits from 1 to 9, which can be generalised to arbitrary size. By reconstructing the algorithm and identifying its mathematical meaning, the paper clarifies both the combinatorial significance of the *patākā* and its place in the development of Indian combinatorics.
+      bibtex: |-
+        @article{Jawalgekar2024,
+          author  = {Jawalgekar, Prasad A. and Mittal, Bhumika and Ramasubramanian, K. and Thakkar, Aalok},
+          title   = {The {Pat\={a}k\={a}} in the {Ga\d{n}itakaumud\={\i}}},
+          journal = {Ga\d{n}ita Bh\={a}rat\={\i}},
+          volume  = {46},
+          number  = {1-2},
+          pages   = {35-62},
+          year    = {2024}
+        }
+      links:
+        - type: pdf
+          url: /publications/publications/journal/GanitaBharati2024.pdf
     - title: Reopening businesses and risk of COVID-19 transmission
       authors:
         - Ashley O’Donoghue
