@@ -24,7 +24,7 @@ schedule:
         - { n: 2, time: "14:00–15:20", topic: "Inductive types, recursive functions and proofs by induction", slides: "[PDF](/rocq-roll/lecture-2.pdf)", files: "[formulas.v](/rocq-roll/formulas.v), [induction.v](/rocq-roll/induction.v), [`_RocqProject`](/rocq-roll/_RocqProject)" }
     - day: Tuesday, 8 December
       sessions:
-        - { n: 3, time: "15:40–17:00", topic: "The simply typed lambda calculus in Rocq", files: "[stlc.v](/rocq-roll/stlc.v)" }
+        - { n: 3, time: "15:40–17:00", topic: "The simply typed lambda calculus in Rocq", slides: "[PDF](/rocq-roll/lecture-3.pdf)", files: "[stlc.v](/rocq-roll/stlc.v)" }
     - day: Wednesday, 9 December
       sessions:
         - { n: 4, time: "09:00–10:20", topic: "Progress, preservation and type safety", files: "[safety.v](/rocq-roll/safety.v)" }
