@@ -24,7 +24,18 @@
         - Armaan Sethi
         - Neeldhara Misra
       abstract: 'Infinite Energy (by Light Potato, 2025) is a single-player puzzle in which one wires a network of sockets so that, after every power source is unplugged, energy keeps circulating and leaves every board energized. We study several variants of the game and the complexity of deciding whether an instance can be won. The variants can be played at https://infinite-energy-peer-review.netlify.app, which also has worked examples of the reduction techniques. The colorless game, with connectability given by an arbitrary matrix, is NP-hard (by reduction from Hamiltonian Path) and lies in PSPACE. We give a seven-socket instance winnable only by charging a temporary battery loop and then breaking it, so the natural “charge and keep” strategy fails. We reduce NP-membership to one conjecture: that every winnable instance has a winning play in which no socket is charged twice. Two variants bound the complexity more tightly. The unconstrained variant, in which connectability is unrestricted, is TC⁰-complete under AC⁰ Turing reductions (hence in L). The geometric variant, in which connectability is set by proximity of points in ℝᵏ, stays NP-hard for every fixed k ≥ 2 via reduction from Hamiltonian Path over grid graphs. The one-dimensional case is open. The colored variant is NP-hard, though a matching upper bound remains open.'
+      bibtex: |-
+        @inproceedings{Tiwari2027,
+          author        = {Tiwari, Utkarsh and Thanvi, Utkarsh and Sethi, Armaan and Thakkar, Aalok and Misra, Neeldhara},
+          title         = {Hardness of `Infinite Energy' Puzzles},
+          booktitle     = {52nd International Conference on Current Trends in Theory and Practice of Computer Science (SOFSEM 2027)},
+          year          = {2027},
+          eprint        = {2611.24918},
+          archiveprefix = {arXiv}
+        }
       links:
+        - type: pdf
+          url: /publications/publications/conference/sofsem2027/sofsem2027.pdf
         - type: arxiv
           url: https://arxiv.org/abs/2611.24918
     - title: Bhartrhari’s Limitation Theorem
@@ -37,6 +48,13 @@
       with:
         - Rhea
       abstract: 'In the Sambandha-samuddeśa of his *Vākyapadīya* (5th c. CE), Bhartṛhari argues that the relation between a word and its meaning cannot itself be signified. He then turns the claim on itself: to call the relation unsignifiable (*avācya*) is already to signify it. Herzberger and Herzberger named the passage “Bhartṛhari’s paradox” and read it as a genuine paradox; Houben read it as a paradox that Bhartṛhari solves. We argue that it is a theorem, not a paradox, and that this reconciles the two readings. Using a set-theoretic version of Lawvere’s fixed-point theorem, we show that the passage is a diagonal argument, of the same kind as Cantor’s theorem and the Liar. Its conclusion is a limitation theorem: no term of a language can signify that language’s own signification relation.'
+      bibtex: |-
+        @inproceedings{Rhea2027,
+          author    = {Rhea and Thakkar, Aalok},
+          title     = {Bhart{\d{r}}hari's Limitation Theorem},
+          booktitle = {Indian Conference on Logic and its Applications (ICLA 2027)},
+          year      = {2027}
+        }
       links:
         - type: pdf
           url: /publications/publications/conference/icla2027/icla2027.pdf
@@ -50,7 +68,18 @@
       with:
         - Bhumika Mittal
       abstract: 'Protocol verifiers check whether a protocol meets a security goal under stated trust assumptions, such as that a key is never leaked, a value is fresh, or a channel is authentic. They do not say which of those assumptions the goal needs. Rowe, Guttman and Liskov asked for the weakest assumptions under which a protocol achieves a goal and left the question open. We answer it for assumptions about keys, values and channels. Call a run that violates the goal an attack, and the assumptions that would rule it out its stopping set. The least a protocol must trust to meet a goal is exactly the set of minimal ways to stop all of its minimal attacks. Several such sets may exist. The answer becomes unique once either/or assumptions are allowed, and it is a single set exactly when every minimal attack is stopped by a single assumption. A Galois connection between assumptions and goals explains why: a goal may end in “or”, but its hypothesis may not. The same structure gives the trust needed by a conjunction of goals and an exact condition under which composed protocols need no extra trust. To compute the answer, a loop asks a verifier whether a candidate suffices, records what stops each attack it reports, and recomputes the candidates. Deciding whether some trust of at most k assumptions suffices is NP-hard. With a bounded analyser of our own and with CPSA, the loop finds the weakest trust for 18 goals over ten protocols and their variants, and on each it agrees with evaluating every trust using the same verifier. The answers include an assumption that our model of the adopted fix of Kerberos PKINIT states but the client’s authentication of the server does not need, and channel assumptions under which Needham-Schroeder meets its goal in a bounded model.'
+      bibtex: |-
+        @inproceedings{Mittal2026Trust,
+          author        = {Mittal, Bhumika and Thakkar, Aalok},
+          title         = {The Trust a Protocol Needs},
+          booktitle     = {International Conference on Information Systems Security (ICISS 2026)},
+          year          = {2026},
+          eprint        = {2610.09730},
+          archiveprefix = {arXiv}
+        }
       links:
+        - type: pdf
+          url: /publications/publications/conference/iciss2026-trust/iciss2026-trust.pdf
         - type: arxiv
           url: https://arxiv.org/abs/2610.09730
     - title: Defining Purpose Limited Secrets
@@ -63,7 +92,18 @@
       with:
         - Bhumika Mittal
       abstract: 'A cryptographic secret is issued for a purpose but grants a capability, and the capability is usually larger. Deployed systems state the purpose in policy and enforce only the capability. We make the purpose a property of the secret. A mechanism sees operations, not reasons, so a scheme enforces an admissible set *A*(*P*) of operations that stands in for a declared intended use *I*; whether *I* captures the human purpose is a modeling obligation that marks where policy takes over. Against the same *I* we define three regimes: under confinement an operation outside the intended use is infeasible, under mediation a trusted component refuses it, and under accountability use beyond a stated bound is possible but attributed to the holder. The confinement games, for unpredictability and indistinguishability, coincide with the key-query forms of functional-signature unforgeability and constrained-PRF pseudorandomness and correspond to simulation-secure functional encryption within its feasibility boundary; stated against *I*, they also register a predicate that permits too much. A payment token uses all three regimes on one secret: it pays one capped charge at one merchant, can be narrowed but not widened, is checked by the merchant, and identifies the withdrawing account if spent twice. Attenuation unforgeability reduces to unforgeable signatures and a collision-resistant hash without random oracles; traceability and non-frameability hold under discrete log and unforgeable signatures in the random-oracle model. We present this framework as a common specification against which existing primitives are stated and compared.'
+      bibtex: |-
+        @inproceedings{Mittal2026Secrets,
+          author        = {Mittal, Bhumika and Thakkar, Aalok},
+          title         = {Defining Purpose Limited Secrets},
+          booktitle     = {International Conference on Information Systems Security (ICISS 2026)},
+          year          = {2026},
+          eprint        = {2610.10010},
+          archiveprefix = {arXiv}
+        }
       links:
+        - type: pdf
+          url: /publications/publications/conference/iciss2026-secrets/iciss2026-secrets.pdf
         - type: arxiv
           url: https://arxiv.org/abs/2610.10010
     - title: Localising Stochasticity in Weighted Automata
@@ -76,7 +116,18 @@
       with:
         - Smayan Agarwal
       abstract: Weighted automata over the nonnegative reals form a fundamental model for quantitative languages. We show that, up to scaling, this model collapses to probabilistic automata. Concretely, we prove that every weighted automaton whose transition matrix has spectral radius strictly less than one can be normalised, by a semantics-preserving rescaling of transition weights, into an equivalent locally stochastic probabilistic automaton. Thus, finite-mass weighted automata and probabilistic automata coincide up to normalisation. The construction is effective and relies on Perron-Frobenius theory. We further characterise probabilistic automata by stochastic regular expressions equipped with a geometrically weighted star. Beyond the finite-mass setting, we show that the behaviour of an arbitrary weighted automaton admits a decomposition into an exponential growth rate and a normalised probabilistic component, separating quantitative growth from stochastic structure.
+      bibtex: |-
+        @inproceedings{Agarwal2026FSTTCS,
+          author        = {Agarwal, Smayan and Thakkar, Aalok},
+          title         = {Localising Stochasticity in Weighted Automata},
+          booktitle     = {Foundations of Software Technology and Theoretical Computer Science (FSTTCS 2026)},
+          year          = {2026},
+          eprint        = {2602.23805},
+          archiveprefix = {arXiv}
+        }
       links:
+        - type: pdf
+          url: /publications/publications/conference/fsttcs2026/fsttcs2026.pdf
         - type: arxiv
           url: https://arxiv.org/abs/2602.23805
     - title: How Often Does Your Program Fail?
@@ -90,7 +141,18 @@
       with:
         - Arnab Ray
       abstract: 'Software in production encounters inputs shaped by how it is used in practice. We study distribution-aware reliability estimation: given a program, its operational input distribution, and a condition of interest, determine how often that condition holds and certify the result with a guaranteed error bound. Symbolic and statistical methods offer two ways to answer this question. Symbolic methods reason about entire regions of the input space and can certify rates exactly, but often struggle with complex arithmetic or loops. Statistical methods instead sample inputs and apply concentration bounds. They are broadly applicable, but can require many samples when failures are rare. We bring these approaches together in a framework that includes both as special cases. Each estimator has three components: a mass estimator, a per-leaf confidence bound, and a symbolic closure rule. We prove that any instantiation satisfying three invariants returns an interval containing the true rate with confidence 1−δ, regardless of when it stops. The certified error has two parts: a statistical term, reduced by sampling, and a structural term, reduced by symbolic closure. Pure sampling and pure symbolic execution each reduce only one of these terms. Alternative choices of the components also allow the framework to support rare-event variance-reduction methods.'
+      bibtex: |-
+        @inproceedings{Ray2026,
+          author        = {Ray, Arnab and Thakkar, Aalok},
+          title         = {How Often Does Your Program Fail?},
+          booktitle     = {Automated Technology for Verification and Analysis (ATVA 2026)},
+          year          = {2026},
+          eprint        = {2609.20037},
+          archiveprefix = {arXiv}
+        }
       links:
+        - type: pdf
+          url: /publications/publications/conference/atva2026/atva2026.pdf
         - type: arxiv
           url: https://arxiv.org/abs/2609.20037
         - type: slides
@@ -103,6 +165,15 @@
         url: https://caisc2026.github.io/
       award: Best Paper Award
       abstract: Conway’s 99-graph problem asks whether a strongly regular graph with parameters srg(99,14,1,2) exists. We develop two complementary lines of attack. Fixing one vertex, the conditions λ=1 and μ=2 force its neighbourhood to be a perfect matching and determine every edge between that neighbourhood and the remaining vertices. For (99,14,1,2), the unresolved part is therefore a constrained 12-regular graph on 84 vertices. We encode this reduction in CP-SAT and validate it by recovering the unique srg(9,4,1,2). We also prove by exhaustive enumeration that no circulant graph on ℤ/99 satisfies more than 68.0% of the CAISc constraints, and we give a validated orbit formulation for prescribed automorphisms. We then study the partial-score search problem. Fourteen human-designed search configurations reached at most 69.43%. Separately, we supplied the scoring function to an evolutionary program-search system. It produced a degree-preserving 4-vertex-switch tabu search whose best verified artifact scores 70.73%. The generated move differs from those used in our own searches and crosses a plateau that was stable under them. These results do not resolve the existence problem, but they reduce the exact search space and improve the best verified partial construction found in our experiments.
+      bibtex: |-
+        @inproceedings{Thakkar2026CAISc,
+          author        = {Thakkar, Aalok},
+          title         = {A Forced-Structure Reduction and Verifiable Bounds for Conway's 99-Graph},
+          booktitle     = {CAISc 2026},
+          year          = {2026},
+          eprint        = {2608.11211},
+          archiveprefix = {arXiv}
+        }
       links:
         - type: pdf
           url: /publications/publications/conference/caisc2026/caisc2026.pdf
@@ -116,6 +187,24 @@
         name: ITiCSE 2026
       with:
         - Vaani Goenka
+      abstract: |-
+        Introductory computer science courses commonly use programming for instruction and assessment. This has several weaknesses because working code is not a reliable proxy for complete understanding. Elements of instruction – mathematics, a specific programming language, syntax, test-cases – all come together to conflate the boundaries and the specific purposes of these tools.
+
+        We propose a correctness-first pedagogical framework for introductory computer science that separating semantic reasoning from syntactic implementation. The framework structures problem solving into four epistemic stages: (1) blueprint specifications expressed as pre- and postconditions, (2) natural-language operational steps that make program behaviour explicit, (3) code implementation, and (4) proof of correctness. Central to this approach is a natural-language intermediate layer that enables students to reason about computation independently of programming syntax, making formal correctness reasoning accessible in early coursework.
+
+        We describe BOOP, a tool that implements this framework through lecture-integrated workflows and assignment support. BOOP is delivered via a web-based IDE and a VS Code extension, and provides automated checking of loop invariants and specifications. We report on a classroom deployment across two semesters (48 students). Qualitative analysis indicates earlier and more explicit engagement with correctness criteria, improved handling of edge cases, and increased willingness to reason beyond test inputs.
+
+        Our results suggest that correctness-first instruction is both pedagogically feasible in introductory CS courses and necessary for realigning assessment practices with foundational computational thinking goals in the presence of increasingly capable code-generation tools.
+      bibtex: |-
+        @inproceedings{Goenka2026,
+          author    = {Goenka, Vaani and Thakkar, Aalok},
+          title     = {A Correctness-First Introduction to Computer Science},
+          booktitle = {Proceedings of the 31st ACM Conference on Innovation and Technology in Computer Science Education V. 1 (ITiCSE 2026)},
+          publisher = {ACM},
+          pages     = {345--351},
+          year      = {2026},
+          doi       = {10.1145/3803400.3809367}
+        }
       links:
         - type: pdf
           url: /publications/publications/conference/iticse2026-correctness/iticse2026-correctness.pdf
@@ -129,6 +218,22 @@
         name: ITiCSE 2026
       with:
         - Ayush Thonge
+      abstract: |-
+        Large Language Models in programming education face a fundamental tension: while capable of generating correct solutions instantly, doing so undermines the struggle necessary for conceptual learning. We present Socratic AI, a VS Code-integrated tutor that addresses this through pedagogically-grounded Socratic dialogue constrained to withhold direct solutions.
+
+        Our core innovation is a stateful misconception detection mechanism that tracks student understanding across dialogue turns. Operating on a taxonomy of foundational programming errors (off-by-one, mutation vs. reassignment, return vs. print, async/parallel confusion), the system evaluates each student utterance to produce per-misconception verdicts (reinforced, weakened, introduced, absent) with certainty scores. These accumulate through small, incremental confidence score updates until a derived resolution threshold is achieved. This enables the tutor to persist on specific conceptual gaps rather than abandoning them when students deflect or express frustration. This stateful tracking enables two key capabilities: (i) the system adapts questioning intensity based on detected learner confidence signals, shifting from diagnostic probes to conceptual contrasts, and (ii) enforces purely Socratic constraints through multi-layered validation that blocks code generation, direct explanations, and multi-question responses. The system is implemented as a VS Code extension with Gemini-based classification back-end and cloud database persistence for longitudinal analysis.
+
+        In a preliminary deployment with 48 students, we observed increased question specificity, frequent learner articulation consistent with mental model revision, and reduced recurrence of targeted errors on similar tasks. We contribute a deployable architecture, a misconception taxonomy, and evidence that stateful tracking enables adaptive Socratic dialogue that scaffolds productive struggle rather than short-circuiting learning.
+      bibtex: |-
+        @inproceedings{Thonge2026,
+          author    = {Thonge, Ayush and Thakkar, Aalok},
+          title     = {A Good Rubber Duck Does Not Quack: Designing Socratic Scaffolding in AI Tutors},
+          booktitle = {Proceedings of the 31st ACM Conference on Innovation and Technology in Computer Science Education V. 1 (ITiCSE 2026)},
+          publisher = {ACM},
+          pages     = {196--202},
+          year      = {2026},
+          doi       = {10.1145/3803400.3809368}
+        }
       links:
         - type: pdf
           url: /publications/publications/conference/iticse2026-rubberduck/iticse2026-rubberduck.pdf
@@ -143,7 +248,19 @@
       with:
         - Vaanee Tripathi
       abstract: 'Computer science education has evolved extensively; however, systemic barriers still prevent students with visual impairments from fully participating. While existing research has developed specialized programming tools and assistive technologies, these solutions remain fragmented and often require complex technical infrastructure, which limits their classroom implementation. Current approaches treat accessibility as individual accommodations rather than integral curriculum design, creating gaps in holistic educational support. This paper presents a comprehensive framework for redesigning introductory computer science curricula to provide equitable learning experiences for students with visual impairments without requiring specialized technical infrastructure. The framework outlines five key components that together contribute a systematic approach to curriculum accessibility: accessible learning resources with pre-distributed materials and tactile diagrams, in-class learning kits with hands-on demonstrations, structured support systems with dedicated teaching assistance, an online tool repository, and psychosocial support for classroom participation. Unlike existing tool-focused solutions, this framework addresses both technical and pedagogical dimensions of inclusive education while emphasizing practical implementation in standard university settings. The design is grounded in universal design principles and validated through expert consultation with accessibility specialists and disability services professionals, establishing foundations for future empirical evaluation of learning outcomes and student engagement while serving as a template for broader institutional adoption.'
+      bibtex: |-
+        @inproceedings{Tripathi2025,
+          author    = {Tripathi, Vaanee and Thakkar, Aalok},
+          title     = {Accessibility Beyond Accommodations: A Systematic Redesign of Introduction to Computer Science for Students with Visual Impairments},
+          booktitle = {Computing Education Research (COMPUTE 2025)},
+          publisher = {Springer},
+          pages     = {156--168},
+          year      = {2025},
+          doi       = {10.1007/978-3-032-14583-3_11}
+        }
       links:
+        - type: pdf
+          url: /publications/publications/conference/compute2025-accessibility/compute2025-accessibility.pdf
         - type: arxiv
           url: https://arxiv.org/abs/2508.05056
         - type: doi
@@ -154,6 +271,15 @@
       venue:
         name: COMPUTE 2025
       abstract: Despite ongoing calls for inclusive and culturally responsive pedagogy in computing education, the teaching of algorithms remains largely decontextualized. Foundational computer science courses often present algorithmic thinking as purely formal and ahistorical, emphasizing efficiency, correctness, and abstraction. When history is mentioned, it usually centers on the modern development of digital computers, highlighting figures such as Turing, von Neumann, and Babbage. This narrow view misrepresents the origins of algorithmic reasoning and perpetuates a Eurocentric worldview that undermines equity and representation in STEM. In contrast, algorithmic thinking predates electronic computers by millennia and has deep roots in ancient civilizations including India, China, Babylon, and Egypt. Our work responds to this gap by embedding algorithm instruction in broader historical and cultural contexts, with particular attention to classical Indian contributions.
+      bibtex: |-
+        @inproceedings{Thakkar2025Ancient,
+          author        = {Thakkar, Aalok},
+          title         = {Ancient Algorithms for a Modern Curriculum},
+          booktitle     = {COMPUTE 2025, Best Practices Track},
+          year          = {2025},
+          eprint        = {2512.03507},
+          archiveprefix = {arXiv}
+        }
       links:
         - type: pdf
           url: /publications/publications/conference/compute2025-ancient/compute2025-ancient.pdf
@@ -168,7 +294,19 @@
       with:
         - Vaani Goenka
       abstract: 'Novice programmers frequently adopt a syntax-specific and test-case-driven approach, writing code first and adjusting until programs compile and test cases pass, rather than developing correct solutions through systematic reasoning. AI coding tools exacerbate this challenge by providing syntactically correct but conceptually flawed solutions. In this paper, we address the question of developing correctness-first methodologies to enhance computational thinking in introductory programming education. To this end, we introduce BOOP (Blueprint, Operations, OCaml, Proof), a structured framework requiring four mandatory phases: formal specification, language-agnostic algorithm development, implementation, and correctness proof. This shifts focus from making the code to understanding the code is correct. BOOP was implemented at Ashoka University using a VS Code extension and preprocessor that enforces constraints. Initial evaluation shows improved algorithmic reasoning and reduced trial-and-error debugging. Students reported better edge case understanding and problem decomposition, though some initially found the format verbose. Instructors observed stronger foundational skills compared to traditional approaches, suggesting that structured correctness-first approaches may significantly improve students’ computational thinking abilities.'
+      bibtex: |-
+        @inproceedings{Goenka2025,
+          author    = {Goenka, Vaani and Thakkar, Aalok},
+          title     = {BOOP: Write Right Code},
+          booktitle = {Computing Education Research (COMPUTE 2025)},
+          publisher = {Springer},
+          pages     = {89--105},
+          year      = {2025},
+          doi       = {10.1007/978-3-032-14583-3_7}
+        }
       links:
+        - type: pdf
+          url: /publications/publications/conference/compute2025-boop/compute2025-boop.pdf
         - type: arxiv
           url: https://arxiv.org/abs/2507.22085
         - type: doi
@@ -182,6 +320,15 @@
       with:
         - Karthik Sunil
       abstract: We present SocraticAI, a scaffolded AI tutoring system that integrates large language models (LLMs) into undergraduate Computer Science education through structured constraints rather than prohibition. The system enforces well-formulated questions, reflective engagement, and daily usage limits while providing Socratic dialogue scaffolds. Unlike traditional AI bans, our approach cultivates responsible and strategic AI interaction skills through technical guardrails, including authentication, query validation, structured feedback, and RAG-based course grounding. Initial deployment demonstrates that students progress from vague help-seeking to sophisticated problem decomposition within 2-3 weeks, with over 75% producing substantive reflections and displaying emergent patterns of deliberate, strategic AI use.
+      bibtex: |-
+        @inproceedings{Sunil2025,
+          author        = {Sunil, Karthik and Thakkar, Aalok},
+          title         = {SocraticAI: Transforming LLMs into Guided CS Tutors Through Scaffolded Interaction},
+          booktitle     = {COMPUTE 2025, Best Practices Track},
+          year          = {2025},
+          eprint        = {2512.03501},
+          archiveprefix = {arXiv}
+        }
       links:
         - type: pdf
           url: /publications/publications/conference/compute2025-socratic/compute2025-socratic.pdf
@@ -199,6 +346,22 @@
         - Smayan Agarwal
         - Aslah Ahmad Faizi
         - Shobhit Singh
+      abstract: |-
+        Large language models (LLMs) are increasingly deployed in safety-critical settings, yet their black-box nature makes it difficult to provide formal guaranties about their behavior. Existing verification approaches rely primarily on empirical probing and testing, leaving open the question of how to reason rigorously about general-purpose transformer architectures.
+
+        In this work, we establish a principled bridge between transformers and weighted automata, a classical model from formal language theory. This connection enables us to transfer verification tools from automata theory to the analysis of LLMs. Our contributions are twofold: First, we develop a formal correspondence between transformer architectures and weighted automata over reals, showing how distributional properties of LLMs can be captured within this framework. Second, we introduce an identity testing algorithm for weighted automata that provides a statistical method for distinguishing whether two stochastic models define the same distribution up to a tolerance threshold.
+
+        This work provides the first formal bridge between modern neural sequence models and classical automata theory, clarifying both the potential and the computational challenges for rigorous LLM verification.
+      bibtex: |-
+        @inproceedings{Agarwal2026DATAMOD,
+          author    = {Agarwal, Smayan and Faizi, Aslah Ahmad and Singh, Shobhit and Thakkar, Aalok},
+          title     = {From Transformers to Weighted Automata: Towards the Verification of Large Language Models},
+          booktitle = {From Data to Models and Back (DATAMOD 2025)},
+          publisher = {Springer},
+          pages     = {145--162},
+          year      = {2026},
+          doi       = {10.1007/978-3-032-25552-5_10}
+        }
       links:
         - type: pdf
           url: /publications/publications/conference/datamod2025/datamod2025.pdf
@@ -331,6 +494,8 @@
           year      = {2016}
         }
       links:
+        - type: pdf
+          url: /publications/publications/conference/icjms2016/icjms2016.pdf
         - type: arxiv
           url: https://arxiv.org/abs/1611.03919
         - type: doi
@@ -371,6 +536,8 @@
       links:
         - type: pdf
           url: /publications/publications/journal/GanitaBharati2024.pdf
+        - type: slides
+          url: https://bhumikamittal.in/slides/ichim26/#1
     - title: Reopening businesses and risk of COVID-19 transmission
       authors:
         - Ashley O’Donoghue
@@ -396,6 +563,17 @@
         - Frank J. DeFalco
         - Jennifer P. Stevens
       abstract: 'The true risk of a COVID-19 resurgence as states reopen businesses is unknown. In this paper, we used anonymized cell-phone data to quantify the potential risk of COVID-19 transmission in business establishments by building a Business Risk Index that measures transmission risk over time. The index was built using two metrics, visits per square foot and the average duration of visits, to account for both density of visits and length of time visitors linger in the business. We analyzed trends in traffic patterns to 1,272,260 businesses across eight states from January 2020 to June 2020. We found that potentially risky traffic behaviors at businesses decreased by 30% by April. Since the end of April, the risk index has been increasing as states reopen. There are some notable differences in trends across states and industries. Finally, we showed that the time series of the average Business Risk Index is useful for forecasting future COVID-19 cases at the county-level (P < 0.001). We found that an increase in a county''s average Business Risk Index is associated with an increase in positive COVID-19 cases in 1 week (IRR: 1.16, 95% CI: (1.1-1.26)). Our risk index provides a way for policymakers and hospital decision-makers to monitor the potential risk of COVID-19 transmission from businesses based on the frequency and density of visits to businesses. This can serve as an important metric as states monitor and evaluate their reopening strategies.'
+      bibtex: |-
+        @article{ODonoghue2021,
+          author  = {O'Donoghue, Ashley and Dechen, Tenzin and Pavlova, Whitney and Boals, Michael and Moussa, Garba and Madan, Manvi and Thakkar, Aalok and DeFalco, Frank J. and Stevens, Jennifer P.},
+          title   = {Reopening businesses and risk of {COVID-19} transmission},
+          journal = {npj Digital Medicine},
+          volume  = {4},
+          number  = {1},
+          pages   = {51},
+          year    = {2021},
+          doi     = {10.1038/s41746-021-00420-9}
+        }
       links:
         - type: pdf
           url: /publications/publications/journal/npjDigMed.pdf
@@ -520,6 +698,8 @@
           pages     = {50-54},
           year      = {2018}
         }
+      abstract: |-
+        We report on our ongoing work on automated verification of rewriting-based query optimizers. Rewriting-based query optimizers are a widely adapted in relational database architecture however, designing these rewrite systems remains a challenge. In this paper, we discuss automated termination analysis of optimizers where rewrite-rules are expressed in HoTTSQL. We discuss how it is not sufficient to reason about rule specific (local) properties such as semantic equivalence, and it is necessary to work with set-of-rules specific (global) properties such as termination and loop-freeness to prove correctness of the optimizer. We put forward a way to translate the rules in HoTTSQL to Term Rewriting Systems, opening avenues for the use of termination tools in the analysis of rewriting-based transformations of HoTTSQL database queries.
       links:
         - type: pdf
           url: /publications/publications/workshop/WST2018/wst2018.pdf
@@ -543,6 +723,10 @@
           month   = {May},
           year    = {2023}
         }
+      abstract: |-
+        The goal of program synthesis is to automatically generate programs that meet user intention. While a number of methods for expressing user intention has gained traction over the last five decades, programming-by-example has proven to be useful in domains where the user may not be able to articulate the desired program behavior as a logical specification but can describe it through demonstrative input-output examples.
+
+        This dissertation studies programming-by-example in the context of relational queries. It is a challenging and foundational problem; ideally, we would like a technique that is simultaneously: (a) scalable enough to be applicable to real-world instances, (b) expressive in terms of the kinds of queries that it can synthesize, and (c) fully automatic, so it requires minimal guidance from non-expert users. Significant progress has been made on this problem in recent years, and a variety of algorithms have been proposed, including algorithms based on evolutionary search, numerical relaxation, constraint solving, and counterexample-guided search. Each of these approaches require additional supervision in the form of templates to restrict the space of candidate programs and accelerate the search. In this line of work, we propose example-guided synthesis, a paradigm of techniques to eliminate the need for such instance-specific supervision by leveraging the underlying structure of the input-output examples. We present an example-guided algorithm for conjunctive queries, and then extend it to support expressive features such as disjunction, recursion, and comparison predicates, as well as learning in presence of noise. We implement this technique and demonstrate that it outperforms the state-of-the-art tools on a diverse set of benchmarks in terms of both, running time and the quality of examples.
       links:
         - type: pdf
           url: /publications/publications/thesis/thesis.pdf
@@ -662,6 +846,8 @@
           month  = {February},
           year   = {2022}
         }
+      abstract: |-
+        A natural language interface to a database is a system that allows an end-user to query a database using natural language expressions. Since 1980s, the construction of such interfaces for databases has attracted attention from both the database and natural language communities. This report addresses the problem of synthesizing relational queries, in a structured querying language like SQL, from natural language descriptions, which forms the core of these interfaces. We begin with a brief overview of the problem and its history, and then focus on three recent state-of-the art techniques: Neural Refinement, Type-driven Refinement, and Dual Specifications. We conclude with a discussion of their strengths and limitations.
       links:
         - type: pdf
           url: /publications/publications/exposition/wpe2/wpe2.pdf
@@ -708,6 +894,16 @@
         name: 'CIS 673: Computer-Aided Verification'
         url: https://www.cis.upenn.edu/~alur/cis673.html
       details: (2020)
+      abstract: |-
+        The Heartbleed Bug is a serious vulnerability in the popular OpenSSL cryptographic software library caused due to a buffer overflow error. This report surveys work in the domain of formal methods motivated by and targeted at this bug. We discuss the bug in detail, its causes, possible attacks, and its impact and then look at two tools, Flinder-SCA, which combines static and dynamic analysis for detecting Heartbleed and Angelix, a semantics-based automated repair tool which synthesizes a correct patch for the vulnerability using a test suite. We also review methods and practices to avoid security vulnerabilities in general, and especially those due to buffer errors, and conclude with a discussion on possible directions for future works.
+      bibtex: |-
+        @techreport{Thakkar2020Heartbleed,
+          author      = {Thakkar, Aalok},
+          title       = {Heartbleed: A Formal Methods Perspective},
+          institution = {University of Pennsylvania},
+          type        = {Course report, CIS 673: Computer-Aided Verification},
+          year        = {2020}
+        }
       links:
         - type: pdf
           url: /publications/publications/exposition/cis673/CIS673_report.pdf
