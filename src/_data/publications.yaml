@@ -339,6 +339,7 @@
   kind: journal
   entries:
     - title: The *Patākā* in the *Gaṇitakaumudī*
+      slug: pataka
       authors:
         - Prasad A. Jawalgekar
         - Bhumika Mittal

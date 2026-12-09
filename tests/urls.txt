@@ -34,6 +34,7 @@
 /publications/localising-stochasticity-in-weighted-automata.html
 /publications/mobius-synthesizing-relational-queries-with-recursive-and-invented-predicates.html
 /publications/modular-synthesis-of-reactive-systems.html
+/publications/pataka.html
 /publications/publications/conference/caisc2026/caisc2026.pdf
 /publications/publications/conference/compute2025-ancient/compute2025-ancient.pdf
 /publications/publications/conference/compute2025-socratic/compute2025-socratic.pdf
@@ -64,7 +65,6 @@
 /publications/socraticai-transforming-llms-into-guided-cs-tutors-through-scaffolded-interaction.html
 /publications/super-spreader-businesses-and-risk-of-covid-19-transmission.html
 /publications/synthesis-of-sql-queries-from-natural-language-descriptions.html
-/publications/the-pataka-in-the-ganitakaumudi.html
 /publications/the-trust-a-protocol-needs.html
 /publications/verification-of-rewriting-based-query-optimizers.html
 /research/index.html
