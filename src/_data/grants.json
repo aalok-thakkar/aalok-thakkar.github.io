@@ -1,6 +1,6 @@
 {
   "_comment": "Source of truth for /grants/. 'deadlines' holds officially announced ISO dates. Past dates stay; an entry with no date on or after today appears under 'Rolling, to be announced, or closed', marked closed with its last date. 'disciplines' lists discipline slugs (see DISC_GROUPS in src/assets/js/grants/taxonomy.js), or the wildcards 'all', 'stem' (all sciences, engineering and medicine) or 'hss' (all humanities and social sciences).",
-  "lastUpdated": "2026-12-09",
+  "lastUpdated": "2026-12-11",
   "grants": [
     {
       "id": "nsf-grfp",
@@ -10114,7 +10114,7 @@
       "region": "India and Germany",
       "amount": "Not stated on the DST portal",
       "duration": "Up to 9 years in two funding periods, with a mid-term evaluation",
-      "description": "Joint DST-DFG support for Indian research groups partnering with German universities on International Research Training Groups, which run structured doctoral training across both countries. Indian partners submit through the DST e-PMS portal (International Cooperation Division)."
+      "description": "Joint DST-DFG support for Indian research groups partnering with German universities on International Research Training Groups, which run structured doctoral training across both countries. Indian partners submit through the DST e-PMS portal (International Cooperation Division). Each side normally has five to ten experienced researchers with one spokesperson; funding can cover doctoral positions or fellowships for up to 48 months, dissertation costs, 6- to 12-month reciprocal research stays, workshops and staff visits."
     },
     {
       "id": "branco-weiss-fellowship",
@@ -13472,8 +13472,8 @@
       "deadlineNote": "Open call for 2028-29 runs 15 January to 15 March 2027 (12:00 noon CET). Each category closes early once 72 eligible applications are received.",
       "region": "Open to scholars from the Netherlands and abroad",
       "duration": "5 or 10 months in Amsterdam",
-      "amount": "Residential fellowship (see 'What NIAS offers')",
-      "description": "Residential fellowships in Amsterdam for researchers in the humanities and social sciences. Applicants need at least three years of academic experience after the PhD; a permanent position is not required."
+      "amount": "Stipend of EUR 3,500 per month (up to EUR 35,000) if eligible, return travel up to EUR 1,500, and subsidised accommodation",
+      "description": "Residential fellowships in Amsterdam for researchers in the humanities and social sciences. Applicants need at least three years of academic experience after the PhD; a permanent position is not required. Fellows work full time and must be at NIAS at least four days a week; no institutional affiliation is required."
     },
     {
       "id": "collegium-helveticum-early-career",
@@ -21097,6 +21097,28 @@
       "amount": "Up to USD 50,000, including indirect costs up to 10%",
       "duration": "3–6 months",
       "description": "Short, ready-to-start projects that improve trustworthy AI-assisted research software and produce reusable open outputs. Individuals, informal teams, institutions and non-profits may apply without an institutional affiliation; for-profits are not eligible and outputs must be openly licensed."
+    },
+    {
+      "id": "aicctp-grants-round-6",
+      "name": "Australia–India Cyber and Critical Technology Partnership (AICCTP) Grants Round 6",
+      "funder": "Australian Government Department of Foreign Affairs and Trade (DFAT)",
+      "url": "https://www.dfat.gov.au/international-relations/themes/cyber-affairs-and-critical-technology/india-partnership",
+      "audience": [
+        "faculty"
+      ],
+      "disciplines": [
+        "computer-science",
+        "engineering",
+        "politics-law-policy"
+      ],
+      "deadlines": [
+        "2027-01-27"
+      ],
+      "deadlineNote": "Applications close 27 January 2027.",
+      "region": "Australia and India",
+      "amount": "AUD 100,000–200,000 per proposal",
+      "duration": "Up to 2 years",
+      "description": "Funds bilateral projects on trusted critical technologies, cyber and digital resilience, secure infrastructure, technical standards and technology governance across Australia, India and the Indo-Pacific. Indian institutions must partner with at least one Australian institution, which leads and receives the funds. Individuals cannot apply."
     }
   ]
 }
