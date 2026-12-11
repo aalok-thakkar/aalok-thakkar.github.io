@@ -27,7 +27,7 @@ schedule:
         - { n: 3, time: "15:40–17:00", topic: "The simply typed lambda calculus in Rocq", slides: "[PDF](/rocq-roll/lecture-3.pdf)", files: "[stlc.v](/rocq-roll/stlc.v)" }
     - day: Wednesday, 9 December
       sessions:
-        - { n: 4, time: "09:00–10:20", topic: "Progress, preservation and type safety", files: "[safety.v](/rocq-roll/safety.v)" }
+        - { n: 4, time: "09:00–10:20", topic: "Progress, preservation and type safety", slides: "[PDF](/rocq-roll/lecture-4.pdf)", files: "[safety.v](/rocq-roll/safety.v)" }
 ---
 
 An introduction to interactive theorem proving in Rocq, taught by Aalok Thakkar and [TVH Prathamesh](https://krea.edu.in/about/faculty/sias/prathamesh-t-v-h/) at the [FP Launchpad PL Winter School 2026](https://fplaunchpad.org/winter-school-2026/), IIT Madras, 7–11 December 2026.
