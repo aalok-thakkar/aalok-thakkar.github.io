@@ -7,36 +7,33 @@ export const WIDE_LAYOUT = {
   cols: 20, rows: 9,
   boxes: {
     name: [1, 1, 7, 2], intro: [1, 3.5, 7, 3], contact: [1, 7, 7, 1],
-    grants: [9, 1, 10, 2],
     research: [9, 3.5, 2, 2], publications: [12, 3.5, 4, 2], teaching: [17, 3.5, 2, 2],
   },
 };
-// Full screen: three columns (name, intro, contact and grants; the three
+// Full screen: three columns (name, intro and contact; the three
 // links stacked; the news), all ending on the same row.
 // text: font sizes in pulli spacings (--u) where they differ from home.css.
 export const FULL_LAYOUT = {
-  cols: 24, rows: 13,
-  text: { link: 0.27, "grants-title": 0.36, "grants-date": 0.24 },
+  cols: 24, rows: 12,
+  text: { link: 0.27 },
   boxes: {
-    name: [1, 1, 8, 2], intro: [1, 4, 8, 3], contact: [1, 8, 8, 1], grants: [1, 10, 8, 2],
-    research: [11, 1, 3, 3], publications: [10, 5, 5, 3], teaching: [11, 9, 3, 3],
-    news: [16, 1, 7, 11],
+    name: [1, 1, 8, 2], intro: [1, 4, 8, 5], contact: [1, 10, 8, 1],
+    research: [11, 1, 3, 3], publications: [10, 4.5, 5, 3], teaching: [11, 8, 3, 3],
+    news: [16, 1, 7, 10],
   },
 };
 export const MEDIUM_LAYOUT = {
-  cols: 12, rows: 14,
+  cols: 12, rows: 11,
   boxes: {
     name: [1, 1, 10, 2], intro: [1, 3.5, 10, 2], contact: [1, 6, 10, 1],
     research: [1, 8, 2, 2], publications: [4, 8, 4, 2], teaching: [9, 8, 2, 2],
-    grants: [1, 11, 10, 2],
   },
 };
 export const NARROW_LAYOUT = {
-  cols: 7, rows: 19,
+  cols: 7, rows: 16,
   boxes: {
     name: [1, 1, 5, 2], intro: [1, 3.5, 5, 4], contact: [1, 8, 5, 1],
     publications: [1, 10, 5, 2], research: [1, 13, 2, 2], teaching: [4, 13, 2, 2],
-    grants: [1, 16, 5, 2],
   },
 };
 

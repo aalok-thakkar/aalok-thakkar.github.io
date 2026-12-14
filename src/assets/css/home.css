@@ -45,7 +45,7 @@ body { container: board / inline-size; }
 .box.hover .face { transform: translateY(-3px); }
 .name h1 { margin: 0; font-size: min(calc(var(--u) * 0.68), 7cqw); font-weight: 500; line-height: 1.15; }
 .name span { font-size: calc(var(--u) * 0.29); color: var(--muted); }
-/* Body text in the boxes (intro, grants, contact, news) has one size. */
+/* Body text in the boxes (intro, contact, news) has one size. */
 .field { --text-body: calc(var(--u) * 0.28); }
 .intro .face { font-size: var(--text-body); line-height: 1.5; }
 .link .face { background: var(--face, var(--colour)); color: var(--on-colour, var(--paper)); }
@@ -54,10 +54,8 @@ body { container: board / inline-size; }
 .diamond { pointer-events: none; }
 .diamond .face { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); pointer-events: auto; }
 .circle .face { border-radius: 50%; margin: 3%; }
-.grants .face, .contact .face { font-size: var(--text-body); line-height: 1.4; }
-.grants strong { font-size: calc(var(--u) * var(--text-grants-title, 0.24)); }
-.grants strong, .contact strong { font-weight: 600; }
-#grants-date { font-size: calc(var(--u) * var(--text-grants-date, 0.2)); color: var(--muted); }
+.contact .face { font-size: var(--text-body); line-height: 1.4; }
+.contact strong { font-weight: 600; }
 
 /* Without JavaScript (no "js" class on html) nothing places the boxes, so
    they sit in a plain grid with no kolam and the news below. */

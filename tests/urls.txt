@@ -8,7 +8,6 @@
 /contact/headshot.png
 /contact/index.html
 /favicon.svg
-/grants/grants.json
 /grants/index.html
 /index.html
 /logic-notes.pdf

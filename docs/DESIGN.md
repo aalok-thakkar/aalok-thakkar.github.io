@@ -34,11 +34,11 @@ There are three designs. All extend `base.njk`, which writes the document, the h
 - **Classic** (`classic.njk`, stylesheet `/assets/css/classic.css`): off-white page, Clark headings, a `::`-separated text footer. Used by course pages (`course.njk` and its children).
 - **Kolam** (`kolam.njk`, stylesheet `/assets/css/kolam.css`): paper background, a kolam frame drawn around the title, a footer of coloured squares. Used by the section pages (research, publications, software, talks, teaching, grants, contact) by Rocq & Roll (`short-course.njk`), by the 404 page (`not-found.njk`, titled "Error 404" with no frame), and by the paper pages (`paper.njk`): `src/publications/paper.njk` makes one page per entry of `publications.yaml` that has `authors`, from the list `lib/papers.js` builds. A page can replace the title in `{% block title %}`. Each sets `accent` in its front matter; `base.njk` writes it as `<body data-accent="...">`, and `kolam-elements.css` maps it to the section colour (`--page`).
 
-- **Home** (`home.njk`, stylesheet `/assets/css/home.css`): boxes (name, intro, contact, grants, and links to research, publications and teaching) on a pulli grid, with a kolam drawn between them by `assets/js/home/board.js`. The four layouts are in `assets/js/home/layouts.js` (`FULL_LAYOUT` from 1280 px, `WIDE_LAYOUT`, `MEDIUM_LAYOUT`, `NARROW_LAYOUT` below 600 px). `lib/home-layout-css.js` writes them into `home.css` as container queries, so the boxes are in place before any script runs and the page does not move as it loads; the script draws the kolam and moves the news into the news box in the full layout (otherwise the news sits below the board). Change a layout in `layouts.js` only. Box colours come from `data-colour`. Body text in the boxes (intro, contact, grants, news) shares one size, `--text-body`. The kolam can be played (gates open and close on click, a ball rides the strand) only in the wide and full layouts, from 980 px. The kolam footer is shared with the section pages.
+- **Home** (`home.njk`, stylesheet `/assets/css/home.css`): boxes (name, intro, contact, and links to research, publications and teaching) on a pulli grid, with a kolam drawn between them by `assets/js/home/board.js`. The four layouts are in `assets/js/home/layouts.js` (`FULL_LAYOUT` from 1280 px, `WIDE_LAYOUT`, `MEDIUM_LAYOUT`, `NARROW_LAYOUT` below 600 px). `lib/home-layout-css.js` writes them into `home.css` as container queries, so the boxes are in place before any script runs and the page does not move as it loads; the script draws the kolam and moves the news into the news box in the full layout (otherwise the news sits below the board). Change a layout in `layouts.js` only. Box colours come from `data-colour`. Body text in the boxes (intro, contact, grants, news) shares one size, `--text-body`. The kolam can be played (gates open and close on click, a ball rides the strand) only in the wide and full layouts, from 980 px. The kolam footer is shared with the section pages.
 
 Course layouts: `course.njk` (title, optional artwork, page body), `course-home.njk` (logistics and links tables), `course-page.njk` (heading above the artwork and a back link) and `course-lectures.njk` (schedule table from `partials/schedule-cage.njk`).
 
-Content on every page sits in `<main id="content">`. Headings run h1 (page title), h2 (sections), h3 (news years, grant names).
+Content on every page sits in `<main id="content">`. Headings run h1 (page title), h2 (sections), h3 (news years).
 
 ## Head and metadata
 
@@ -54,7 +54,7 @@ Content on every page sits in `<main id="content">`. Headings run h1 (page title
 | `base` | `base.css`: reset, page grid, typography, links, images |
 | `theme-elements` | `palette.css`: kolam palette and `data-accent` colours; `kolam-elements.css`: element styles (kolam only) |
 | `components` | `components.css`, `publications.css`: shared components and the phone layout |
-| `pages` | `grants.css`, `pages.css`: single pages |
+| `pages` | `pages.css`: single pages |
 | `theme` | `kolam-theme.css`: kolam overrides of components, the title frame (kolam only) |
 
 A later layer wins over an earlier one whatever the selector, so a kolam override does not need a stronger selector. Colours and sizes belong in `tokens.css` (or the kolam palette in `kolam-elements.css`) as custom properties; components use the properties. Text colours must keep a contrast of at least 4.5:1 against their background (`npm run lighthouse` checks this).
@@ -62,12 +62,11 @@ A later layer wins over an earlier one whatever the selector, so a kolam overrid
 ## Scripts
 
 - `assets/js/kolam/`: the kolam frame around section titles, and the geometry, gates and ball the home board shares. `geometry.js` (grid, loops, SVG, drawing in), `gates.js` (gate positions, seeded random), `ball.js` (the moving dot), `frame.js` (setup and events). Clicking between two dots opens or closes a gate. The drawing is decorative and `aria-hidden`; it stays still under reduced motion.
-- `assets/js/grants/`: the grants page. `main.js` loads `/grants/grants.json` and wires the rest: `taxonomy.js` (audiences and disciplines), `state.js` (shared page state), `filters.js`, `dates.js`, `calendar.js`, `lists.js`, `controls.js` (view switch, tabs, filters and the URL hash that records them), `html.js` (escaping).
 - `assets/js/quote-404.js`: rotates the couplets from `quotes404.yaml`, which the 404 layout embeds as JSON.
 
 - `assets/js/home/board.js`: the home page board (layouts, boxes, colours of loops by box, hover, news placement).
 
-Pages work without JavaScript apart from the grants lists, the kolam frame, the 404 quotes and the home board. The home page adds a `js` class to `<html>` with a one-line inline script; without it, `home.css` shows the boxes as a plain grid with the news below. The footer is plain HTML.
+Pages work without JavaScript apart from the kolam frame, the 404 quotes and the home board. The home page adds a `js` class to `<html>` with a one-line inline script; without it, `home.css` shows the boxes as a plain grid with the news below. The footer is plain HTML.
 
 ## Templates and Markdown
 

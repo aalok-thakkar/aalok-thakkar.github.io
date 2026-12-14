@@ -78,16 +78,6 @@ function markupErrors(text, where) {
   return errors;
 }
 
-function duplicateGrantIds(grants) {
-  const seen = new Set();
-  const errors = [];
-  for (const grant of grants.grants) {
-    if (seen.has(grant.id)) errors.push(`${DATA_DIR}/grants.json: duplicate id "${grant.id}"`);
-    seen.add(grant.id);
-  }
-  return errors;
-}
-
 function checkDataFiles(ajv) {
   const errors = [];
   for (const file of readdirSync(DATA_DIR).filter((name) => /\.(ya?ml|json)$/.test(name))) {
@@ -95,7 +85,6 @@ function checkDataFiles(ajv) {
     const data = parseData(path);
     errors.push(...schemaErrors(loadSchema(ajv, basename(file, extname(file))), data, path));
     errors.push(...collectStrings(data, []).flatMap((text) => markupErrors(text, path)));
-    if (file === "grants.json") errors.push(...duplicateGrantIds(data));
   }
   return errors;
 }

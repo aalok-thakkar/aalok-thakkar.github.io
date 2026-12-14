@@ -25,7 +25,7 @@ npm run build && npm run check
 - Text fields are Markdown: `*italic*`, `**bold**`, `[text](https://...)`. Links to other sites open in a new tab automatically.
 - `[[term]]` shows a tooltip with the definition of `term` from `src/_data/glossary.yaml`; `[[shown text|term]]` shows different text. A term missing from the glossary stops the build.
 - YAML values that contain `: ` or start with `[`, `*`, `'` or `"` must be quoted: `- "MA 208: Proofs and Programs"`.
-- Dates are written as text: news `date: 2027-01`, grant deadlines `"2027-01-29"`.
+- Dates are written as text: news `date: 2027-01`.
 - No inline styles, `<font>`, `<script>` or classes in content. The one allowed class is `bold-text`. Anything else is a design change.
 
 ## What to edit
@@ -33,14 +33,14 @@ npm run build && npm run check
 | To change | Edit |
 |---|---|
 | News on the home page | `src/_data/news.yaml` |
-| Home page intro, Gujarati name, grants line | front matter of `src/index.md` |
+| Home page intro, Gujarati name | front matter of `src/index.md` |
 | Research page | `src/_data/research.yaml` |
 | Publications | `src/_data/publications.yaml`; coauthor home pages in `src/_data/people.yaml` |
 | Software | `src/_data/software.yaml` |
 | Talks | `src/_data/talks.yaml`; slides in `src/talks/slides/` |
 | Teaching page | `src/_data/courses.yaml` |
 | A course's pages | `src/teaching/<term>/<course>/` |
-| Grants | `src/_data/grants.json`; sources to check in [grants-sources.md](grants-sources.md) |
+| Grants (a closed list; links to other lists) | `src/grants/index.md` |
 | Contact links and bio | `src/contact/index.md`; the third-person bio in `src/contact/bio.txt` |
 | Email address, site URL | `src/_data/site.yaml` |
 | Search-engine profile (job title, affiliations, profile links) | `person` in `src/_data/site.yaml` |
@@ -123,10 +123,6 @@ Each offering is a folder, for example `src/teaching/monsoon2026/dsa/`:
 - Images and PDFs sit in the same folder and are linked as `./file.pdf`.
 
 To start a new offering, copy a folder, rename the data file to match, and add the offering to `courses.yaml`.
-
-### Grants
-
-`src/_data/grants.json` holds every entry. Update `lastUpdated` when you edit it. The `_comment` field at the top describes the fields; `npm run check` validates them against `schemas/grants.schema.json` and rejects duplicate ids. The page reads the same file at `/grants/grants.json`.
 
 ### Files
 

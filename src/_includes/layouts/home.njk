@@ -1,4 +1,4 @@
-{# Home page: boxes on a pulli grid (name, intro, contact, grants, links to
+{# Home page: boxes on a pulli grid (name, intro, contact, links to
    research, publications and teaching, and the news on wide screens) with a
    kolam drawn between them by /assets/js/home/board.js. The script sizes and
    places the boxes and moves the news into its box when the layout has one.
@@ -31,9 +31,6 @@
         </div>
         <div class="box rect news" data-box="news" data-colour="charcoal">
           <div class="face"></div>
-        </div>
-        <div class="box rect grants" data-box="grants" data-colour="brown">
-          <div class="face"><strong>Grants and opportunities</strong><span>{{ grantsNote }} <a href="/grants/index.html">Browse</a></span><span id="grants-date">Updated {{ grants.lastUpdated | fullDate }}</span></div>
         </div>
         <div class="box rect contact" data-box="contact" data-colour="charcoal">
           <div class="face"><span><strong><a href="/contact/index.html">Get in touch</a></strong> &nbsp;{{ site.email | replace("@", " @ ") }}</span></div>

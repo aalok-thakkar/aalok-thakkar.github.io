@@ -26,12 +26,6 @@
   --accent-tint: rgba(20, 28, 46, 0.035);
   --accent-hover: #2a3654;
 
-  /* Audience colours (used by /grants/) */
-  --aud-students: #2a5cb8;
-  --aud-postdocs: #c97b3b;
-  --aud-faculty:  #3f8a55;
-  --aud-school:   #8a4fb0;
-
   /* Spacing scale */
   --sp-1: 4px;   --sp-2: 8px;   --sp-3: 12px;  --sp-4: 16px;
   --sp-6: 24px;  --sp-8: 32px;  --sp-12: 48px; --sp-16: 64px;
@@ -65,12 +59,6 @@
     --accent-tint: rgba(172, 186, 219, 0.05);
     --accent-hover: #d2dae9;
     --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.5);
-
-    /* Audience colours (dark) */
-    --aud-students: #8db1ff;
-    --aud-postdocs: #e8a06a;
-    --aud-faculty:  #76c08e;
-    --aud-school:   #c493e3;
   }
 }
 

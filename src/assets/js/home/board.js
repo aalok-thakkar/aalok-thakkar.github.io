@@ -31,7 +31,7 @@ const STRAND_REACH = 0.3;
 const PLAY_LAYOUTS = [WIDE_LAYOUT, FULL_LAYOUT];
 
 // The boxes whose loops take their colour; the rest of the kolam stays tan.
-const COLOURED_BOXES = ["research", "publications", "teaching", "grants"];
+const COLOURED_BOXES = ["research", "publications", "teaching"];
 
 // The top-left 2 x 2 block of pulli is a small closed kolam of its own, one
 // loop through all four, where the ball starts.
