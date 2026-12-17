@@ -82,6 +82,8 @@
           url: /publications/publications/conference/iciss2026-trust/iciss2026-trust.pdf
         - type: arxiv
           url: https://arxiv.org/abs/2610.09730
+        - type: slides
+          url: /talks/slides/ICISS-Trust-2026.pdf
     - title: Defining Purpose Limited Secrets
       authors:
         - Bhumika Mittal
@@ -106,6 +108,8 @@
           url: /publications/publications/conference/iciss2026-secrets/iciss2026-secrets.pdf
         - type: arxiv
           url: https://arxiv.org/abs/2610.10010
+        - type: slides
+          url: /talks/slides/ICISS-Secrets-2026.pdf
     - title: Localising Stochasticity in Weighted Automata
       authors:
         - Smayan Agarwal
