@@ -1,4 +1,12 @@
 # Talks, newest first. url is the slides or video, if any.
+- title: The Trust a Protocol Needs
+  url: /talks/slides/ICISS-Trust-2026.pdf
+  where: ICISS 2026, CMI
+  when: December 2026
+- title: Defining Purpose Limited Secrets
+  url: /talks/slides/ICISS-Secrets-2026.pdf
+  where: ICISS 2026, CMI
+  when: December 2026
 - title: How Often Does Your Program Fail?
   url: /talks/slides/ATVA-2026.pdf
   where: ATVA 2026, HKUST, Hong Kong
