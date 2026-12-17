@@ -134,6 +134,8 @@
           url: /publications/publications/conference/fsttcs2026/fsttcs2026.pdf
         - type: arxiv
           url: https://arxiv.org/abs/2602.23805
+        - type: slides
+          url: /publications/publications/conference/fsttcs2026/fsttcs2026-slides.pdf
     - title: How Often Does Your Program Fail?
       authors:
         - Arnab Ray
