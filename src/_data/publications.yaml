@@ -839,6 +839,26 @@
 - title: Expositions
   kind: report
   entries:
+    - title: Ramanujan–Nagell Equation
+      authors:
+        - Aalok Thakkar
+      venue:
+        name: Essay for National Mathematics Day
+      details: (2026)
+      abstract: |-
+        In 1913 Ramanujan asked whether $2^n - 7$ is a perfect square for any $n$ other than 3, 4, 5, 7 and 15. Nagell proved in 1948 that it is not. This essay, written for National Mathematics Day, traces indeterminate equations in India from the Śulbasūtras through Āryabhaṭa’s kuṭṭaka, Brahmagupta’s composition law (bhāvanā) and the cakravāla, and then presents a proof of the Ramanujan–Nagell theorem as a sequence of compositions in Brahmagupta’s sense.
+      bibtex: |-
+        @misc{Thakkar2026RamanujanNagell,
+          author = {Thakkar, Aalok},
+          title  = {Ramanujan--Nagell Equation},
+          note   = {Essay for National Mathematics Day},
+          month  = {December},
+          year   = {2026},
+          url    = {https://aalok-thakkar.github.io/blogs/ramanujan-nagell.pdf}
+        }
+      links:
+        - type: pdf
+          url: /blogs/ramanujan-nagell.pdf
     - title: Synthesis of SQL Queries from Natural Language Descriptions
       authors:
         - Aalok Thakkar

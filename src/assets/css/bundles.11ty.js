@@ -21,7 +21,7 @@ const CLASSIC = [
   ["components", "publications.css"],
   ["pages", "pages.css"],
 ];
-const KOLAM = [...CLASSIC, ["theme-elements", "palette.css"], ["theme-elements", "kolam-elements.css"], ["theme", "kolam-theme.css"]];
+const KOLAM = [...CLASSIC, ["theme-elements", "palette.css"], ["theme-elements", "kolam-elements.css"], ["pages", "post.css"], ["theme", "kolam-theme.css"]];
 // The home page: the kolam board, on its own stylesheet. A part may be a
 // function that returns CSS: the board layouts are generated from layouts.js.
 const HOME = [["tokens", "fonts.css"], ["tokens", "palette.css"], ["pages", "home.css"], ["pages", homeLayoutCss]];

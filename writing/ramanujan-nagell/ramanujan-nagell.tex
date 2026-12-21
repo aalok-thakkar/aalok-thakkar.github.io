@@ -1,0 +1,357 @@
+% Ramanujan–Nagell Equation. Build: latexmk -xelatex ramanujan-nagell.tex
+\documentclass[11pt]{article}
+
+\usepackage[a4paper, hmargin=30mm, top=28mm, bottom=30mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath, amsthm, mathtools}
+\usepackage{unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf, UprightFont=*-Regular,
+  BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setsansfont{LibertinusSans}[Extension=.otf, UprightFont=*-Regular,
+  BoldFont=*-Bold, ItalicFont=*-Italic]
+\setmathfont{LibertinusMath-Regular.otf}
+\newfontfamily\devanagarifont{Devanagari MT}[Script=Devanagari, Scale=MatchLowercase]
+\newcommand{\dev}[1]{{\devanagarifont #1}}
+% \skt: a Sanskrit term in running text, Devanagari in brackets.
+% \sktin: the same term inside brackets the text already opens.
+\newcommand{\skt}[2]{\textit{#1} (\dev{#2})}
+\newcommand{\sktin}[2]{\textit{#1} / \dev{#2}}
+
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[ragged]{footmisc}
+\usepackage{array}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{30,60,140}
+\usepackage[colorlinks, linkcolor=linkblue, urlcolor=linkblue, citecolor=linkblue]{hyperref}
+
+\setlength{\parskip}{0pt}
+\linespread{1.08}
+\setlength{\emergencystretch}{1.5em}
+
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem*{claim}{Claim}
+
+
+\title{Ramanujan–Nagell Equation}
+\author{Aalok Thakkar}
+\date{On the occasion of National Mathematics Day\\22 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent Srinivasa Ramanujan was born in Erode on 22 December 1887, and since 2012 India has marked his birthday as National Mathematics Day. It is a day for remembering a great man of mathematics, and I will attempt to do so by discussing an equation associated with him along with my proof of it.
+
+\section{A Question In A Madras Journal}
+
+In 1913, the year he first wrote to G.~H. Hardy, Ramanujan sent a short question to the \emph{Journal of the Indian Mathematical Society} (Question 464, volume 5, page 120). He had noticed that $2^n - 7$ is a perfect square for $n = 3, 4, 5, 7$ and $15$, and he asked whether there were other values.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$n$ & $2^n - 7$ & $x$ \\
+\midrule
+$3$ & $1$ & $1$ \\
+$4$ & $9$ & $3$ \\
+$5$ & $25$ & $5$ \\
+$7$ & $121$ & $11$ \\
+$15$ & $32761$ & $181$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In 1943, Norwegian mathematician Wilhelm Ljunggren posed the same problem independently, and in 1948, Trygve Nagell proved that the five solutions above are the only ones.\footnote{T. Nagell, ``The Diophantine equation $x^2 + 7 = 2^n$'', \emph{Arkiv för Matematik} 4 (1961), 185--187; the Norwegian original is in \emph{Norsk Matematisk Tidsskrift} 30 (1948), 62--64.} The equation
+\[
+x^2 + 7 = 2^n
+\]
+has carried both names ever since.
+
+\section{Where Did Ramanujan Learn Mathematics?}
+
+Ramanujan did not come from nowhere, but it is easy to claim too much about where he came from. His mathematical schooling, as far as it is recorded, was English. At fifteen he borrowed G.~S. Carr's \emph{A Synopsis of Elementary Results in Pure Mathematics} (London, 1886), a coaching book that lists several thousand formulas with little or no proof, and worked through it alone. Robert Kanigel tells the story in \emph{The Man Who Knew Infinity} (1991). There is no evidence that Ramanujan engaged with the mathematics developed in classical India, such as the works of Āryabhaṭa, Brahmagupta or Bhāskara.
+
+What can be said is that he grew up among people who computed, and who had computed for centuries. India has maintained a \href{https://bhavana.org.in/essentials-of-indian-astronomy-concepts-and-literature/}{long tradition of computational astronomy}, whose algorithms modern scholars have \href{https://bhavana.org.in/three-trails-to-san\%CC\%87gamagrama/}{studied for their accuracy}. It survived into his time in the making of almanacs (\sktin{pañcāṅga}{पञ्चाङ्ग}), and arithmetic done by hand, at length and with care, was a common skill. All I claim here is a continuity of method and not of texts.
+
+Ramanujan's $x^2 + 7 = 2^n$ is an indeterminate equation, an equation with several unknowns but a constraint that all of them must be integers. Ramanujan was a product of a civilisation that had considered similar indeterminate equations for millennia.
+
+\section{Indeterminate Equations In India}
+
+Indian mathematics has considered indeterminate equations for more than two thousand years: first in the building of altars, then in astronomy, and finally as a subject in its own right (see Datta and Singh's \emph{History of Hindu Mathematics}, Kim Plofker's \emph{Mathematics in India}, and Amartya Kumar Dutta's series \emph{Mathematics in India} in \emph{Bhāvanā}, Parts \href{https://bhavana.org.in/mathematics-in-india/}{1}, \href{https://bhavana.org.in/mathematics-in-india-2/}{2}, \href{https://bhavana.org.in/mathematics-in-india-5/}{5} and \href{https://bhavana.org.in/mathematics-in-india-6/}{6}).
+
+\subsection{Counting Bricks In The Śulbasūtras}
+
+The \skt{Śulbasūtras}{शुल्बसूत्र}, the ``rules of the cord'', are manuals for laying out and building the fire altars of the Vedic ritual. Those of Baudhāyana, Āpastamba, Kātyāyana and Mānava survive; they were composed in the first millennium BCE. Their mathematics is occasioned by the rite, but it is stated as general rules, and the constructions serve as demonstrations, as I argue in a \href{https://bhavana.org.in/the-act-as-knowledge/}{review of Staal's \emph{Agni}}. Besides geometry, they contain indeterminate problems.
+
+The altars are built in layers of bricks, under two kinds of condition: (i) the number of bricks and the area of each layer are fixed, and (ii) the joints between bricks in one layer must not lie over the joints in the layer below. One brick size cannot meet both, so the builders had to choose how many bricks of each size to use, and this is an indeterminate problem.
+
+The household altar (\sktin{gārhapatya}{गार्हपत्य}) in one version has five layers of $21$ square bricks each, and each layer covers one square unit (\sktin{vyāyāma}{व्यायाम}). If a layer has $x$ bricks of side $1/m$ and $y$ bricks of side $1/n$, with $m > n$, then
+\[
+x + y = 21, \qquad \frac{x}{m^2} + \frac{y}{n^2} = 1 .
+\]
+This system has exactly two solutions in positive integers,
+\[
+(x, y, m, n) = (9, 12, 6, 4) \quad\text{and}\quad (16, 5, 6, 3).
+\]
+
+The great falcon altar of the \skt{agnicayana}{अग्निचयन} is larger: five layers of $200$ bricks each, a thousand in all, each layer covering $7\frac{1}{2}$ square units, with bricks of several shapes. With four kinds of brick, the numbers $x, y, z, u$ of each kind and their areas $1/m, 1/n, 1/p, 1/q$ must satisfy
+\[
+x + y + z + u = 200, \qquad \frac{x}{m} + \frac{y}{n} + \frac{z}{p} + \frac{u}{q} = 7\tfrac{1}{2}.
+\]
+The bricks must also fit together into the outline of a falcon, which is not captured by an equation.
+
+\subsection{Āryabhaṭa's Kuṭṭaka}
+
+The first general method for linear indeterminate equations is in Āryabhaṭa's \skt{Āryabhaṭīya}{आर्यभटीय} of 499 CE, in two verses at the end of its chapter on mathematics. It finds whole numbers $x$ and $y$ with
+\[
+ay - bx = c,
+\]
+where $a$ is the dividend (\sktin{bhājya}{भाज्य}), $b$ the divisor (\sktin{hāra}{हार}) and $c$ the additive (\sktin{kṣepa}{क्षेप}). The method is called \emph{kuṭṭaka}, from \emph{kuṭṭ}, to crush: the larger coefficient is broken by the smaller, again and again, until the equation can be solved by inspection, and the solution is then carried back up. \href{https://bhavana.org.in/mathematics-in-india-5/}{Part 5} of Dutta's series works through the method in modern notation.
+
+For $26y - 7x = 1$, divide: $26 = 3 \cdot 7 + 5$, $7 = 1 \cdot 5 + 2$, $5 = 2 \cdot 2 + 1$. Each division turns the equation into one with smaller coefficients, and the last is solved by inspection. Working back through the quotients $3, 1, 2$ gives $y = 3$ and $x = 11$, and $26 \cdot 3 - 7 \cdot 11 = 1$.
+
+The kuṭṭaka was needed in astronomy, where the positions of planets are periodic and a date is recovered from remainders, and it became the centre of Indian algebra.
+
+\subsection{Brahmagupta's Composition Law}
+\label{sec:composition}
+
+Brahmagupta's \skt{Brāhmasphuṭasiddhānta}{ब्राह्मस्फुटसिद्धान्त} of 628 CE takes up the quadratic case in its chapter on the kuṭṭaka. The problem is the \emph{vargaprakṛti}, the ``square nature'': for a fixed positive integer $N$ that is not a square, find whole numbers $x$ and $y$ with
+\[
+N x^2 + z = y^2 .
+\]
+Here $x$ is the lesser root (\sktin{kaniṣṭha}{कनिष्ठ}), $y$ the greater root (\sktin{jyeṣṭha}{ज्येष्ठ}) and $z$, which may be positive or negative, the additive (\sktin{kṣepa}{क्षेप}).
+
+\paragraph{The law.} Brahmagupta's law of composition, the \skt{bhāvanā}{भावना}, states that solutions for the same $N$ can be combined. Write $(x, y; z)$ for a solution. If $(x_1, y_1; z_1)$ and $(x_2, y_2; z_2)$ are solutions, then so is
+\[
+(x_1, y_1; z_1) \odot (x_2, y_2; z_2) = (x_1 y_2 + x_2 y_1,\ N x_1 x_2 + y_1 y_2;\ z_1 z_2).
+\]
+The law rests on the identity
+\[
+(y_1^2 - N x_1^2)(y_2^2 - N x_2^2) = (y_1 y_2 + N x_1 x_2)^2 - N (x_1 y_2 + x_2 y_1)^2 ,
+\]
+which can be checked by expanding: both sides equal $y_1^2 y_2^2 + N^2 x_1^2 x_2^2 - N x_1^2 y_2^2 - N x_2^2 y_1^2$, since on the right the cross terms $2 N x_1 x_2 y_1 y_2$ cancel. One can also view the expression as norms of the numbers $y + x\sqrt{N}$, which multiply as
+\[
+(y_1 + x_1\sqrt{N})(y_2 + x_2\sqrt{N}) = (y_1 y_2 + N x_1 x_2) + (x_1 y_2 + x_2 y_1)\sqrt{N}.
+\]
+Calling $y^2 - N x^2$ the norm of $y + x\sqrt{N}$, the identity says that the norm of a product is the product of the norms.
+
+\paragraph{From one solution, infinitely many.} Composing a solution with additive $1$ with itself gives another solution with additive $1$, and a larger one:
+\[
+(x, y; 1) \odot (x, y; 1) = (2xy,\ N x^2 + y^2;\ 1).
+\]
+Repeating the step produces solutions without end. For $N = 2$, start from $2 \cdot 2^2 + 1 = 3^2$:
+\[
+(2, 3; 1) \odot (2, 3; 1) = (12, 17; 1), \qquad (12, 17; 1) \odot (12, 17; 1) = (408, 577; 1).
+\]
+
+\paragraph{Dividing through.} If $(x, y; z)$ is a solution and $k$ is any nonzero number, then $(x/k,\ y/k;\ z/k^2)$ is a solution in fractions, since dividing $N x^2 + z = y^2$ by $k^2$ preserves it. Composition and division together turn a solution with a small additive into one with additive $1$. Compose $(x, y; z)$ with itself and divide by $z$:
+\[
+(x, y; z) \odot (x, y; z) = (2xy,\ N x^2 + y^2;\ z^2) \ \longrightarrow\ \left(\frac{2xy}{z},\ \frac{N x^2 + y^2}{z};\ 1\right).
+\]
+When $z = -1$ the result is already whole, and when $z = \pm 2$ it is whole as well, because $N x^2 + y^2 = 2y^2 - z$ is then even.
+
+\paragraph{Brahmagupta's example.} Brahmagupta finds a solution to $92x^2 + 1 = y^2$, and writes that whoever solves it within a year is a mathematician. He starts by generalising this equation to $92x^2 + z = y^2$, where a solution with a small additive is easy to find. The nearest square to $92$ is $10^2$, and $92 \cdot 1^2 + 8 = 10^2$, so $(1, 10; 8)$ is a solution. Compose it with itself:
+\[
+(1, 10; 8) \odot (1, 10; 8) = (20, 192; 64).
+\]
+Divide by $8$, which divides the additive by $64$:
+\[
+\left(\tfrac{5}{2},\ 24;\ 1\right).
+\]
+This is a solution in fractions, $92 \cdot \tfrac{25}{4} + 1 = 24^2$. Compose it with itself once more:
+\[
+\left(\tfrac{5}{2}, 24; 1\right) \odot \left(\tfrac{5}{2}, 24; 1\right) = (120,\ 1151;\ 1),
+\]
+and the answer is whole:
+\[
+92 \cdot 120^2 + 1 = 1151^2 .
+\]
+
+\subsection{The Cakravāla}
+
+The law turns one solution into many, but it does not find the first. That was done by the \skt{cakravāla}{चक्रवाल}, the ``cyclic'' method. It is first attributed to Jayadeva, whose work survives only in quotations in Udayadivākara's commentary of 1073 CE, and it is set out in Bhāskara~II's \emph{Bījagaṇita} of 1150 CE.
+
+Bhāskara uses this method to find the smallest solution to $61x^2 + 1 = y^2$, which is
+\[
+(x, y) = (226153980,\ 1766319049).
+\]
+In the interest of brevity, we skip the details and point the reader to Dutta's article \href{https://bhavana.org.in/the-bhavana-in-mathematics/}{``The bhāvanā in Mathematics''}.
+
+\section{From Bhāvanā To Ramanujan's Equation}
+\label{sec:proof}
+
+Through a correspondence with \href{https://math.tifrbng.res.in/~aravinda/}{C.~S. Aravinda} last week, I got the idea of presenting the proof of the Ramanujan--Nagell theorem as a sequence of compositions in Brahmagupta's sense.
+
+\subsection{Composition}
+
+Section~\ref{sec:composition} stated the law for $N x^2 + z = y^2$. We will consider $N = -7$, for the equation $y^2 + 7x^2 = z$. In this section a pair $(x, y)$ stands for a solution of $x^2 + 7y^2 = z$. For such pairs, the law reads
+\[
+(x_1^2 + 7y_1^2)(x_2^2 + 7y_2^2) = (x_1x_2 - 7y_1y_2)^2 + 7(x_1y_2 + x_2y_1)^2 .
+\]
+That is, the numbers of the form $x^2 + 7y^2$ are closed under multiplication.
+
+Observe that the pair $(1, 1)$ gives $1^2 + 7 \cdot 1^2 = 8$. Composing it with itself gives $(1 - 7, 1 + 1) = (-6, 2)$, with additive $64$. Both entries are even, so we may halve them: $(-3, 1)$ has additive $64/4 = 16$. Dividing through by $2$ in this way, as in Section~\ref{sec:composition}, keeps the numbers small, so every composition below is followed by halving. For pairs $(x_1, y_1)$ and $(x_2, y_2)$ in which $x$ and $y$ have the same parity, define
+\[
+(x_1, y_1) \circ (x_2, y_2) = \left( \frac{x_1x_2 - 7y_1y_2}{2},\ \frac{x_1y_2 + x_2y_1}{2} \right).
+\]
+It is easy to see that both entries are integers and that the composition operation is both commutative and associative.
+
+\subsection{Powers Of The Seed}
+
+Start from the seed $r_1 = (1, 1)$, which gives $8 = 2^3$. Compose it with itself again and again, halving each time, and call the results the rows: $r_m = r_1 \circ r_1 \circ \cdots \circ r_1$, with $m$ copies of the seed. Each row $r_m = (x_m, y_m)$ satisfies
+\[
+x_m^2 + 7y_m^2 = 2^{m+2},
+\]
+and $r_a \circ r_b = r_{a+b}$. Here are the first thirteen rows.
+
+\begin{center}
+\begin{tabular}{rrrc}
+\toprule
+$m$ & $x_m$ & $y_m$ & $x_m^2 + 7y_m^2$ \\
+\midrule
+$1$ & $1$ & $\mathbf{1}$ & $2^{3}$ \\
+$2$ & $-3$ & $\mathbf{1}$ & $2^{4}$ \\
+$3$ & $-5$ & $\mathbf{-1}$ & $2^{5}$ \\
+$4$ & $1$ & $-3$ & $2^{6}$ \\
+$5$ & $11$ & $\mathbf{-1}$ & $2^{7}$ \\
+$6$ & $9$ & $5$ & $2^{8}$ \\
+$7$ & $-13$ & $7$ & $2^{9}$ \\
+$8$ & $-31$ & $-3$ & $2^{10}$ \\
+$9$ & $-5$ & $-17$ & $2^{11}$ \\
+$10$ & $57$ & $-11$ & $2^{12}$ \\
+$11$ & $67$ & $23$ & $2^{13}$ \\
+$12$ & $-47$ & $45$ & $2^{14}$ \\
+$13$ & $-181$ & $\mathbf{-1}$ & $2^{15}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Look at the bold entries. Whenever $y_m = \pm 1$, the row says $x_m^2 + 7 = 2^{m+2}$, which is a solution of Ramanujan's equation. The rows $m = 1, 2, 3, 5$ and $13$ give $x = 1, 3, 5, 11$ and $181$.
+
+Since composing with the seed gives $x_{m+1} = (x_m - 7y_m)/2$ and $y_{m+1} = (x_m + y_m)/2$, we can rewrite the sequence as
+\[
+y_{m+1} = y_m - 2y_{m-1}, \qquad x_m = y_m - 4y_{m-1}.
+\]
+Setting $y_0 = 0$ gives us the full table. Two questions remain: does every solution of Ramanujan's equation appear as a row, and does $y_m$ ever return to $\pm 1$ after $m = 13$?
+
+\subsection{Descent: Every Solution Is A Row}
+
+To see that every solution of Ramanujan's equation appears as a row, we undo the composition with the seed by composing with the mirror seed $(1, -1)$.
+
+From the recurrence, every $y_m$ is odd, since $y_{m+1} \equiv y_m \pmod 2$ and $y_1 = 1$, and $x_m \equiv y_m \pmod 4$, since $x_m = y_m - 4y_{m-1}$. We call a pair \emph{balanced} if $x$ and $y$ are odd and $x \equiv y \pmod 4$. So every row is balanced.
+
+\paragraph{Descent.} Let $(x, y)$ be balanced with $x^2 + 7y^2 = 2^{m+2}$ and $m \ge 2$. Composing with $(1, -1)$ and halving once more gives
+\[
+(x', y') = \left( \frac{x + 7y}{4},\ \frac{y - x}{4} \right),
+\]
+with $x'^2 + 7y'^2 = 2^{m+1}$. Both entries are integers because $x \equiv y \pmod 4$, and composing $(x', y')$ with the seed $(1, 1)$ gives back $(x, y)$.
+
+It is easy to see that the new pair is again balanced. So we can keep descending, halving the additive at every step, until we reach $x^2 + 7y^2 = 8$, where the only balanced pairs are $(1, 1)$ and $(-1, -1)$. Since composing with the seed undoes each step, every balanced solution of $x^2 + 7y^2 = 2^{m+2}$ is $\pm r_m$.
+
+\paragraph{The reduction.} Let $x^2 + 7 = 2^n$. Then $x$ is odd and $n \ge 3$; put $m = n - 2$. Exactly one of the pairs $(x, 1)$ and $(x, -1)$ is balanced, so by the descent it is $\pm r_m$, and $y_m = \pm 1$. This gives us:
+
+\begin{claim}
+Ramanujan's equation has a solution with $n = m + 2$ exactly when $y_m = \pm 1$.
+\end{claim}
+
+It remains to find every $m$ with $y_m = \pm 1$.
+
+\subsection{Even Exponents}
+
+If $n = 2k$ is even, the equation factors as
+\[
+(2^k - x)(2^k + x) = 7 .
+\]
+Both factors are positive and the first is the smaller, so, since $7$ is prime, $2^k - x = 1$ and $2^k + x = 7$. This gives $n = 4$ and $x = 3$, the row $m = 2$.
+
+\subsection{Odd Exponents: The Rows Modulo 8}
+
+If $n$ is odd, then so is $m = n - 2$. The case $m = 1$ gives $x = 1$. For odd $m \ge 3$, consider the rows modulo $8$:
+
+\begin{center}
+\begin{tabular}{l*{9}{c}}
+\toprule
+$m$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $\cdots$ \\
+\midrule
+$y_m \bmod 8$ & $1$ & $1$ & $7$ & $5$ & $7$ & $5$ & $7$ & $5$ & $\cdots$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+From $m = 3$ on, $y_m \equiv 7 \pmod 8$ for odd $m$ and $y_m \equiv 5 \pmod 8$ for even $m$. This follows by induction from $y_3 = -1$ and $y_4 = -3$, because the recurrence $y_{m+1} = y_m - 2y_{m-1}$ gives $7 - 2 \cdot 5 \equiv 5$ and $5 - 2 \cdot 7 \equiv 7 \pmod 8$.
+
+So for odd $m \ge 3$, $y_m = 1$ is impossible, and only $y_m = -1$ remains. The solutions of Ramanujan's equation are therefore $m = 1$, $m = 2$, and the odd $m \ge 3$ with $y_m = -1$. It remains to prove:
+
+\begin{claim}
+The equation $y_m = -1$ holds only for $m = 3, 5$ and $13$.
+\end{claim}
+
+\subsection{No Fourth Solution}
+
+Suppose $m < m_1$ and $y_m = y_{m_1} = -1$, and put $d = m_1 - m$. Since $r_{m_1} = r_m \circ r_d$, comparing second entries gives $(x_m y_d + x_d y_m)/2 = y_{m_1}$, that is, $(x_m y_d - x_d)/2 = -1$. So
+\[
+x_d = 2 + x_m y_d .
+\]
+For example, $m = 3$ and $m_1 = 13$ give $x_{10} = 57 = 2 + (-5)(-11)$. We will see that this identity fails whenever $3$ divides $d$, by reading both sides modulo a power of $7$.
+
+For this we need $x_d$ and $y_d$ modulo powers of $7$. If we compose the seed $(1, 1)$ with itself $d$ times without halving, we get a pair $(a_d, b_d)$ with $a_d = 2^{d-1}x_d$ and $b_d = 2^{d-1}y_d$. Composition without halving is multiplication of the numbers $a + b\sqrt{-7}$, so $a_d + b_d\sqrt{-7} = (1 + \sqrt{-7})^d$, and the binomial theorem gives
+\[
+a_d = \sum_{k} \binom{d}{2k}(-7)^k, \qquad b_d = \sum_{k} \binom{d}{2k+1}(-7)^k .
+\]
+Every term after the first carries a factor $7^k$.
+
+\begin{lemma}\label{lem:binomial}
+Let $7^l$ be the exact power of $7$ dividing $d$. Then
+\[
+2^{d-1}x_d \equiv 1 \quad\text{and}\quad 2^{d-1}y_d \equiv d \pmod{7^{l+1}} .
+\]
+If moreover $3$ divides $d$, then $2^d \equiv 1 \pmod{7^{l+1}}$.
+\end{lemma}
+
+\begin{proof}
+Write $v(s)$ for the exponent of $7$ in $s$. For $k \ge 1$, the identity $(2k + 1)\binom{d}{2k+1} = d\binom{d-1}{2k}$ gives
+\[
+v\!\left(\binom{d}{2k+1} 7^k\right) \ \ge\ l - v(2k+1) + k .
+\]
+If $v(2k + 1) = 0$, the right side is at least $l + 1$. If $v(2k + 1) = j \ge 1$, then $2k + 1 \ge 7^j$, so $k \ge (7^j - 1)/2 \ge j + 1$, and again the right side is at least $l + 1$. So every term of $b_d$ after the first is divisible by $7^{l+1}$, and $b_d \equiv d$. The identity $2k\binom{d}{2k} = d\binom{d-1}{2k-1}$ and the same estimate give $a_d \equiv 1$.
+
+For the second claim, put $t = d/3$, so that $v(t) = l$, and expand $2^d = 8^t = (1 + 7)^t$. For $j \ge 1$, the identity $j\binom{t}{j} = t\binom{t-1}{j-1}$ shows that the exponent of $7$ in $\binom{t}{j}7^j$ is at least $l - v(j) + j \ge l + 1$, because $j \ge 7^{v(j)} \ge v(j) + 1$. Hence $2^d \equiv 1 \pmod{7^{l+1}}$.
+\end{proof}
+
+\begin{lemma}\label{lem:classes}
+Two values of $m$ with $y_m = -1$ never differ by a multiple of $3$.
+\end{lemma}
+
+\begin{proof}
+Suppose $3$ divides $d$, and let $7^l$ be the exact power of $7$ dividing $d$. Multiplying $x_d = 2 + x_m y_d$ by $2^{d-1}$ gives
+\[
+2^{d-1}x_d = 2^d + x_m \cdot 2^{d-1}y_d .
+\]
+By Lemma~\ref{lem:binomial}, modulo $7^{l+1}$ this reads $1 \equiv 1 + x_m d$. So $7^{l+1}$ divides $x_m d$, and since only $7^l$ divides $d$, $7$ divides $x_m$. But then $7$ divides $x_m^2 + 7 = 2^{m+2}$, which is impossible.
+\end{proof}
+
+The values $m = 3, 13$ and $5$ have $y_m = -1$, and they are $0, 1$ and $2$ modulo $3$. A fourth value would differ from one of them by a multiple of $3$, which Lemma~\ref{lem:classes} rules out. So $y_m = -1$ exactly for $m = 3, 5$ and $13$, and Ramanujan was right: the only solutions of $x^2 + 7 = 2^n$ in positive integers are
+\[
+(x, n) = (1, 3),\ (3, 4),\ (5, 5),\ (11, 7),\ (181, 15) .
+\]
+
+Observe that no congruence on $y_m$ alone could finish the proof. Modulo any fixed number the sequence $y_m$ is periodic, so a congruence satisfied by $y_{13}$ holds again infinitely often. Lemma~\ref{lem:classes} uses the equality $y_m = -1$ itself, through the composition $r_{m_1} = r_m \circ r_d$.
+
+\section{What Remains Open}
+
+The Ramanujan--Nagell theorem is one case of a large family. For a positive integer $D$, a prime $p$ and $\lambda \in \{1, 2, 4\}$, equations
+\[
+x^2 + D = \lambda p^n
+\]
+are called generalised Ramanujan--Nagell equations. When the base is also unknown, as in $x^2 + D = \lambda y^n$, they are called Lebesgue--Ramanujan--Nagell equations, after V.~A. Lebesgue, who showed in 1850 that $x^2 + 1 = y^n$ has no solution in positive integers. Le and Soydan \href{https://arxiv.org/abs/2001.09617}{survey} what is known. Most complete results combine bounds from linear forms in logarithms with the primitive divisor theorems for Lucas and Lehmer sequences.
+
+The family is far from settled. A recent paper by \href{https://doi.org/10.34198/ejms.16626.65.10171033}{Aydın and Alan} determines all solutions of
+\[
+x^2 + 3^a 7^b 37^c = \lambda y^n, \qquad \lambda \in \{1, 2, 4\},\ n \ge 3,\ \gcd(x, y) = 1,
+\]
+under one restriction: when $\lambda \in \{1, 2\}$ and neither $3$ nor $4$ divides $n$, they assume that $y$ is odd. The case of even $y$ there is open. Fujita and Le, in \emph{The Ramanujan Journal} (2026), study the variant $D_1x^2 - D_2 = 4p^n$, with a minus sign and two coefficients. Whether a composition argument like the one above reaches any of these cases is a question I leave open.
+
+Ramanujan and his works continue to fascinate us and push the boundaries of mathematics. On his birthday anniversary, it seems a fitting way to remember him: as a resonating voice in a conversation about mathematics that ranges from counting bricks for fire altars all the way to problems that we still cannot solve today.
+
+\end{document}

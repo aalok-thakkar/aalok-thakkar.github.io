@@ -48,6 +48,7 @@ npm run build && npm run check
 | Tooltip definitions | `src/_data/glossary.yaml` |
 | 404 couplets | `src/_data/quotes404.yaml` |
 | Rocq & Roll page | `src/rocq-roll.md` |
+| Blog post | `src/blogs/<name>.md` (layout `layouts/post.njk`, `contentClass: single post`; drop `noindex: true` to publish). Math is LaTeX: `$x^2$` inline, and a display block between lines that read `$$`. A margin note is `^[text]`, written right after the word it annotates. Sanskrit in Devanagari goes in `<span lang="sa">...</span>`. A post written as a PDF sets `pdf: /blogs/<name>.pdf` and keeps the PDF next to the post; the page then opens the PDF directly, and its text is shown only if the redirect fails. The Ramanujan–Nagell essay's LaTeX source is in `writing/ramanujan-nagell/`; after rebuilding, copy the PDF to `src/blogs/`. |
 | CV | LaTeX in `cv/`; copy the built PDF to `src/webpage_files/aalok_cv.pdf` |
 
 Every page has a `description` in its front matter (20 to 160 characters). Search engines and link previews show it.

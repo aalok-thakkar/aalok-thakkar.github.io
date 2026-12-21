@@ -1,0 +1,53 @@
+/* Blog posts (layouts/post.njk): justified text, math, centred tables,
+   a link to the PDF, and numbered margin notes. A note sits in the right margin from 1200 px and
+   below its line on narrower screens. */
+
+.post { counter-reset: sidenote; }
+.post .post-pdf-link { text-align: center; }
+
+.post p, .post li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+.post .math { overflow-x: auto; overflow-y: hidden; margin: 1em 0; }
+.post math { font-size: 1.1em; }
+.post .math math { font-size: 1.3em; }
+/* Chrome ignores MathML's bold variant; \mathbf needs the weight from CSS. */
+.post [mathvariant="bold"] { font-weight: 700; }
+
+.post table { width: auto; margin: 1em auto; }
+.post th, .post td { text-align: center; }
+
+.post :lang(sa) { font-family: "Kohinoor Devanagari", "Noto Sans Devanagari", "Devanagari Sangam MN", sans-serif; }
+
+.sidenote-ref { counter-increment: sidenote; }
+.sidenote-ref::after {
+  content: counter(sidenote);
+  font-size: 0.7em;
+  vertical-align: super;
+  line-height: 0;
+  color: var(--page);
+  font-weight: 600;
+}
+
+.sidenote {
+  display: block;
+  margin: 0.5em 0 0.5em 1.5em;
+  font-size: 0.85em;
+  line-height: 1.45;
+  color: var(--text-muted);
+  text-align: left;
+  hyphens: manual;
+}
+.sidenote::before {
+  content: counter(sidenote) ". ";
+  color: var(--page);
+  font-weight: 600;
+}
+
+@media (min-width: 1200px) {
+  .sidenote {
+    float: right;
+    clear: right;
+    width: 220px;
+    margin: 0.3em -260px 0.8em 0;
+  }
+}

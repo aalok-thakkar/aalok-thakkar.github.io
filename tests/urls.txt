@@ -1,5 +1,7 @@
 /404.html
 /apple-touch-icon.png
+/blogs/ramanujan-nagell.html
+/blogs/ramanujan-nagell.pdf
 /contact/aalok_thakkar.png
 /contact/bio.txt
 /contact/colour-image.png
@@ -67,6 +69,7 @@
 /publications/publications/workshop/SYNT2020/SYNT2020.pdf
 /publications/publications/workshop/SYNT2022/SYNT2022.pdf
 /publications/publications/workshop/WST2018/wst2018.pdf
+/publications/ramanujan-nagell-equation.html
 /publications/relational-query-synthesis-decision-tree-learning.html
 /publications/reopening-businesses-and-risk-of-covid-19-transmission.html
 /publications/socraticai-transforming-llms-into-guided-cs-tutors-through-scaffolded-interaction.html

@@ -1,0 +1,14 @@
+{# Kolam page for a blog post: the heading in a kolam frame, then the post
+   (Markdown; see lib/markdown.js for math and margin notes). A post that
+   sets `pdf` (a path) sends the browser straight to that PDF; the page
+   keeps its title, description and sharing tags, and shows the text and
+   a link to the PDF if the redirect does not happen. #}
+{% extends "layouts/kolam.njk" %}
+{% block head %}
+    {% if pdf %}<meta http-equiv="refresh" content="0; url={{ pdf }}">{% endif %}
+{% endblock %}
+{% block title %}{{ heading }}{% endblock %}
+{% block main %}
+{{ content | safe }}
+      {% if pdf %}<p class="post-pdf-link"><a href="{{ pdf }}">Open the PDF</a></p>{% endif %}
+{% endblock %}
