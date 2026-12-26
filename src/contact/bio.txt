@@ -3,7 +3,7 @@ earth sciences. He is also a visiting faculty at the
 Indian Institute of Science and an Assistant Professor of Computer Science at
 Ashoka University, currently on sabbatical. His research spans 
 logic, programming languages, and artificial intelligence, with particular 
-focus on program synthesis, trustworthy AI, and computational sustainability. 
+focus on program synthesis, trustworthy AI, and planetary computing. 
 He also works on computer science pedagogy, especially in the context of 
 emerging AI-assisted learning tools.
 
