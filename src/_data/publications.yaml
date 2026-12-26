@@ -8,6 +8,50 @@
 - title: Conference Publications
   kind: conference
   entries:
+    - title: 'PEARL: Verified Repair-Based Feedback for Introductory C Programming'
+      authors:
+        - Soumyadip Bandyopadhyay
+        - Vaani Goenka
+        - Raju Halder
+        - Arnab Mukherjee
+        - Aalok Thakkar
+        - Mattias Ulbrich
+      venue:
+        name: ICSE 2027 (SEET)
+        url: https://conf.researchr.org/home/icse-2027
+      with:
+        - Soumyadip Bandyopadhyay
+        - Vaani Goenka
+        - Raju Halder
+        - Arnab Mukherjee
+        - Mattias Ulbrich
+      bibtex: |-
+        @inproceedings{Bandyopadhyay2027,
+          author    = {Bandyopadhyay, Soumyadip and Goenka, Vaani and Halder, Raju and Mukherjee, Arnab and Thakkar, Aalok and Ulbrich, Mattias},
+          title     = {{PEARL}: Verified Repair-Based Feedback for Introductory {C} Programming},
+          booktitle = {49th International Conference on Software Engineering, Software Engineering Education and Training Track (ICSE 2027 SEET)},
+          year      = {2027}
+        }
+    - title: On Building and Delivering a Zero-Install Functional Programming MOOC
+      authors:
+        - Sai Venkata Krishnan
+        - Vimala Soundarapandian
+        - KC Sivaramakrishnan
+        - Aalok Thakkar
+      venue:
+        name: ICSE 2027 (SEET)
+        url: https://conf.researchr.org/home/icse-2027
+      with:
+        - Sai Venkata Krishnan
+        - Vimala Soundarapandian
+        - KC Sivaramakrishnan
+      bibtex: |-
+        @inproceedings{Krishnan2027,
+          author    = {Krishnan, Sai Venkata and Soundarapandian, Vimala and Sivaramakrishnan, KC and Thakkar, Aalok},
+          title     = {On Building and Delivering a Zero-Install Functional Programming {MOOC}},
+          booktitle = {49th International Conference on Software Engineering, Software Engineering Education and Training Track (ICSE 2027 SEET)},
+          year      = {2027}
+        }
     - title: Hardness of ‘Infinite Energy’ Puzzles
       authors:
         - Utkarsh Tiwari

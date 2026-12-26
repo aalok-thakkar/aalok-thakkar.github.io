@@ -35,7 +35,9 @@
 /publications/localising-stochasticity-in-weighted-automata.html
 /publications/mobius-synthesizing-relational-queries-with-recursive-and-invented-predicates.html
 /publications/modular-synthesis-of-reactive-systems.html
+/publications/on-building-and-delivering-a-zero-install-functional-programming-mooc.html
 /publications/pataka.html
+/publications/pearl-verified-repair-based-feedback-for-introductory-c-programming.html
 /publications/publications/conference/atva2026/atva2026.pdf
 /publications/publications/conference/caisc2026/caisc2026.pdf
 /publications/publications/conference/compute2025-accessibility/compute2025-accessibility.pdf
