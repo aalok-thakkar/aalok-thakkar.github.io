@@ -6,8 +6,8 @@
 
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { load as loadHtml } from "cheerio";
 import { load as loadYaml, JSON_SCHEMA } from "js-yaml";
+import { chromium } from "playwright";
 
 const ALLOW_FILE = "tests/parity-allow.yaml";
 
@@ -20,13 +20,24 @@ function resolveUrl(pageUrl, href) {
   return new URL(href, "http://site" + pageUrl).pathname + (href.includes("#") ? "#" + href.split("#")[1] : "");
 }
 
-function pageContent(root, url) {
-  const $ = loadHtml(readFileSync(fileFor(root, url), "utf8"));
-  $("script, style, #footer").remove();
+/* global document */
+// Runs in the browser page.
+function readBody() {
+  for (const el of document.querySelectorAll("script, style, #footer")) el.remove();
   return {
-    text: $("body").text().replace(/\s+/g, " ").trim(),
-    links: $("body a[href]").map((i, a) => resolveUrl(url, $(a).attr("href"))).get(),
-    images: $("body img[src]").map((i, img) => resolveUrl(url, $(img).attr("src"))).get(),
+    text: document.body.textContent,
+    links: Array.from(document.querySelectorAll("body a[href]"), (a) => a.getAttribute("href")),
+    images: Array.from(document.querySelectorAll("body img[src]"), (img) => img.getAttribute("src")),
+  };
+}
+
+async function pageContent(page, root, url) {
+  await page.setContent(readFileSync(fileFor(root, url), "utf8"), { waitUntil: "commit" });
+  const body = await page.evaluate(readBody);
+  return {
+    text: body.text.replace(/\s+/g, " ").trim(),
+    links: body.links.map((href) => resolveUrl(url, href)),
+    images: body.images.map((src) => resolveUrl(url, src)),
   };
 }
 
@@ -43,9 +54,9 @@ function listDifference(a, b) {
   return a.join("\n") === b.join("\n") ? null : "same items, different order";
 }
 
-function compare(oldDir, newDir, url) {
-  const before = pageContent(oldDir, url);
-  const after = pageContent(newDir, url);
+async function compare(page, oldDir, newDir, url) {
+  const before = await pageContent(page, oldDir, url);
+  const after = await pageContent(page, newDir, url);
   const diffs = {};
   if (before.text !== after.text) diffs.text = firstDifference(before.text, after.text);
   const links = listDifference(before.links, after.links);
@@ -64,7 +75,7 @@ function isAllowed(allow, url, kind) {
   return allow.some((entry) => entry.url === url && entry.kind === kind);
 }
 
-function main() {
+async function main() {
   const [oldDir, newDir, filter] = process.argv.slice(2);
   if (!oldDir || !newDir) {
     console.error("usage: node scripts/parity.mjs <oldDir> <newDir> [urlFilter]");
@@ -73,17 +84,22 @@ function main() {
   const allow = loadAllowList();
   const urls = readFileSync("tests/urls.txt", "utf8").split("\n")
     .filter((url) => url.endsWith(".html") && url.includes(filter || ""));
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  await context.route("**/*", (route) => route.abort());
+  const page = await context.newPage();
   let failures = 0;
   for (const url of urls) {
-    const diffs = compare(oldDir, newDir, url);
+    const diffs = await compare(page, oldDir, newDir, url);
     for (const [kind, detail] of Object.entries(diffs)) {
       if (isAllowed(allow, url, kind)) continue;
       failures++;
       console.log(`DIFF ${url} ${kind}\n  ${detail}`);
     }
   }
+  await browser.close();
   console.log(failures ? `${failures} differences` : `Content matches on ${urls.length} pages.`);
   process.exit(failures ? 1 : 0);
 }
 
-main();
+await main();

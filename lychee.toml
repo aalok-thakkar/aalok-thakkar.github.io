@@ -27,6 +27,10 @@ exclude = [
   "^https://www\\.adobe\\.com/",
   "^https://doi\\.org/10\\.1080/",
   "^https://lsv\\.ens-paris-saclay\\.fr/",
+  "^https://orcid\\.org/",
+  "^https://www\\.moneycontrol\\.com/",
+  # Loads in a browser, but the CI runner does not trust its certificate.
+  "^https://copyright\\.gov\\.in/",
 ]
 
 # Be generous with timeouts and retries for academic hosts.
