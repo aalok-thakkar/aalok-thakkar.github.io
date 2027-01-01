@@ -10,6 +10,7 @@ sections:
     lists:
       - items:
           - { name: "Tilok Chand Mehroom", url: "https://en.wikipedia.org/wiki/Tilok_Chand_Mehroom", date: "Died 6 January 1966" }
+          - { name: "Homi J. Bhabha", url: "https://en.wikipedia.org/wiki/Homi_J._Bhabha", date: "Died 24 January 1966" }
           - { name: "D. D. Kosambi", url: "https://en.wikipedia.org/wiki/Damodar_Dharmananda_Kosambi", date: "Died 29 June 1966" }
           - { name: "Vasudeva Sharan Agrawala", url: "https://en.wikipedia.org/wiki/Vasudeva_Sharan_Agrawala", date: "Died 27 July 1966" }
           - { name: "T. N. Srikantaiah", url: "https://en.wikipedia.org/wiki/T._N._Srikantaiah", date: "Died 7 September 1966" }
@@ -19,6 +20,7 @@ sections:
           - { name: "Flann O’Brien", url: "https://en.wikipedia.org/wiki/Flann_O%27Brien", date: "Died 1 April 1966" }
           - { name: "C. S. Forester", url: "https://en.wikipedia.org/wiki/C._S._Forester", date: "Died 2 April 1966" }
           - { name: "Evelyn Waugh", url: "https://en.wikipedia.org/wiki/Evelyn_Waugh", date: "Died 10 April 1966" }
+          - { name: "Frank O’Hara", url: "https://en.wikipedia.org/wiki/Frank_O%27Hara", date: "Died 25 July 1966" }
           - { name: "André Breton", url: "https://en.wikipedia.org/wiki/Andr%C3%A9_Breton", date: "Died 28 September 1966" }
   - id: art
     name: Art
