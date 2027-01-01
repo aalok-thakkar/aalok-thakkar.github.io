@@ -1,24 +1,12 @@
 # News on the home page, newest first. date is YYYY-MM; text is Markdown.
 # archived: true on any item of a year folds that year into a collapsed block.
 - date: 2027-01
+  text: I will give a talk about “A Correctness First Introduction to Programming” at [FUN OCaml 2027](https://fun-ocaml.com/), Bengaluru, on January 25.
+- date: 2027-01
+  text: Aditi Medhane and I are hosting a [Lean @ Bangalore meetup](https://partiful.com/e/XaKbk59GGDzUaZbyRyD9) at [IISc](https://www.iisc.ac.in/) on January 16.
+- date: 2027-01
   text: I will present our paper “Bhartrhari’s Limitation Theorem”, joint work with Rhea, at [ICLA 2027](https://conf.researchr.org/home/icla-2027), IISc Bangalore, January 6 to 8.
 - date: 2027-01
-  text: 'I will co-teach MA 208: Proofs and Programs with [Siddhartha Gadgil](https://math.iisc.ac.in/~gadgil/) at [IISc](https://www.iisc.ac.in/).'
+  text: '[Siddhartha Gadgil](https://math.iisc.ac.in/~gadgil/) and I will teach MA 208: Proofs and Programs at [IISc](https://www.iisc.ac.in/).'
 - date: 2027-01
   text: I will spend Spring 2027 on sabbatical from Ashoka University to work with [Alt Carbon](https://altcarbon.com) on computational methods for the earth sciences.
-- date: 2026-12
-  text: 'Two papers have been accepted to [ICSE 2027](https://conf.researchr.org/home/icse-2027), Dublin: “[PEARL: Verified Repair-Based Feedback for Introductory C Programming](/publications/pearl-verified-repair-based-feedback-for-introductory-c-programming.html)”, joint work with Soumyadip Bandyopadhyay, Vaani Goenka, [Raju Halder](https://www.iitp.ac.in/~halder/), Arnab Mukherjee and [Mattias Ulbrich](https://formal.kastel.kit.edu/ulbrich/), and “[On Building and Delivering a Zero-Install Functional Programming MOOC](/publications/on-building-and-delivering-a-zero-install-functional-programming-mooc.html)”, joint work with Sai Venkata Krishnan, Vimala Soundarapandian and [KC Sivaramakrishnan](https://kcsrk.info/).'
-- date: 2026-12
-  text: '[Alt Carbon](https://altcarbon.com) is hiring under the [Himalayan Science Fellowship](https://altcarbon.notion.site/himalayan-science-fellowship), a programme in the earth sciences at the Darjeeling Climate Action Lab. Applications are open on a rolling basis for research interns, pre-doctoral fellows and visiting scientists, and will open in March 2027 for PhD students.'
-- date: 2026-12
-  text: For National Mathematics Day, I have written an essay on the [Ramanujan–Nagell equation](/blogs/ramanujan-nagell.html). It traces indeterminate equations in India from the Śulbasūtras to Bhāskara and proves the Ramanujan–Nagell theorem using Brahmagupta’s composition law.
-- date: 2026-12
-  text: I will present our paper “[How Often Does Your Program Fail?](/publications/how-often-does-your-program-fail.html)”, joint work with Arnab Ray, at UC Davis (virtually) on December 15, at 9:00 AM PST / 10:30 PM IST.
-- date: 2026-12
-  text: 'Our paper “[The *Patākā* in the *Gaṇitakaumudī*](/publications/pataka.html)”, joint work with Prasad A. Jawalgekar, [Bhumika Mittal](https://bhumikamittal.in) and K. Ramasubramanian, has been published in *Gaṇita Bhāratī*. It reconstructs the algorithm behind the *patākā*, a construction in Nārāyaṇa Paṇḍita’s fourteenth-century treatise on combinatorics.'
-- date: 2026-12
-  text: 'Smayan Agarwal will present our paper “Localising Stochasticity in Weighted Automata” at [FSTTCS 2026](https://www.fsttcs.org.in/2026/). At the co-located [RHPL](https://fmindia.cmi.ac.in/rhpl2026), [TVH Prathamesh](https://krea.edu.in/about/faculty/sias/prathamesh-t-v-h/) will present our work “Frameworks and Tactics for Undecidability in Lean 4”, and Akhilesh Balaji will present a poster, “DiagonaLean: Formalising Undecidability in Lean 4”.'
-- date: 2026-12
-  text: I will attend [ICISS 2026](https://iciss.in/) at [CMI](https://www.cmi.ac.in/) on December 16 and present two papers, “The Trust a Protocol Needs” and “Defining Purpose Limited Secrets”, joint work with [Bhumika Mittal](https://bhumikamittal.in).
-- date: 2026-12
-  text: I have been selected for the [INSA Visiting Scientist Programme](https://www.insaindia.res.in/) 2026–27. I will be at [CMI](https://www.cmi.ac.in/) from December 2026 to January 2027, working with [Aiswarya](https://www.cmi.ac.in/~aiswarya/) on the synthesis of string transducers.
