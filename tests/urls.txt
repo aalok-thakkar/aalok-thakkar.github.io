@@ -5,7 +5,6 @@
 /contact/aalok_thakkar.png
 /contact/bio.txt
 /contact/colour-image.png
-/contact/full_photo.jpeg
 /contact/headshot.jpg
 /contact/headshot.png
 /contact/index.html

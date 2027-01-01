@@ -7,7 +7,7 @@ accent: charcoal
 links:
   - "[Curriculum Vitae](/webpage_files/aalok_cv.pdf)"
   - "[Bio (third person)](./bio.txt)"
-  - "Photos ([1](./colour-image.png), [2](./full_photo.jpeg), [3](./headshot.jpg))"
+  - "Photos ([1](./colour-image.png), [2](./headshot.jpg))"
   - "[Talks](/talks/index.html)"
   - "[GitHub](https://github.com/aalok-thakkar)"
   - "[LinkedIn](https://www.linkedin.com/in/aalokthakkar/)"
