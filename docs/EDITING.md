@@ -40,7 +40,6 @@ npm run build && npm run check
 | Talks | `src/_data/talks.yaml`; slides in `src/talks/slides/` |
 | Teaching page | `src/_data/courses.yaml` |
 | A course's pages | `src/teaching/<term>/<course>/` |
-| Grants (a closed list; links to other lists) | `src/grants/index.md` |
 | Contact links and bio | `src/contact/index.md`; the third-person bio in `src/contact/bio.txt` |
 | Email address, site URL | `src/_data/site.yaml` |
 | Search-engine profile (job title, affiliations, profile links) | `person` in `src/_data/site.yaml` |

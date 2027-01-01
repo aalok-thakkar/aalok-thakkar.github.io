@@ -1,10 +1,4 @@
 # Accepted content differences from the static-final site, with reasons.
-- url: /grants/index.html
-  kind: text
-  reason: The grants list closed in December 2026; the page now links to the Ashoka University and India Grants lists.
-- url: /grants/index.html
-  kind: links
-  reason: The grants list closed in December 2026; the page now links to the Ashoka University and India Grants lists.
 - url: /teaching/index.html
   kind: links
   reason: Course offerings before 2026-27 were removed from the site (December 2026); their terms are listed without links.

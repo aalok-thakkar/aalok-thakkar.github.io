@@ -9,7 +9,6 @@
 /contact/headshot.png
 /contact/index.html
 /favicon.svg
-/grants/index.html
 /index.html
 /logic-notes.pdf
 /publications/a-correctness-first-introduction-to-computer-science.html
