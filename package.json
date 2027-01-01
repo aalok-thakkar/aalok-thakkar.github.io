@@ -17,7 +17,7 @@
     "baseline": "rm -rf tmp/baseline && mkdir -p tmp/baseline && git archive static-final | tar -x -C tmp/baseline"
   },
   "devDependencies": {
-    "@11ty/eleventy": "3.1.8",
+    "@11ty/eleventy": "3.2.0",
     "@eslint/js": "10.0.1",
     "ajv": "8.20.0",
     "cheerio": "1.2.0",
