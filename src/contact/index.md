@@ -4,6 +4,12 @@ description: "Contact details, CV, bio, photos and profiles of Aalok Thakkar."
 title: "Aalok Thakkar: Contact & Bio"
 section: Contact & Bio
 accent: charcoal
+photo:
+  src: /contact/blackboard-2.jpg
+  width: 2000
+  height: 1200
+  alt: Aalok Thakkar teaching at a blackboard
+  caption: Proving Compactness of Propositional Logic, CMI 2027
 links:
   - "[Curriculum Vitae](/webpage_files/aalok_cv.pdf)"
   - "[Bio (third person)](./bio.txt)"

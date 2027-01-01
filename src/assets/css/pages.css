@@ -37,6 +37,12 @@
 /* Research */
 .area-title { text-align: center; }
 
+/* Contact: captioned photo between the title and the two columns. */
+.page-photo { grid-column: 1 / -1; width: 100%; max-width: 720px; margin: 0 auto var(--sp-6); }
+.page-photo img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 18%; }
+.page-photo figcaption { margin-bottom: 0; text-wrap: balance; }
+h1:has(+ .page-photo) { margin-bottom: var(--sp-8); text-wrap: balance; }
+
 /* Teaching */
 .list-heading { margin-bottom: 0; }
 .tight-list { margin: 0; padding-top: 0; }

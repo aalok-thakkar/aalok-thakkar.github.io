@@ -1,6 +1,13 @@
-{# Contact page: email and links on the left, bio (page content) on the right. #}
+{# Contact page: plain title (no kolam frame), captioned photo, then email and
+   links on the left, bio (page content) on the right. #}
 {% extends "layouts/kolam.njk" %}
+{% block scripts %}{% endblock %}
 {% block main %}
+      <figure class="page-photo">
+        <img src="{{ photo.src }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}">
+        <figcaption>{{ photo.caption }}</figcaption>
+      </figure>
+
       <div class="left">
       <p>
         <strong>Email:</strong> {{ site.email }} <br>
