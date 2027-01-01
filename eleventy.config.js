@@ -41,8 +41,6 @@ export default function configure(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/!(_data|_includes)/**/!(*.11ty).js");
   // Rocq project file for the Rocq & Roll student files (no extension).
   eleventyConfig.addPassthroughCopy("src/rocq-roll/_RocqProject");
-  // Self-contained static site (draft for Akhilesh Balaji), copied whole.
-  eleventyConfig.addPassthroughCopy("src/lanky");
   eleventyConfig.setServerPassthroughCopyBehavior("passthrough");
 
   eleventyConfig.addDataExtension("yaml", parseYaml);
