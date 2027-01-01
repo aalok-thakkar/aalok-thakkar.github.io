@@ -3,7 +3,7 @@
 current:
   term: Spring 2027
   items:
-    - "MA 208: Proofs and Programs, [IISc](https://www.iisc.ac.in/), with [Siddhartha Gadgil](https://math.iisc.ac.in/~gadgil/)"
+    - "[MA 208: Proofs and Programs](https://math.iisc.ac.in/~gadgil/proofs-and-programs-2027/index.html), [IISc](https://www.iisc.ac.in/), with [Siddhartha Gadgil](https://math.iisc.ac.in/~gadgil/)"
 all:
   - code: FC-0306
     title: Quantitative Reasoning and Mathematical Thinking
@@ -45,4 +45,4 @@ all:
     title: Proofs and Programs
     institution: IISc
     offerings:
-      - { term: Spring 2027 }
+      - { term: Spring 2027, url: https://math.iisc.ac.in/~gadgil/proofs-and-programs-2027/index.html }
