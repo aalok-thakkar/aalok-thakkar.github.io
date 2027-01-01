@@ -1,6 +1,8 @@
 # News on the home page, newest first. date is YYYY-MM; text is Markdown.
 # archived: true on any item of a year folds that year into a collapsed block.
 - date: 2027-01
+  text: I put together a partial list of works that [entered the public domain in India](/public-domain-day-2027.html) on 1 January 2027.
+- date: 2027-01
   text: I will give a talk about “A Correctness First Introduction to Programming” at [FUN OCaml 2027](https://fun-ocaml.com/), Bengaluru, on January 25.
 - date: 2027-01
   text: Aditi Medhane and I are hosting a [Lean @ Bangalore meetup](https://partiful.com/e/XaKbk59GGDzUaZbyRyD9) at [IISc](https://www.iisc.ac.in/) on January 16.

@@ -29,12 +29,13 @@ The canonical URL of a page drops a trailing `index.html` (`https://aalok-thakka
 
 ## Layouts
 
-There are three designs. All extend `base.njk`, which writes the document, the head (`partials/head.njk`), the footer and page scripts.
+There are four designs. All extend `base.njk`, which writes the document, the head (`partials/head.njk`), the footer and page scripts.
 
 - **Classic** (`classic.njk`, stylesheet `/assets/css/classic.css`): off-white page, Clark headings, a `::`-separated text footer. Used by course pages (`course.njk` and its children).
 - **Kolam** (`kolam.njk`, stylesheet `/assets/css/kolam.css`): paper background, a kolam frame drawn around the title, a footer of coloured squares. Used by the section pages (research, publications, software, talks, teaching, contact) by Rocq & Roll (`short-course.njk`), by blog posts in `src/blogs/` (`post.njk`, titled by `heading`), by the 404 page (`not-found.njk`, titled "Error 404" with no frame), and by the paper pages (`paper.njk`): `src/publications/paper.njk` makes one page per entry of `publications.yaml` that has `authors`, from the list `lib/papers.js` builds. A page can replace the title in `{% block title %}`. Each sets `accent` in its front matter; `base.njk` writes it as `<body data-accent="...">`, and `kolam-elements.css` maps it to the section colour (`--page`).
 
 - **Home** (`home.njk`, stylesheet `/assets/css/home.css`): boxes (name, intro, contact, and links to research, publications and teaching) on a pulli grid, with a kolam drawn between them by `assets/js/home/board.js`. The four layouts are in `assets/js/home/layouts.js` (`FULL_LAYOUT` from 1280 px, `WIDE_LAYOUT`, `MEDIUM_LAYOUT`, `NARROW_LAYOUT` below 600 px). `lib/home-layout-css.js` writes them into `home.css` as container queries, so the boxes are in place before any script runs and the page does not move as it loads; the script draws the kolam and moves the news into the news box in the full layout (otherwise the news sits below the board). Change a layout in `layouts.js` only. Box colours come from `data-colour`. Body text in the boxes (intro, contact, news) shares one size, `--text-body`. The kolam can be played (gates open and close on click, a ball rides the strand) only in the wide and full layouts, from 980 px. The kolam footer is shared with the section pages.
+- **Public domain** (`public-domain.njk`, stylesheet `/assets/css/public-domain.css`): the Public Domain Day page, `src/public-domain-day-2027.md`. Its lists are in the front matter; each section's shape and colour come from its `id`. `assets/js/public-domain.js` draws the small playable kolam beside the title, from a fixed opening pattern.
 
 Course layouts: `course.njk` (title, optional artwork, page body), `course-home.njk` (logistics and links tables), `course-page.njk` (heading above the artwork and a back link) and `course-lectures.njk` (schedule table from `partials/schedule-cage.njk`).
 
@@ -46,7 +47,7 @@ Content on every page sits in `<main id="content">`. Headings run h1 (page title
 
 ## CSS
 
-`src/assets/css/bundles.11ty.js` builds three stylesheets (classic, kolam, and home, which is `fonts.css`, `palette.css`, `home.css` and the layout rules from `lib/home-layout-css.js`), wrapping each source file in a cascade layer and minifying with lightningcss. Layers, from weakest to strongest:
+`src/assets/css/bundles.11ty.js` builds four stylesheets (classic, kolam, public-domain, and home, which is `fonts.css`, `palette.css`, `home.css` and the layout rules from `lib/home-layout-css.js`), wrapping each source file in a cascade layer and minifying with lightningcss. Layers, from weakest to strongest:
 
 | Layer | Files |
 |---|---|
@@ -65,8 +66,9 @@ A later layer wins over an earlier one whatever the selector, so a kolam overrid
 - `assets/js/quote-404.js`: rotates the couplets from `quotes404.yaml`, which the 404 layout embeds as JSON.
 
 - `assets/js/home/board.js`: the home page board (layouts, boxes, colours of loops by box, hover, news placement).
+- `assets/js/public-domain.js`: the small kolam on the Public Domain Day page (opening pattern, colours of loops by section, hover), with the same geometry, gates and ball.
 
-Pages work without JavaScript apart from the kolam frame, the 404 quotes and the home board. The home page adds a `js` class to `<html>` with a one-line inline script; without it, `home.css` shows the boxes as a plain grid with the news below. The footer is plain HTML.
+Pages work without JavaScript apart from the kolam frame, the Public Domain Day kolam, the 404 quotes and the home board. The home page adds a `js` class to `<html>` with a one-line inline script; without it, `home.css` shows the boxes as a plain grid with the news below. The footer is plain HTML.
 
 ## Templates and Markdown
 

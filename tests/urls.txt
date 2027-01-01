@@ -11,6 +11,7 @@
 /favicon.svg
 /index.html
 /logic-notes.pdf
+/public-domain-day-2027.html
 /publications/a-correctness-first-introduction-to-computer-science.html
 /publications/a-forced-structure-reduction-and-verifiable-bounds-for-conways-99-graph.html
 /publications/a-good-rubber-duck-does-not-quack.html

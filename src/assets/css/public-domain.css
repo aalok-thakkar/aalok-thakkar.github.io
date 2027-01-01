@@ -1,0 +1,70 @@
+/* The Public Domain Day page: a small kolam beside the title (drawn by
+   /assets/js/public-domain.js), then the sections, each with its name in a
+   square, diamond or circle. The palette is in palette.css. */
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--paper); color: var(--charcoal); overflow-x: clip;
+       font: 300 17px/1.6 "Work Sans", "Work Sans Fallback", system-ui, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+a { color: var(--cobalt); text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    transition: color 150ms, background-size 150ms; }
+a:hover, a:focus-visible { color: var(--vermilion); background-size: 100% 2px; }
+
+.intro { padding: 72px 0 44px; }
+h1 { margin: 0; font-size: clamp(34px, 5.2vw, 54px); font-weight: 500; line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
+.intro p { margin: 28px 0 0; font-size: 19px; line-height: 1.55; }
+
+/* --face is darker than the loops so light text keeps a 4.5:1 contrast. */
+.writing { --face: var(--cobalt); }
+.art { --face: #087063; }
+.films { --face: #855A04; }
+.lyrics { --face: #A8402A; }
+section { border-top: 1.5px solid var(--charcoal); padding: 36px 0 52px; }
+h2 { margin: 0; width: 168px; height: 168px; display: grid; place-items: center; background: var(--face); color: var(--paper);
+     font-size: 15px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.art h2, .lyrics h2 { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.films h2 { border-radius: 50%; }
+h3 { margin: 30px 0 4px; font-size: 15px; font-weight: 600; color: var(--face); }
+ul { list-style: none; margin: 0; padding: 0; }
+section li { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 20px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+section li a { font-weight: 400; font-size: 18px; line-height: 1.4; }
+section li span { flex: none; color: var(--muted); font-weight: 400; font-size: 15px; font-variant-numeric: tabular-nums; }
+section p { margin: 18px 0 0; }
+
+#kolam { display: block; width: 168px; height: 252px; overflow: visible; touch-action: manipulation; }
+#kolam .strand { fill: none; stroke: var(--tan); stroke-linecap: round; stroke-linejoin: round; opacity: 0.75;
+                 transition: opacity 200ms, stroke-width 200ms; pointer-events: none; }
+#kolam .strand[data-section="writing"] { stroke: var(--cobalt); }
+#kolam .strand[data-section="art"] { stroke: var(--teal); }
+#kolam .strand[data-section="films"] { stroke: var(--saffron); }
+#kolam .strand[data-section="lyrics"] { stroke: var(--vermilion); }
+#kolam .strand.ridden { opacity: 1; stroke-width: 0.17; }
+#kolam .strand.lit { opacity: 1; stroke-width: 0.24; }
+#kolam .ball { fill: var(--muted); opacity: 0.85; pointer-events: none; }
+#kolam .pulli { fill: var(--muted); opacity: 0.45; pointer-events: none; }
+#kolam .marker { stroke: var(--charcoal); stroke-linecap: round; opacity: 0; pointer-events: none; transition: opacity 120ms; }
+
+.law { margin: 0; padding: 20px 0; border-top: 1px solid var(--rule); text-align: center; font-size: 15px; }
+footer { max-width: 960px; margin: 0 auto; padding: 0 24px 36px; }
+footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
+footer li { display: flex; align-items: center; gap: 7px; font-size: 15px; }
+footer li::before { content: ""; width: 10px; height: 10px; background: var(--c); }
+
+@media (min-width: 760px) {
+  .intro, section { display: grid; grid-template-columns: 232px minmax(0, 1fr); }
+  section > div { margin-top: -9px; }
+  h1 { margin-top: -6px; }
+}
+@media (max-width: 759px) {
+  .intro { padding: 44px 0 32px; }
+  #kolam { width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: 28px; }
+  .intro p { font-size: 18px; }
+  section { padding: 28px 0 40px; }
+  h2 { width: 132px; height: 132px; font-size: 14px; margin-bottom: 16px; }
+  section li { flex-wrap: wrap; }
+  section li a { font-size: 17px; flex: none; }
+  section li span { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  a, #kolam .strand { transition: none; }
+}

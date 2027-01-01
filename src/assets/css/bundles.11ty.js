@@ -25,11 +25,14 @@ const KOLAM = [...CLASSIC, ["theme-elements", "palette.css"], ["theme-elements",
 // The home page: the kolam board, on its own stylesheet. A part may be a
 // function that returns CSS: the board layouts are generated from layouts.js.
 const HOME = [["tokens", "fonts.css"], ["tokens", "palette.css"], ["pages", "home.css"], ["pages", homeLayoutCss]];
+// The Public Domain Day page, on its own stylesheet.
+const PUBLIC_DOMAIN = [["tokens", "fonts.css"], ["tokens", "palette.css"], ["pages", "public-domain.css"]];
 
 const BUNDLES = [
   { output: "/assets/css/classic.css", parts: CLASSIC },
   { output: "/assets/css/kolam.css", parts: KOLAM },
   { output: "/assets/css/home.css", parts: HOME },
+  { output: "/assets/css/public-domain.css", parts: PUBLIC_DOMAIN },
 ];
 
 function layerBlock([layer, file]) {

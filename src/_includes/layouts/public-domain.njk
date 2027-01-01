@@ -1,0 +1,36 @@
+{# Public Domain Day: a small playable kolam beside the title and intro
+   (drawn by /assets/js/public-domain.js), then one row per section with its
+   name in a coloured shape and its lists from the page's front matter. #}
+{% extends "layouts/base.njk" %}
+{% set stylesheet = "/assets/css/public-domain.css" %}
+{% set fontWeights = "300;400;500;600" %}
+{% block page %}
+    <main id="content">
+      <div class="intro">
+        <svg id="kolam" aria-hidden="true"></svg>
+        <div>
+          <h1>{{ heading }}</h1>
+          {{ content | safe }}
+        </div>
+      </div>
+      {% for part in sections %}
+      <section class="{{ part.id }}">
+        <h2>{{ part.name }}</h2>
+        <div>
+          {% for list in part.lists %}
+          {% if list.heading %}<h3>{{ list.heading }}</h3>{% endif %}
+          <ul>
+            {% for item in list.items %}
+            <li><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.name }}</a><span>{{ item.date }}</span></li>
+            {% endfor %}
+          </ul>
+          {% endfor %}
+          {% if part.note %}<p>{{ part.note }}</p>{% endif %}
+        </div>
+      </section>
+      {% endfor %}
+      <p class="law">{{ law | markdownInline | safe }}</p>
+    </main>
+{% endblock %}
+{% block footer %}{% include "partials/footer-kolam.njk" %}{% endblock %}
+{% block scripts %}<script type="module" src="/assets/js/public-domain.js"></script>{% endblock %}
